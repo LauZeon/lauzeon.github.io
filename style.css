@@ -159,3 +159,9 @@ body .brand-name{font-size:21px}
 body .mark{font-size:30px}
 body .picks b{font-size:clamp(18px,1.6vw,22px)}
 @media(max-width:760px){.bio #hero-title{font-size:clamp(50px,16vw,88px)}.bio .han{font-size:24px}.bio h1{margin:8px 0 3px}}
+/* Floating portrait on the page surface */
+.profile .photo{background:radial-gradient(ellipse closest-side at 52% 54%,#dbe8f7 0%,#eef4fb 56%,transparent 100%);border-radius:0;overflow:visible}
+:root[data-theme=dark] .profile .photo{background:radial-gradient(ellipse closest-side at 52% 54%,#31425b 0%,#1d2735 55%,transparent 100%)}
+.profile .photo img,.closing-portrait img{object-fit:contain;object-position:center bottom;mask-image:linear-gradient(to bottom,#000 79%,#000e 86%,transparent 100%)}
+.closing-portrait{background:radial-gradient(ellipse closest-side at 50% 57%,#30405a,transparent);border-radius:0}
+@media(max-width:760px){.profile .photo{aspect-ratio:1.08}.closing-portrait{height:270px}}
