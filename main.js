@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const read=k=>{try{return localStorage.getItem('lz-'+k)}catch{return null}};
 const save=(k,v)=>{try{localStorage.setItem('lz-'+k,v)}catch{}};
 const root=document.documentElement,query=new URL(location.href),reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let lang=(query.searchParams.get('lang')||read('lang')||'zh')==='en'?'en':'zh',dark=read('theme')==='dark';
+let lang=(query.searchParams.get('lang')||read('lang')||'zh')==='en'?'en':'zh',dark=read('theme')!=='light';
 const t=(a,b)=>lang==='zh'?a:b;
 const items=all('[data-en]');
 items.forEach(e=>e.dataset.zh=e.textContent);
@@ -19,12 +19,13 @@ const photoNames={
 const entries=[
  ['2026.10.16–19','practice',['“宏志助航计划”就业能力培训','Hongzhi employment skills program'],['学生代表','Student representative'],['作为学生代表参加广东技术师范大学培训基地的活动。集中培训涵盖求职准备、岗位实训和企业参访。','I represented students in the national graduate employment program at GPNU, covering job preparation, practical training and company visits.'],'https://www.gpnu.edu.cn/info/1037/66924.htm'],
  ['2026.08','practice',['广州青年大学生职业生涯研习交流营','Guangzhou youth career study camp'],['学生代表','Student representative'],['作为学生代表参与广州青年大学生职业生涯研习交流营，了解企业岗位与个人发展方向。','I participated as a student representative, exploring career paths and the skills employers look for.']],
- ['2026.07','award',['第十九届中国大学生计算机设计大赛','19th Chinese Collegiate Computing Competition'],['全国一等奖','National first prize'],['7 月参赛。第十九届全国决赛评审在 7 至 8 月进行，组委会于 9 月 14 日发布获奖公告。','I competed in July. National judging ran through July and August, and the organizers published results on September 14.'],'https://jsjds.blcu.edu.cn/info/1041/2914.htm'],
+ ['2026.07','award',['第十九届中国大学生计算机设计大赛','19th Chinese Collegiate Computing Competition'],['全国一等奖','National first prize'],['作品聚焦情感理解与具身交互，7 月参赛。第十九届全国决赛评审在 7 至 8 月进行，组委会于 9 月 14 日发布获奖公告。','Our project on emotion-aware robotics competed in July. National judging ran through July and August, and the organizers published results on September 14.'],'https://jsjds.blcu.edu.cn/info/1041/2914.htm'],
+ ['2026.03','practice',['数字人角色设计','Digital human design'],['多视角与表情研究','Character study'],['通过三套全身图和两套面部特写，对照角色在不同表情、发型与视角下的外观。','Three body turnarounds and two facial studies explore consistency across changes of expression, hair and viewpoint.']],
  ['2026.01.20–02.28','practice',['嵌入式控制系统开发实习','Embedded control internship'],['开发与调试','Development'],['参与嵌入式控制系统的开发和调试，完成控制模块的功能实现与集成验证。','I developed and debugged embedded control functions, then checked the control module as part of the integrated system.']],
  ['2025.11.22','award',['第十届粤港澳大湾区 IT 应用系统开发大赛','10th Greater Bay Area IT Application Development Competition'],['总决赛特等奖（铜奖）','Grand prize · Bronze'],['团队作品《智链农判》将 YOLOv11n 与电泳识别结合，用于农产品溯源。总决赛和颁奖典礼在广州南沙举行。','Our traceability platform combined YOLOv11n and electrophoresis recognition. The final and awards ceremony were held in Nansha, Guangzhou.'],'https://cse.sysu.edu.cn/gdhpcs/docs/20251126153424209102.pdf'],
  ['2025.10.27','award',['MER 2025 全球多模态情感识别挑战赛','MER 2025 Multimodal Emotion Recognition Challenge'],['DES 赛道全球冠军','DES world champions'],['团队以 Affective-CoT 获描述式情感理解赛道第一名。10 月 27 日，获胜方案列入都柏林 ACM Multimedia 的 MRAC 工作坊议程。我是同名 ACM MM 论文的第二作者。','Our Affective-CoT team won the DES track. The winner presentation was on the October 27 MRAC workshop program in Dublin. I was second author of the ACM MM paper.'],'https://zeroqiaoba.github.io/MER2025-website/img/schedule.pdf','mer-certificate','#paper'],
  ['2025.09–2026','roles',['广东技术师范大学就业服务团队','GPNU student employment service'],['学生主任','Student director'],['协调三个校区约 120 名同学的工作，参与开发就业服务系统，优化求职补贴申请流程，参与组织招聘会和就业宣讲会。','I coordinated a 120-student team across three campuses, helped build an employment service system, streamlined subsidy applications and organized recruiting events.']],
- ['2025.08.08–12','award',['第十八届中国大学生计算机设计大赛','18th Chinese Collegiate Computing Competition'],['全国二等奖','National second prize'],['团队作品《智农云鉴》进入物联网应用全国总决赛。我把 YOLOv8n 部署到 MaixCAM，针对弱光下识别不稳定的问题，加入图像预处理并在设备上反复测试。','Our agricultural monitoring system competed in the national IoT final. I deployed YOLOv8n to MaixCAM and tested image preprocessing on the device to improve low-light detection.'],'https://www.gpnu.edu.cn/info/1037/62841.htm'],
+ ['2025.08.08–12','award',['第十八届中国大学生计算机设计大赛','18th Chinese Collegiate Computing Competition'],['全国二等奖','National second prize'],['团队作品《智农云鉴》围绕智慧农业与区块链溯源，进入物联网应用全国总决赛。我把 YOLOv8n 部署到 MaixCAM，针对弱光下识别不稳定的问题，加入图像预处理并在设备上反复测试。','Our smart farming and blockchain traceability system competed in the national IoT final. I deployed YOLOv8n to MaixCAM and tested image preprocessing on the device to improve low-light detection.'],'https://www.gpnu.edu.cn/info/1037/62841.htm'],
  ['2025.07.30–08.02','award',['全国大学生电子设计竞赛 · 广东赛区','National Undergraduate Electronics Design Contest · Guangdong'],['省级三等奖','Provincial third prize'],['负责小车结构和自主瞄准云台设计，通过静态瞄准和行驶中连续瞄准测试，检查视觉、车体与云台的配合。','I designed the chassis and aiming gimbal, then tested how vision and motion worked together on a stationary and moving platform.'],'https://www.nuedc-training.com.cn/index/news/details/new_id/333'],
  ['2025.07.23–08.30','practice',['具身智能机器人调试实习','Robotics testing internship'],['整机联调','Systems integration'],['参与机器人调试、功能验证和场景测试，跟进系统联调中出现的问题。','I worked on robot commissioning, functional verification and scenario tests, investigating issues across subsystems.']],
  ['2025.05','practice',['大学生创新创业训练计划','Undergraduate Innovation and Entrepreneurship Training Program'],['国家级立项 · 第一负责人','National project · Lead'],['从老年人收到提醒后仍可能忘记确认用药的问题出发，团队做了结合 RFID 药品识别与个性化提醒的原型。我作为第一负责人推进项目立项、开发和结项。','We built a prototype combining RFID medication identification with personalized reminders for older adults. I led the project from proposal and prototyping to completion.']],
@@ -61,6 +62,8 @@ function render(){
   if(pic){
    const a=make('button','',t('查看图片 ↗','View image ↗'));a.dataset.image=pic;desc.append(a)
   }
+  const projectLink={'2026.07':'embodied','2026.03':'avatar','2025.08.08–12':'agri','2025.07.30–08.02':'tracking','2024.10.27':'rescue'}[date];
+  if(projectLink){const a=make('a','',t('作品详情 →','Project →'));a.href='#'+projectLink;desc.append(a)}
   if(more){const a=make('a','',t('研究详情 →','Research →'));a.href=more;desc.append(a)}
   row.append(summary,desc);list.append(row)
  }
@@ -97,78 +100,199 @@ all('[data-copy]').forEach(b=>b.onclick=async()=>{
  try{await navigator.clipboard.writeText(v);$('#copy-status').textContent=t('已复制 ','Copied ')+v}
  catch{const r=document.createRange();r.selectNodeContents(b.previousElementSibling.lastElementChild);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('#copy-status').textContent=t('已选中，请使用系统复制。','Selected. Use the system copy command.')}
 });
-// Line fields respond to the pointer. Frames stop when the pointer settles.
-function field(canvas,hero){
- const ctx=canvas.getContext('2d'),host=canvas.closest(hero?'.hero':'.feature');
- let pos=.5,goal=.5,raf=0;
- function draw(){
-  const w=canvas.width,h=canvas.height;if(!w||!h)return;
-  ctx.clearRect(0,0,w,h);
-  const inks=hero?(dark?['#f5a6b2','#efbc8c']:['#9a2645','#b17b49']):['#ff91aa','#efc399','#ccc0ff'];
-  inks.forEach((ink,k)=>{
-   const gradient=ctx.createLinearGradient(0,0,w,0);
-   gradient.addColorStop(0,'transparent');gradient.addColorStop(.17,ink);gradient.addColorStop(.8,ink);gradient.addColorStop(1,'transparent');
-   ctx.strokeStyle=gradient;ctx.lineWidth=Math.max(.85,w/1250);
-   for(let j=0;j<23;j++){
-    const layer=j/22,ph=(pos-.5)*2+layer*2+k*2.1;
-    ctx.globalAlpha=(hero?.13:.34)*(.42+.58*Math.sin(layer*Math.PI));ctx.beginPath();
-    for(let i=0;i<=360;i++){
-     const u=i/360,f=hero?(.9*Math.exp(-Math.pow(u-.23,2)*70)+.91*Math.exp(-Math.pow(u-.72,2)*68)):1-.86*Math.exp(-Math.pow(u-.5,2)*31);
-     const y=(hero?.56:.5)+f*((hero?.20:.245)*Math.sin(u*16+ph)+.117*Math.sin(u*27-ph)+.039*Math.sin(u*44+ph));
-     ctx.lineTo(u*w,y*h)
-    }
-    ctx.stroke()
-   }
-  })
- }
- function tick(){pos+=(goal-pos)*.12;draw();raf=Math.abs(goal-pos)>.002?requestAnimationFrame(tick):0}
- function move(p){if(reduced.matches)return;goal=p;if(!raf)raf=requestAnimationFrame(tick)}
- host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();move((e.clientX-r.left)/r.width)},{passive:true});
- host.addEventListener('pointerleave',()=>move(.5));host.addEventListener('pointerup',e=>{if(e.pointerType==='touch')move(.5)});
- function resize(){const dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.round(canvas.clientWidth*dpr);canvas.height=Math.round(canvas.clientHeight*dpr);draw()}
- new ResizeObserver(resize).observe(canvas);resize();return draw
+// Draw each ribbon only on resize. The compositor handles movement between frames.
+const motion=$('#motion'),scene=$('.art'),canvas=$('#signal');
+let playing=!reduced.matches&&read('light-motion')!=='off';
+function labelMotion(){
+ motion.setAttribute('aria-pressed',String(playing));
+ motion.title=playing?t('暂停光带动画','Pause animation'):t('播放光带动画','Play animation');
+ motion.setAttribute('aria-label',motion.title);
+ scene.classList.toggle('paused',!playing)
 }
-const wave=field($('#signal'),true);field($('#evidence'),false);
+function toggleMotion(){
+ playing=!playing; save('light-motion',playing?'on':'off');labelMotion()
+}
+motion.onclick=toggleMotion;
+reduced.addEventListener('change',e=>{playing=!e.matches&&read('light-motion')!=='off';labelMotion()});
+let pending=0;
+function wave(){
+ if(pending)return;
+ pending=requestAnimationFrame(()=>{
+  pending=0;
+  const width=canvas.clientWidth,height=canvas.clientHeight;
+  if(!width||!height)return;
+  const ctx=canvas.getContext('2d'),d=Math.min(2,devicePixelRatio||1,2880/width);
+  const w=canvas.width=Math.round(width*d),h=canvas.height=Math.round(height*d);
+  const small=innerWidth<=720;
+  ctx.scale(w,h);
+  ctx.globalCompositeOperation=dark?'lighter':'source-over';
+  const line=(t,type)=>{
+   ctx.beginPath();
+   if(small){
+    ctx.moveTo(-.03,.25+.36*t);
+    ctx.bezierCurveTo(.18,.22+.34*t,.28,.98-.49*t,.58,.58-.1*t);
+    ctx.bezierCurveTo(.78,.26+.32*t,.95,.56-.45*t,1.04,.08+.32*t);
+   }else if(type===0){
+    ctx.moveTo(-.05,.91-.34*t);
+    ctx.bezierCurveTo(.23,.62+.42*t,.37,1.13-.18*t,.58,.49+.08*t);
+    ctx.bezierCurveTo(.74,.02+.34*t,.85,.87-.23*t,1.05,.03+.42*t)
+   }else{
+    ctx.moveTo(-.05,.51+.3*t);
+    ctx.bezierCurveTo(.18,1.13-.12*t,.43,.86+.25*t,.64,.54-.17*t);
+    ctx.bezierCurveTo(.83,.05+.59*t,.98,.17+.23*t,1.04,.76-.5*t)
+   }
+  };
+  const gradient=ctx.createLinearGradient(0,0,1,0);
+  for(const [p,c] of (small?[[0,'#956aff'],[.2,'#e1caff'],[.46,'#704bff'],[.85,'#cea4ff'],[1,'#7f54ec']]:[[0,'#9f63ff'],[.17,'#34185e'],[.31,'#412183'],[.49,'#9660ff'],[.59,'#eabaff'],[.78,'#6037ff'],[.9,'#b58cff'],[1,'#7842f8']]))gradient.addColorStop(p,c);
+  ctx.strokeStyle=gradient;
+  const stroke=(t,k,pixels,alpha)=>{
+   line(t,k);ctx.lineWidth=pixels/height;ctx.globalAlpha=alpha*(dark?1:.92);ctx.stroke()
+  };
+  for(let k=0;k<(small?1:2);k++){
+   const power=k?.46:1;
+   for(let i=0;i<84;i++){
+    const t=i/83;
+    stroke(t,k,1.05,power*(.013+.088*(1-t)**3));
+    if(i%3===0)stroke(t,k,5,power*.009*(1-t))
+   }
+   for(const [radius,a] of [[44,.009],[26,.015],[14,.03],[6,.04],[2,.082],[.72,.34]])stroke(.018,k,radius,a*power);
+   for(let i=0;i<14;i++)stroke(.22+i*.009,k,.54,power*(.17-i*.009));
+  }
+  ctx.setTransform(d,0,0,d,0,0);
+  let seed=143;
+  const rng=()=>{seed=seed*16807%2147483647;return seed/2147483647};
+  for(let i=0;i<Math.min(290,width*.21);i++){
+   const x=rng(),y=rng(),r=.28+rng()**3*1.08;
+   if(!small&&x<.43&&y<.78)continue;
+   ctx.fillStyle=dark?'#ccb2ff':'#7d53f3';ctx.globalAlpha=(.07+.46*rng())*(r>.78?1:.68);
+   ctx.beginPath();ctx.arc(x*width,y*height,r,0,2*Math.PI);ctx.fill()
+  }
+ })
+}
+new ResizeObserver(wave).observe(canvas);
+new IntersectionObserver(([entry])=>{scene.classList.toggle('out',!entry.isIntersecting)}).observe(scene);
+const pointer=matchMedia('(hover:hover) and (pointer:fine)');
+$('#home').addEventListener('pointermove',e=>{
+ if(!playing||!pointer.matches||reduced.matches)return;
+ const r=scene.getBoundingClientRect();
+ scene.style.setProperty('--dx',((e.clientX-r.left)/r.width-.5)*26+'px');
+ scene.style.setProperty('--dy',((e.clientY-r.top)/r.height-.5)*20+'px')
+},{passive:true});
+$('#home').addEventListener('pointerleave',()=>{scene.style.setProperty('--dx','0px');scene.style.setProperty('--dy','0px')});
+// Project directory and galleries share the site's language and hash navigation.
+const topics=all('[data-topic-filter]');
+function chooseTopic(key){
+ const show=e=>key==='all'||e.dataset.topic===key;
+ topics.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topicFilter===key)));
+ all('[data-topic]').forEach(a=>a.hidden=!show(a));
+ const shown=all('.duo a:not([hidden])').length;
+ $('.duo').hidden=!shown;$('.duo').classList.toggle('solo',shown===1)
+}
+topics.forEach(b=>b.onclick=()=>{
+ chooseTopic(b.dataset.topicFilter);
+ if($('#work').getBoundingClientRect().top<parseFloat(getComputedStyle(root).getPropertyValue('--nav')))$('#work').scrollIntoView({block:'start'});
+ active('work')
+});
+all('.variants button').forEach((b,n)=>b.onclick=()=>{
+ all('.variants button').forEach((el,i)=>el.setAttribute('aria-pressed',String(n===i)));
+ all('.response').forEach((el,i)=>el.hidden=n!==i)
+});
+let activeAlbum=null;
+function updateAlbum(gallery,index){
+ const slides=[...gallery.querySelectorAll('[data-shot]')],i=(index+slides.length)%slides.length,el=slides[i];
+ const label=t(el.dataset.cn,el.dataset.us),src='assets/'+el.dataset.shot+'.webp';
+ const image=gallery.querySelector('.focus-image img');
+ image.src=src; image.alt=label;
+ gallery.querySelector('.focus-image').setAttribute('aria-label',t('放大查看 · ','Enlarge · ')+label);
+ slides.forEach((b,k)=>{b.setAttribute('aria-pressed',String(i===k));b.setAttribute('aria-label',t(b.dataset.cn,b.dataset.us))});
+ gallery.querySelector('.choices small').textContent=label;
+ if(lightbox.open&&gallery===activeAlbum)showLarge(gallery)
+}
+function showLarge(gallery){
+ const img=gallery.querySelector('.focus-image img'),thumbs=[...gallery.querySelectorAll('[data-shot]')];
+ const index=thumbs.findIndex(b=>b.getAttribute('aria-pressed')==='true');
+ activeAlbum=gallery;
+ $('#lightbox img').src=img.src;$('#lightbox img').alt=img.alt;
+ $('#lightbox p').textContent=img.alt+(thumbs.length>1?'　'+(index+1)+' / '+thumbs.length:'');
+ lightbox.setAttribute('aria-label',img.alt);
+ all('.step-photo').forEach(b=>b.hidden=thumbs.length<2);
+ if(!lightbox.open)lightbox.showModal()
+}
+function shiftPhoto(gallery,direction){
+ const slides=[...gallery.querySelectorAll('[data-shot]')];
+ updateAlbum(gallery,slides.findIndex(s=>s.getAttribute('aria-pressed')==='true')+direction)
+}
+function prepareAlbum(){
+ $('.work-filters').setAttribute('aria-label',t('筛选作品','Filter projects'));
+ const gallery=$('.project:not([hidden]) .album');
+ if(!gallery)return;
+ updateAlbum(gallery,[...gallery.querySelectorAll('[data-shot]')].findIndex(b=>b.getAttribute('aria-pressed')==='true'));
+ all('.step-photo').forEach((b,i)=>b.setAttribute('aria-label',i===0?t('上一张','Previous image'):t('下一张','Next image')))
+}
+function swipeOn(el,resolve){
+ let point;
+ el.addEventListener('touchstart',e=>point=e.touches.length===1?e.touches[0]:null,{passive:true});
+ el.addEventListener('touchend',e=>{
+  const album=resolve();if(!point||!album)return;
+  const dx=e.changedTouches[0].clientX-point.clientX,dy=e.changedTouches[0].clientY-point.clientY;
+  point=null;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){if(e.cancelable)e.preventDefault();shiftPhoto(album,dx<0?1:-1)}
+ },{passive:false})
+}
+all('.album').forEach(g=>{
+ g.querySelectorAll('button[data-shot]').forEach((b,i)=>b.onclick=()=>updateAlbum(g,i));
+ const big=g.querySelector('.focus-image');
+ big.onclick=()=>showLarge(g);swipeOn(big,()=>g)
+});
+for(const n of [-1,1]){
+ const b=make('button','step-photo '+(n===1?'next':'prev'),n===1?'›':'‹');b.hidden=true;
+ b.onclick=()=>shiftPhoto(activeAlbum,n);lightbox.append(b)
+}
+lightbox.addEventListener('keydown',e=>{if(activeAlbum&&['ArrowRight','ArrowLeft'].includes(e.key))shiftPhoto(activeAlbum,e.key==='ArrowRight'?1:-1)});
+lightbox.addEventListener('close',()=>{activeAlbum=null;all('.step-photo').forEach(b=>b.hidden=true)});
+swipeOn($('#lightbox img'),()=>activeAlbum);
+
 let current='home';
 function active(name){
  all('nav a').forEach(a=>{if(a.hash==='#'+name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
 }
 function mark(){
  if(current!=='home')return;
- active($('#work').getBoundingClientRect().top<Math.max(118,innerHeight*.45)||scrollY>45&&innerHeight+scrollY>=document.documentElement.scrollHeight-8?'work':'home')
+ active((location.hash==='#work'&&document.documentElement.scrollHeight<=innerHeight+1)||scrollY>25&&($('#work').getBoundingClientRect().top<Math.max(118,innerHeight*.45)||innerHeight+scrollY>=document.documentElement.scrollHeight-8)?'work':'home')
 }
 function setTitle(){
  const titles={home:['多模态情感理解与具身智能','Multimodal AI & Robotics'],paper:['Affective-CoT','Affective-CoT'],journey:['经历与荣誉','Experience & Awards'],life:['实验室之外','Life'],balance:['平衡实验','Balance demo']};
- document.title=t('刘津铭','Jinming Liu')+' · '+t(...titles[current])+' | LauZeon'
+ document.title=t('刘津铭','Jinming Liu')+' · '+t(...(titles[current]||[$("#"+current+" h1")?.textContent,$("#"+current+" h1")?.textContent]))+' | LauZeon'
 }
 function route(initial=false){
  const key=location.hash.slice(1),alias={projects:'work',robot:'work',research:'paper',example:'paper',honors:'journey',about:'home',moments:'life'},id=alias[key]||key;
- const prev=current;current=['paper','journey','life','balance'].includes(id)?id:'home';
+ current=all('[data-panel]').some(p=>p.dataset.panel===id)?id:'home';
  for(const d of [lightbox,contact])if(d.open)d.close();
  all('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==current);
- active(current==='paper'||current==='balance'||id==='work'?'work':current);setTitle();
+ active(!['journey','life','home'].includes(current)||id==='work'?'work':current);setTitle();
+ prepareAlbum();
  if(key==='connect')contact.showModal();
  if(key==='honors'){filter='award';render()}
- if(key==='journey'&&prev!==current){filter='all';render()}
+ 
  if(id==='work'||key==='example'){
   const target=key==='example'?$('#example'):$('#work');
-  target.scrollIntoView({behavior:!initial&&prev===current&&!reduced.matches?'smooth':'instant'})
+  target.scrollIntoView({behavior:!initial&&!reduced.matches?'smooth':'instant'})
  }else window.scrollTo({top:0,behavior:'instant'});
 }
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 addEventListener('hashchange',()=>route(false));addEventListener('scroll',mark,{passive:true});
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.hash&&a.href===location.href&&!e.defaultPrevented){e.preventDefault();route()}});
 function theme(){
- root.dataset.theme=dark?'dark':'light';$('meta[name=theme-color]').content=dark?'#101013':'#fff';
- $('#theme').setAttribute('aria-pressed',String(dark));wave()
+ root.dataset.theme=dark?'dark':'light';$('meta[name=theme-color]').content=dark?'#0a0912':'#f8f7fc';
+ $('#theme').setAttribute('aria-pressed',String(dark));$('#theme').setAttribute('aria-label',dark?t('浅色模式','Light mode'):t('深色模式','Dark mode'));wave()
 }
 function translate(){
  root.lang=lang;items.forEach(e=>e.textContent=e.dataset[lang]);
  $('#lang').textContent=t('EN','中文');$('#lang').setAttribute('aria-label',t('Switch to English','切换为中文'));
- $('#theme').setAttribute('aria-label',t('切换外观','Toggle appearance'));$('nav').setAttribute('aria-label',t('主导航','Main navigation'));
+ $('#theme').setAttribute('aria-label',dark?t('浅色模式','Light mode'):t('深色模式','Dark mode'));$('nav').setAttribute('aria-label',t('主导航','Main navigation'));
  $('aside .filters').setAttribute('aria-label',t('筛选经历','Filter events'));$('.enlarge').setAttribute('aria-label',t('查看演出照片','Enlarge performance photo'));
  all('.close').forEach(b=>b.setAttribute('aria-label',t('关闭','Close')));
- setTitle();render();cue(selectedCue);arrows(document);save('lang',lang)
+ labelMotion();setTitle();prepareAlbum();render();cue(selectedCue);arrows(document);save('lang',lang)
 }
 $('#lang').onclick=()=>{lang=t('en','zh');translate();if(query.searchParams.has('lang')){query.searchParams.set('lang',lang);query.hash=location.hash;history.replaceState({},'',query)}};
 $('#theme').onclick=()=>{dark=!dark;save('theme',dark?'dark':'light');theme()};

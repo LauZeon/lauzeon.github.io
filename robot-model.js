@@ -318,7 +318,7 @@ function robotViewport(canvas,groups){
        const diffuse=.68+.34*Math.max(0,-Xn*.41+Yn*.68+Zn*.64)+.10*Yn+.105*Zn;
        const shine=(metal?80:col===0x062339?137:26)*spec+(metal?15:7)*Math.pow(1-Zn,3);
        let r=(col>>16)*diffuse+shine,gc=((col>>8)&255)*diffuse+shine,bl=(col&255)*diffuse+shine*1.08;
-       if(hilite){r=r*.83+47;gc=gc*.62+7;bl=bl*.63+16}
+       if(hilite){r=r*.53+92;gc=gc*.47+51;bl=bl*.62+109}
        if(muted){r=r*.64+22;gc=gc*.64+25;bl=bl*.64+31}
        const color=0xff000000|(Math.min(255,bl)<<16)|(Math.min(255,gc)<<8)|Math.min(255,r);
        for(let y=minY;y<=maxY;y++){

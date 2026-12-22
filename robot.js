@@ -4,7 +4,7 @@ const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)];
 const read=k=>{try{return localStorage.getItem('lz-'+k)}catch{return null}};
 const save=(k,v)=>{try{localStorage.setItem('lz-'+k,v)}catch{}};
 const query=new URL(location.href),requested=query.searchParams.get('lang');
-let zh=(requested||read('lang')||'zh')!=='en',dark=read('theme')==='dark';
+let zh=(requested||read('lang')||'zh')!=='en',dark=read('theme')!=='light';
 const tr=(a,b)=>zh?a:b;
 const labels=all('[data-en]');
 labels.forEach(e=>e.dataset.zh=e.textContent);
@@ -31,7 +31,7 @@ const parts=data.map((d,i)=>{
  const b=document.createElement('button');b.onclick=()=>select(i-1,true);$('#parts').append(b);return b
 });
 const thumbnails=photos.map(([n],i)=>{
- const b=document.createElement('button'),image=new Image();image.alt='';image.src=src(n);b.append(image);b.onclick=()=>showPhoto(i);
+ const b=document.createElement('button'),image=new Image();image.alt='';image.loading='lazy';image.src=src(n);b.append(image);b.onclick=()=>showPhoto(i);
  $('#thumbs').append(b);return b
 });
 function badge(){
@@ -154,11 +154,11 @@ $('#mass').oninput=$('#reach').oninput=moment;
 function translate(){
  document.documentElement.lang=zh?'zh':'en';document.title=tr('双轮足机器人 · 刘津铭','Wheel-legged robot · Jinming Liu')+' / LauZeon';
  labels.forEach(e=>e.textContent=e.dataset[zh?'zh':'en']);$('#lang').textContent=zh?'EN':'中文';
- const entries={'#theme':['切换外观','Switch theme'],'#reset':['复原模型与视角','Reset model and view'],'#plus':['放大','Zoom in'],'#minus':['缩小','Zoom out'],'#close':['关闭','Close'],'.prev':['上一张','Previous photo'],'.next':['下一张','Next photo'],'#heroPhoto':['放大照片','Enlarge photo'],'#model':['旋转三维模型','Rotate 3D model'],'#lang':['Switch to English','切换到中文']};
+ const entries={'#theme':(dark?['浅色模式','Light mode']:['深色模式','Dark mode']),'#reset':['复原模型与视角','Reset model and view'],'#plus':['放大','Zoom in'],'#minus':['缩小','Zoom out'],'#close':['关闭','Close'],'.prev':['上一张','Previous photo'],'.next':['下一张','Next photo'],'#heroPhoto':['放大照片','Enlarge photo'],'#model':['旋转三维模型','Rotate 3D model'],'#lang':['Switch to English','切换到中文']};
  for(const [q,t] of Object.entries(entries))all(q).forEach(b=>{b.title=tr(...t);b.setAttribute('aria-label',tr(...t))});
  setSpin(spin);partText();showPhoto(photo);schedule()
 }
-function theme(){document.documentElement.dataset.theme=dark?'dark':'light';$('#theme').setAttribute('aria-pressed',String(dark));$('meta[name=theme-color]').content=dark?'#101013':'#f6f6f8'}
+function theme(){document.documentElement.dataset.theme=dark?'dark':'light';$('#theme').setAttribute('aria-pressed',String(dark));$('#theme').title=dark?tr('浅色模式','Light mode'):tr('深色模式','Dark mode');$('#theme').setAttribute('aria-label',$('#theme').title);$('meta[name=theme-color]').content=dark?'#0a0912':'#f8f7fc'}
 $('#lang').onclick=()=>{zh=!zh;translate();save('lang',zh?'zh':'en');if(requested){query.searchParams.set('lang',zh?'zh':'en');query.hash=location.hash;try{history.replaceState({},'',query)}catch{}}};
 $('#theme').onclick=()=>{dark=!dark;theme();save('theme',dark?'dark':'light')};
 const studies=[];

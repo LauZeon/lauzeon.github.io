@@ -1,27 +1,32 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f6f6f8">
+<meta name="theme-color" content="#0a0912">
 <title>双轮足机器人 · 刘津铭 / LauZeon</title>
 <meta name="description" content="刘津铭的双轮足机器人样机。旋转三维模型，拆解七组结构，对照五张实拍了解感知、计算、双臂和轮腿。">
 <meta property="og:image" content="https://lauzeon.github.io/assets/robot/view-4.webp">
-<link rel="preload" href="assets/SmileySans-Oblique.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="robot.css?v=10">
-<script defer src="robot-model.js?v=10"></script><script defer src="robot.js?v=10"></script>
+<script>try{if(localStorage.getItem('lz-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+<link rel="icon" type="image/svg+xml" href="assets/lz.svg">
+<link rel="preload" href="assets/SmileySans-site.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="robot.css?v=11">
+<script defer src="robot-model.js?v=11"></script><script defer src="robot.js?v=11"></script>
+<link rel="stylesheet" href="ui.css?v=11">
+<link rel="stylesheet" href="portfolio.css?v=11">
 </head>
 <body>
 <header><nav class="wrap">
-<a class="brand" href="./#robot"><span>Lz<i>.</i></span> LauZeon</a>
+<a class="brand" href="./#robot" aria-label="LauZeon"><img alt="" width="36" height="29" src="assets/lz.svg">LauZeon</a>
 <div class="links"><a href="#studio" data-en="Model">整机拆解</a><a href="#hardware" data-en="Hardware">核心硬件</a><a href="#gallery" data-en="Photos">样机实拍</a><a href="#analysis" data-en="Engineering">技术剖析</a></div>
-<button id="lang">EN</button><button id="theme" aria-label="切换外观"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.7"/><path d="M12 3.3a8.7 8.7 0 0 1 0 17.4Z" fill="currentColor"/></svg></button>
+<button id="lang">EN</button><button id="theme" aria-label="切换外观"><svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><path d="M12 2V.8M12 23.2V22M2 12H.8m22.4 0H22M4.2 4.2l1.2 1.2m13.2 13.2 1.2 1.2m0-15.6-1.2 1.2M5.4 18.6l-1.2 1.2M18 12a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M20.9 14A9 9 0 1 1 10 3a7.8 7.8 0 0 0 10.9 11Z"/></svg></button>
 </nav></header>
 <main class="wrap">
+<a class="return" href="./#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span data-en="Selected work">返回代表作</span></a>
 <div class="hero">
-<div><div class="eyebrow"><b></b><span data-en="ROBOTICS  /  PHYSICAL PROTOTYPE">机器人项目　/　实物样机</span></div>
+<div><div class="eyebrow"><b></b><span data-en="ROBOTICS  /  PHYSICAL PROTOTYPE">具身智能　/　实物样机</span></div>
 <h1 data-en="Wheel-legged robot">双轮足机器人</h1>
-<p data-en="Jetson Orin Nano Super · 67 TOPS peak AI compute and DJI RoboMaster M3508 P19 drive.">NVIDIA Jetson Orin Nano Super 提供最高 67 TOPS 算力，动力系统采用 DJI RoboMaster M3508 P19。</p></div>
+<p data-en="I’m exploring how a wheel-legged robot could assist older adults living alone. This prototype uses Jetson Orin Nano Super and DJI M3508 P19 motors.">我在探索双轮足机器人如何辅助独居老人。这台样机搭载 Jetson Orin Nano Super 和 DJI M3508 P19。</p></div>
 <button id="download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-en="Robot GLB">下载整机 GLB</span></button>
 </div>
 <div id="overview">
@@ -113,7 +118,7 @@
 <p data-en="To check the layout, inspect the cooling path with the shell closed and trace the cables through the full range of arm and leg travel. Connector strain and pinching near pivots are the main points to check.">检验这种布局时，要看合上外壳后的进排风路径，也要让手臂和轮腿走完整个行程，检查转轴附近的线束有没有被夹住、插头有没有受拉。</p>
 <button class="jump" data-id="3" data-en="Inspect the shell ↑">查看机身外壳 ↑</button></div></details>
 </div>
-</section>
+<div class="further"><div class="further-label"><h2 data-en="Related research">相关研究</h2></div><div class="cites"><a class="citation" href="https://arxiv.org/abs/2511.06397" target="_blank" rel="noopener noreferrer" title="Whole-Body Control With Terrain Estimation of A 6-DoF Wheeled Bipedal Robot"><div><span>arXiv · 2025</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>Whole-body control with terrain estimation</strong><p data-en="Wen and colleagues model the leg linkage and estimated ground contact normal. For this prototype, the question is how to distinguish a slope from forward pitch caused by reaching.">Wen 等把轮腿连杆动力学和估计出的地面法向纳入平衡控制。对这台样机，一个直接的问题是如何区分地面倾斜和伸臂引起的前倾。</p></a><a class="citation" href="https://arxiv.org/abs/2604.21541" target="_blank" rel="noopener noreferrer" title="X2-N: A Transformable Wheel-legged Humanoid Robot with Dual-mode Locomotion and Manipulation"><div><span>arXiv · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>X2-N</strong><p data-en="X2-N coordinates locomotion, reconfiguration and manipulation through reinforcement learning, including parcel delivery. That suggests studying wheel speed, leg pose and gripper motion together.">X2-N 用强化学习协调移动、构型变化与操作，并演示了包裹递送。它启发我把轮速、腿部姿态和夹爪轨迹放在同一条时间线上分析。</p></a></div><div class="hypo"><strong data-en="Proposed test">下一步验证</strong><p data-en="Compare a fixed posture and center-of-mass compensation while reaching for the same load at different distances. Measure peak pitch, wheel rollback and recovery time.">让双臂在不同伸出距离下夹持同一物体，比较固定姿态和重心补偿两组方案。用俯仰角峰值、轮子回退距离和恢复平衡时间，判断取物时底盘能否保持稳定。</p></div></div></section>
 </main>
 <footer class="wrap"><a href="./#robot" data-en="← Back to LauZeon">← 返回个人主页</a><a href="#studio" data-en="Model ↑">整机拆解 ↑</a></footer>
 <dialog id="lightbox"><button id="close" aria-label="关闭">×</button><img id="full" alt=""><div><button class="prev" aria-label="上一张">‹</button><span id="fullCaption"></span><button class="next" aria-label="下一张">›</button></div></dialog>
