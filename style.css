@@ -149,3 +149,13 @@ html{scroll-padding-top:calc(var(--nav-h) + 12px)}
 .bio,.photo,.picks>*{min-width:0}.photo{width:100%;position:relative}.photo img{position:absolute;inset:0}.reading [hidden]{display:none}
 .bio-actions a:not(.explore)::after,.picks>*::after{content:"";width:.48em;height:.48em;flex:none;border-top:1.6px solid currentColor;border-right:1.6px solid currentColor;background:linear-gradient(135deg,transparent 43%,currentColor 44% 56%,transparent 57%)}
 .bio-actions a:not(.explore)::after{margin-left:7px}
+/* Smiley Sans 2.0.1 by atelierAnchor, unmodified. SIL OFL, see assets/OFL.txt */
+@font-face{font-family:"Smiley Sans";src:url("assets/SmileySans-Oblique.woff2") format("woff2");font-display:swap;font-weight:400;font-style:normal}
+:root{--display:"Smiley Sans","PingFang SC","Helvetica Neue",sans-serif}
+body :is(h1,h2,h3,.han,.metric,.brand-name,.picks b,.mark,.launch-name,.moment-caption strong){font-family:var(--display);font-weight:400!important;font-synthesis:none;letter-spacing:0!important}
+.bio #hero-title{letter-spacing:-.018em!important;line-height:1.14;font-size:clamp(62px,8.8vw,118px)}
+.bio .han{letter-spacing:.1em!important;font-size:32px}
+body .brand-name{font-size:21px}
+body .mark{font-size:30px}
+body .picks b{font-size:clamp(18px,1.6vw,22px)}
+@media(max-width:760px){.bio #hero-title{font-size:clamp(50px,16vw,88px)}.bio .han{font-size:24px}.bio h1{margin:8px 0 3px}}
