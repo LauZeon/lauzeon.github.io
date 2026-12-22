@@ -149,7 +149,6 @@
     $(".dialog-close",d).addEventListener("click",()=>d.close());
     d.addEventListener("click",e=>{if(e.target===d)d.close()});
   });
-  const cover=$('.cover'),topics=$$('.switcher button'),scenes=$$('.scene',cover),leaves=$$('.leaf',cover);
   const canvas=$('.wave canvas'),pen=canvas.getContext('2d');
   function waves(time){
     pen.clearRect(0,0,1040,820);
@@ -167,16 +166,8 @@
     });
   }
   canvas.addEventListener('pointermove',e=>{if(!reduced.matches)waves((e.clientX-canvas.getBoundingClientRect().left)/canvas.clientWidth*4)});
-  function pick(n){
-    cover.dataset.mode=n;
-    topics.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===n));scenes[i].hidden=leaves[i].hidden=i!==n});
-    if(n===1)waves(1);
-  }
-  $$('[data-pick]').forEach(b=>b.addEventListener('click',()=>{
-    const i=Number(b.dataset.pick);pick(i);
-    if(b.classList.contains('float-note'))topics[i].focus({preventScroll:true});
-    if(matchMedia('(max-width:760px)').matches&&cover.getBoundingClientRect().top<0)cover.scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
-  }));
+  waves(1);
+  $$('.cue-controls button').forEach((button,i)=>button.addEventListener('click',()=>waves(1+i*1.7)));
   const gain=$('#gain'),arm=$('.arm'),angle=$('#angle');
   let theta=0,velocity=0,frame=0,last=0,phase=0;
   function paint(){
@@ -202,4 +193,63 @@
   $('#restart').onclick=()=>{cancelAnimationFrame(frame);theta=velocity=phase=0;paint()};
   gain.oninput=()=>{$('#gainvalue').textContent=gain.value;if(phase===4)start()};
   $('#lang').addEventListener('click',paint);paint();
+})();
+
+/* Both entrances use the same working experiment, preserving its state. */
+(()=>{
+ const sheet=document.querySelector('#quick-lab'), slot=sheet.querySelector('.lab-slot');
+ const topbar=document.querySelector('.topbar');
+ function navLine(){topbar.classList.toggle('raised',scrollY>10)}
+ addEventListener('scroll',navLine,{passive:true});navLine();
+ let origin,trigger;
+ document.querySelectorAll('[data-lab]').forEach(b=>b.addEventListener('click',()=>{
+   if(sheet.open)return;
+   trigger=b;
+   const experiment=document.getElementById(b.dataset.lab);
+   origin=document.createComment('Interactive lab');
+   experiment.replaceWith(origin);
+   slot.append(experiment);
+   sheet.setAttribute('aria-label',b.textContent.trim());
+   sheet.showModal();sheet.scrollTop=0;
+ }));
+ sheet.querySelector('.dialog-close').onclick=()=>sheet.close();
+ sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()});
+ sheet.addEventListener('close',()=>{
+   origin.replaceWith(slot.firstElementChild);
+   trigger.focus({preventScroll:true});
+ });
+ const studio=document.querySelector('#studio'),c=document.querySelector('#signal'),p=c.getContext('2d');
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)');
+ let x=.5,target=.5,amp=0,boost=0,raf=0;
+ function draw(){
+   const w=c.width,h=c.height;
+   p.clearRect(0,0,w,h);
+   const dark=document.documentElement.dataset.theme==='dark';
+   const shade=p.createLinearGradient(0,0,w,0);
+   shade.addColorStop(0,'transparent');shade.addColorStop(.24,dark?'#fc8f97':'#9b314e');shade.addColorStop(.50,dark?'#ffdeb6':'#d2a274');shade.addColorStop(.76,dark?'#fc8f97':'#9b314e');shade.addColorStop(1,'transparent');
+   p.strokeStyle=shade;p.lineWidth=Math.max(1,w/1600);
+   for(let k=0;k<29;k++){
+     const r=k/28,ph=r*3+(x-.5)*3;
+     p.globalAlpha=.1+.16*Math.sin(Math.PI*r);
+     p.beginPath();
+     for(let i=0;i<=600;i++){
+       const t=i/600,sine=Math.sin;
+       const f=.92*Math.exp(-((t-.224)**2)*85)+.83*Math.exp(-((t-.785)**2)*87);
+       const y=h*(.5+(.29+amp*.07)*f*(sine(t*21+ph)*.78+sine(t*31-ph*1.8)*.26+sine(t*8+ph)*.25));
+       p.lineTo(t*w,y);
+     }
+     p.stroke();
+   }
+ }
+ function advance(){
+   x+=(target-x)*.09;amp+=(boost-amp)*.1;draw();raf=0;
+   if(Math.abs(target-x)+Math.abs(boost-amp)>.002)raf=requestAnimationFrame(advance);
+ }
+ function steer(t,b){if(reduce.matches)return;target=t;boost=b;if(!raf)raf=requestAnimationFrame(advance)}
+ studio.addEventListener('pointermove',e=>steer(e.clientX/innerWidth,.6),{passive:true});
+ studio.addEventListener('pointerleave',()=>steer(.5,0));
+ studio.addEventListener('pointerup',e=>{if(e.pointerType==='touch')steer(.5,0)});
+ const resize=()=>{const scale=Math.min(devicePixelRatio,2);c.width=Math.round(c.clientWidth*scale);c.height=Math.round(c.clientHeight*scale);draw()};
+ new ResizeObserver(resize).observe(c);resize();
+ document.querySelector('#theme').addEventListener('click',draw);
 })();
