@@ -128,14 +128,13 @@ topics.forEach(b=>b.onclick=()=>{
  active('work')
 });
 const player=$('.player'),mini=$('.mini-play');
-let mainInSight=true;
+
 function syncPlayer(){
  const live=player.getAttribute('aria-pressed')==='true';
  player.setAttribute('aria-label',live?t('暂停专注音乐','Pause Focus Mix'):t('播放专注音乐','Play Focus Mix'));
  mini.setAttribute('aria-label',t('暂停专注音乐','Pause Focus Mix'));
- mini.hidden=!live||mainInSight&&current==='home';
+ mini.hidden=!live||current==='home';
 }
-new IntersectionObserver(entries=>{mainInSight=entries[0].isIntersecting;syncPlayer()},{rootMargin:'-68px 0px 0px'}).observe(player);
 player.addEventListener('score-change',syncPlayer);
 all('.variants button').forEach((b,n)=>b.onclick=()=>{
  all('.variants button').forEach((el,i)=>el.setAttribute('aria-pressed',String(n===i)));
@@ -201,44 +200,184 @@ let current='home';
 function active(name){
  all('nav a').forEach(a=>{if(a.hash==='#'+name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
 }
-function mark(){
- if(current!=='home')return;
- active((location.hash==='#work'&&document.documentElement.scrollHeight<=innerHeight+1)||scrollY>25&&($('#work').getBoundingClientRect().top<Math.max(118,innerHeight*.45)||innerHeight+scrollY>=document.documentElement.scrollHeight-8)?'work':'home')
-}
 function setTitle(){
- const titles={home:['多模态情感理解与具身智能','Multimodal AI & Robotics'],paper:['Affective-CoT','Affective-CoT'],journey:['经历与荣誉','Experience & Awards'],life:['实验室之外','Life'],balance:['平衡实验','Balance demo']};
+ const titles={work:['代表作','Selected work'],hall:['作品展厅','Gallery'],home:['多模态情感理解与具身智能','Multimodal AI & Robotics'],paper:['Affective-CoT','Affective-CoT'],journey:['经历与荣誉','Experience & Awards'],life:['实验室之外','Life'],balance:['平衡实验','Balance demo']};
  document.title=t('刘津铭','Jinming Liu')+' · '+t(...(titles[current]||[$("#"+current+" h1")?.textContent,$("#"+current+" h1")?.textContent]))+' | LauZeon'
 }
+// One selector for each physical bay. All seven use the same source as the list.
+const hall=$('#hall'),passage=$('.passage'),home=$('#home');
+const labels=[
+ ['轮足机器人','Robotics'],['情感推理','Affective-CoT'],['具身交互','Embodiment'],
+ ['数字人','Avatar'],['智慧农业','AgriTech'],['视觉云台','Tracking'],['越障救援','Rescue']
+];
+// The selected wall widens into the foreground. Keep adjacent edges coincident.
+const near=[-5,2.8,5.6,8.2,10.6,12.8,14.8],far=[9,12,15,17,19,20.2,21.2];
+let chosen=0;
+try{const id=Number(sessionStorage.getItem('lz-wing'));if(rows[id])chosen=id}catch{}
+let hoverTimer,hoverBlock=0;
+const wings=rows.map((row,i)=>{
+ const wing=make('div','wing '+row.dataset.frame);
+ wing.style.setProperty('--i',i);
+ const selector=make('button','shutter');
+ selector.id='show-'+i;selector.setAttribute('aria-controls','piece-'+i);
+ const label=make('strong'),index=make('span','bay-index','0'+(i+1));
+ selector.append(index,label);
+ const piece=make('a','exhibit');
+ piece.id='piece-'+i;
+ piece.href=i===0?'robot.html?from=hall':row.getAttribute('href');
+ const art=make('div','artwork'),pic=row.querySelector('img').cloneNode();
+ pic.decoding='async';art.append(pic);
+ const desc=make('div','exhibit-copy'),title=make('h2'),caption=make('p'),go=make('span','enter-piece');
+ const text=make('span');
+ go.append(text,row.querySelector('svg').cloneNode(true));
+ desc.append(title,caption,go);piece.append(art,desc);
+ wing.append(selector,piece);passage.append(wing);
+ selector.onclick=e=>{select(i,true);if(e.detail===0)piece.focus({preventScroll:true})};
+ selector.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||i===chosen||performance.now()<hoverBlock||!matchMedia('(min-width:761px) and (hover:hover)').matches)return;
+  if(hoverTimer)return;
+  hoverTimer=setTimeout(()=>{hoverTimer=0;if(selector.matches(':hover'))select(i,true)},160)
+ });
+ selector.addEventListener('pointerleave',cancelHover);
+
+ return {wing,selector,piece,label,title,caption,text,pic}
+});
+function cancelHover(){clearTimeout(hoverTimer);hoverTimer=0}
+function select(n,animate){
+ cancelHover();hoverBlock=performance.now()+440;
+ chosen=(n+wings.length)%wings.length;
+ try{sessionStorage.setItem('lz-wing',chosen)}catch{}
+ const edges=near.slice(0,chosen+1);
+ for(let i=chosen;i<wings.length;i++){
+  const r=(i-chosen)/(wings.length-1-chosen||1);
+  edges.push(far[chosen]+(32-far[chosen])*(1-(1-r)**1.38));
+ }
+ for(const [i,{wing,selector,piece,pic}] of wings.entries()){
+  wing.style.setProperty('--left',edges[i+1]+'%');
+  wing.style.setProperty('--right',edges[i]+'%');
+  const open=i===chosen;
+  wing.classList.toggle('open',open);
+  selector.setAttribute('aria-expanded',String(open));selector.tabIndex=open?-1:0;
+  piece.inert=!open;piece.setAttribute('aria-hidden',String(!open));
+  if(open)pic.loading='eager';
+ }
+ const order='0'+(chosen+1);
+ $('.folio').textContent=order+' / 07';
+ $('.folio').setAttribute('aria-label',order+' · '+wings[chosen].title.textContent);
+ hall.dataset.piece=rows[chosen].dataset.frame;
+ if(animate)updatePreview(rows[chosen])
+}
+function galleryText(){
+ $('.portal').setAttribute('aria-label',t('进入作品展厅','Enter project gallery'));
+ $('.prototype').setAttribute('aria-label',t('双轮足机器人 · 3D 拆解','Explore the robot in 3D'));
+ wings.forEach(({selector,label,title,caption,text,piece},i)=>{
+  label.textContent=t(...labels[i]);title.textContent=rows[i].querySelector('strong').textContent;
+  caption.textContent=rows[i].querySelector('small').textContent;
+  selector.setAttribute('aria-label',t('展示','Show ')+title.textContent);
+  text.textContent=t('查看作品','View project');
+  piece.setAttribute('aria-label',text.textContent+' · '+title.textContent)
+ });
+ $('.steps .previous').setAttribute('aria-label',t('上一件作品','Previous project'));
+ $('.steps .next').setAttribute('aria-label',t('下一件作品','Next project'));
+ select(chosen,false);
+}
+function stepWing(delta,focus=false){
+ select(chosen+delta,true);
+ if(focus)wings[chosen].piece.focus({preventScroll:true})
+}
+$('.steps .previous').onclick=()=>stepWing(-1);
+$('.steps .next').onclick=()=>stepWing(1);
+let touchStart;
+hall.addEventListener('touchstart',e=>{touchStart=e.touches.length===1?e.touches[0]:null},{passive:true});
+hall.addEventListener('touchend',e=>{
+ if(!touchStart)return;
+ const dx=e.changedTouches[0].clientX-touchStart.clientX,dy=e.changedTouches[0].clientY-touchStart.clientY;
+ touchStart=null;
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25){if(e.cancelable)e.preventDefault();stepWing(dx<0?1:-1)}
+},{passive:false});
+document.addEventListener('keydown',e=>{
+ if(current!=='hall'||document.querySelector('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ if(['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key)){
+  e.preventDefault();stepWing(['ArrowRight','ArrowDown'].includes(e.key)?1:-1,true)
+ }else if(e.key==='Escape')navigate('#home');
+});
+const plane=$('.site-plane');
+home.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||reduced.matches||entering)return;
+ const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+ plane.style.setProperty('--birdX',x*26+'px');plane.style.setProperty('--birdY',y*18+'px');
+ plane.style.setProperty('--sunX',-x*10+'px');plane.style.setProperty('--sunY',-y*7+'px');
+},{passive:true});
+let entering=false,endWalk;
+function tintBar(){
+ $('meta[name=theme-color]').content=current==='home'?(dark?'#102a47':'#257fba'):current==='hall'?(dark?'#252530':'#f0dbca'):(dark?'#101010':'#ffffff')
+}
+// Set the camera origin to the centre of the open door, even after a viewport change.
+function walk(){
+ if(entering)return;
+ const a=$('.portal').getBoundingClientRect(),b=home.getBoundingClientRect();
+ const x=a.left+a.width/2-b.left,y=a.top+a.height/2-b.top;
+ const v=home.style;
+ v.setProperty('--origin',x+'px '+y+'px');
+ v.setProperty('--target-x',b.width/2-x+'px');v.setProperty('--target-y',b.height/2-y+'px');
+ v.setProperty('--close-up',Math.max(b.width/a.width,b.height/a.height)*1.08);
+ entering=true;
+ home.classList.add('leaving');
+ endWalk=setTimeout(()=>{if(entering)navigate('#hall',true)},865);
+}
+$('.landscape').addEventListener('animationend',e=>{if(entering&&e.animationName==='walk-in')navigate('#hall',true)});
 function route(initial=false){
  const previous=current;
+ clearTimeout(endWalk);entering=false;home.classList.remove('leaving');
  const key=location.hash.slice(1),alias={projects:'work',robot:'work',research:'paper',example:'paper',honors:'journey',about:'home',moments:'life'},id=alias[key]||key;
  current=all('[data-panel]').some(p=>p.dataset.panel===id)?id:'home';
  for(const d of [lightbox,contact])if(d.open)d.close();
+ root.querySelector('body').dataset.page=current;
  all('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==current);
- active(!['journey','life','home'].includes(current)||id==='work'?'work':current);setTitle();
- prepareAlbum();
+ active(['journey','life','home','hall'].includes(current)?current:'work');
+ setTitle();tintBar();prepareAlbum();syncPlayer();
+ if(current==='hall'){
+  select(chosen,false);hoverBlock=performance.now()+650
+ }
+ if(current==='work'&&featured.hidden)updatePreview(rows.find(row=>!row.hidden));
+ syncBack();
  if(key==='connect')contact.showModal();
- syncPlayer()
  if(key==='honors'){filter='award';render()}
- 
- if(id==='work'||key==='example'){
-  const target=key==='example'?$('#example'):$('#work');
-  target.scrollIntoView({behavior:!initial&&previous===current&&!reduced.matches?'smooth':'instant'})
- }else window.scrollTo({top:0,behavior:!initial&&previous===current&&id==='home'&&!reduced.matches?'smooth':'instant'});
+ if(key==='example')$('#example').scrollIntoView({behavior:'instant'});
+ else window.scrollTo({top:0,behavior:'instant'});
+ if(!initial&&previous!==current){
+  const panel=$('[data-panel]:not([hidden])');
+  panel.tabIndex=-1;panel.focus({preventScroll:true})
+ }
+}
+function navigate(hash,inside=false){
+ if(current==='work'&&hash==='#hall'&&featured)select(rows.indexOf(featured),false);
+ if(current==='home'&&hash==='#hall'&&!inside&&!reduced.matches){walk();return}
+ if(hash!==location.hash)history.pushState({fromHall:current==='hall'},'',hash);
+ route()
 }
 if('scrollRestoration' in history)history.scrollRestoration='manual';
-addEventListener('hashchange',()=>route(false));addEventListener('scroll',mark,{passive:true});
+addEventListener('hashchange',()=>route(false));
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]');
  if(!a||!a.hash||e.defaultPrevented||a.target||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
  e.preventDefault();
- if(a.hash!==location.hash)history.pushState({},'',a.hash);
- route();
- const target=location.hash==='#work'?$('#work'):$('[data-panel]:not([hidden])');
- if(target){target.tabIndex=-1;target.focus({preventScroll:true})}
+ navigate(a.hash)
 });
+
+function syncBack(){
+ const fromHall=history.state?.fromHall;
+ const back=$('[data-panel]:not([hidden]) .back[href^="#"]');
+ if(back){
+  back.href=fromHall?'#hall':'#work';
+  const text=fromHall?t('返回展厅','Back to gallery'):t('返回代表作','Selected work');
+  if(back.querySelector('span'))back.querySelector('span').textContent=text;
+  else back.textContent='← '+text;
+ }
+}
+
 function theme(){
- root.dataset.theme=dark?'dark':'light';$('meta[name=theme-color]').content=dark?'#101010':'#ffffff';
+ root.dataset.theme=dark?'dark':'light';tintBar();
  $('#theme').setAttribute('aria-pressed',String(dark));$('#theme').setAttribute('aria-label',dark?t('浅色模式','Light mode'):t('深色模式','Dark mode'))
 }
 function translate(){
@@ -247,9 +386,9 @@ function translate(){
  $('#theme').setAttribute('aria-label',dark?t('浅色模式','Light mode'):t('深色模式','Dark mode'));$('nav').setAttribute('aria-label',t('主导航','Main navigation'));
  $('aside .filters').setAttribute('aria-label',t('筛选经历','Filter events'));$('.enlarge').setAttribute('aria-label',t('查看演出照片','Enlarge performance photo'));
  all('.close').forEach(b=>b.setAttribute('aria-label',t('关闭','Close')));
- syncPlayer();setTitle();prepareAlbum();updatePreview();render();cue(selectedCue);arrows(document);save('lang',lang)
+ galleryText();syncBack();syncPlayer();setTitle();prepareAlbum();updatePreview();render();cue(selectedCue);arrows(document);save('lang',lang)
 }
-$('#lang').onclick=()=>{lang=t('en','zh');translate();if(query.searchParams.has('lang')){query.searchParams.set('lang',lang);query.hash=location.hash;history.replaceState({},'',query)}};
+$('#lang').onclick=()=>{lang=t('en','zh');translate();if(query.searchParams.has('lang')){query.searchParams.set('lang',lang);query.hash=location.hash;history.replaceState(history.state,'',query)}};
 $('#theme').onclick=()=>{dark=!dark;save('appearance',dark?'dark':'light');theme()};
 theme();translate();route(true);
   const gain=$('#gain'),arm=$('.arm'),angle=$('#angle');

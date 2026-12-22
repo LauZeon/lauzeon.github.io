@@ -1,7 +1,7 @@
-@font-face{font-family:Smiley;src:url(assets/SmileySans-site.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Smiley;src:url(assets/SmileySans-site.woff2?v=19) format('woff2');font-display:swap}
 :root{
  --bg:#fff;--ink:#101011;--muted:#606066;--paper:#fff;--card:#fff;--line:#e5e5e7;
- --top:#ffffffed;--outline:#10101225;--tint:#f5f5f6;--soft:#f1eff8;--accent:#6240ba;
+ --top:#ffffffed;--outline:#10101225;--tint:#f5f5f6;--soft:#f7eee6;--accent:#165e8e;
  --permanent:#19191b;--button:#1d1d1f;--inverse:white;--shadow:none;
  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"PingFang SC","Microsoft Yahei",sans-serif;
  --display:Smiley,var(--sans);--nav:68px;--ease:cubic-bezier(.21,.75,.21,1);
@@ -9,7 +9,7 @@
 }
 :root[data-theme=dark]{
  --bg:#101010;--paper:#171717;--card:#181818;--ink:#fbfbfb;--muted:#b1b1b6;--tint:#202021;
- --line:#303033;--outline:#ffffff35;--top:#101010eb;--soft:#302945;--accent:#cab6ff;
+ --line:#303033;--outline:#ffffff35;--top:#101010eb;--soft:#213342;--accent:#f3c477;
  --button:#383839;--inverse:#121213;color-scheme:dark
 }
 *{box-sizing:border-box}
@@ -29,7 +29,7 @@ button{background:none;padding:0;border:0}
 button:active{transform:scale(.97)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:5px;border-radius:4px}
 [data-panel][tabindex="-1"]:focus,#work[tabindex="-1"]:focus{outline:0}
-::selection{background:#bea8ff65}
+::selection{background:#edb02e60}
 .shell,.wrap{width:min(88%,1120px);margin-inline:auto}
 header.topbar,body>header{position:sticky;top:0;z-index:8;background:var(--top);border:0;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
 .nav,nav.wrap{width:min(88%,1230px);height:var(--nav);margin-inline:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
@@ -96,3 +96,8 @@ footer.shell,footer.wrap{justify-content:space-between;gap:16px;border-top:1px s
  header #theme,header #lang,header .mini-play{min-width:30px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+body:not([data-page=home],[data-page=hall])>header:before{
+ content:'';height:3px;position:absolute;inset:0 0 auto;
+ background:linear-gradient(to right,#257fba 55%,#edb02e 55% 64%,#ba515b 64%);
+}

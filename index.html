@@ -15,21 +15,23 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="assets/lz.svg?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
 <link rel="preload" href="assets/silhouette.svg" as="image">
-<link rel="preload" href="assets/SmileySans-site.woff2" as="font" type="font/woff2" crossorigin>
-<script defer src="main.js?v=18"></script>
-<link rel="stylesheet" href="ui.css?v=18">
-<link rel="stylesheet" href="style.css?v=18">
-<script defer src="score.js?v=18"></script>
-<link rel="stylesheet" href="portfolio.css?v=18">
+<link rel="preload" href="assets/SmileySans-site.woff2?v=19" as="font" type="font/woff2" crossorigin>
+<script defer src="main.js?v=19"></script>
+<link rel="stylesheet" href="ui.css?v=19">
+<link rel="stylesheet" href="style.css?v=19">
+<script defer src="score.js?v=19"></script>
+<link rel="stylesheet" href="portfolio.css?v=19">
 </head>
-<body>
+<body data-page="home">
 <header class="topbar"><div class="shell nav">
  <a href="#home" class="brand"><img alt="" width="35" height="35" src="assets/lz.svg?v=3">LauZeon</a>
  <nav aria-label="主导航">
   <a href="#home" data-en="Home">首页</a>
+  <a href="#hall" data-en="Gallery">展厅</a>
   <a href="#work" data-en="Work">代表作</a>
   <a href="#journey" data-en="Timeline">经历</a>
   <a href="#life" data-en="Life">生活</a>
+  <a class="dock-contact" href="#connect" data-en="Contact">联系我</a>
  </nav>
  <div class="actions">
   <button class="mini-play" hidden><span class="meter"></span></button>
@@ -39,35 +41,73 @@
  </div>
 </div></header>
 <main>
-<div data-panel="home">
-<section id="home" aria-labelledby="identity">
- <div class="poster">
-  <div class="tableau">
+<section id="home" data-panel="home" aria-labelledby="identity">
+ <div class="landscape">
+  <div class="sky"></div>
+  <div class="far-wall"></div>
+  <div class="site-plane">
+   <div class="sunlight" aria-hidden="true"></div>
+   <svg class="birds" viewBox="0 0 150 70" aria-hidden="true">
+    <path d="M8 41q10 -3 17 4q4 -10 16 -13M73 18q11 -4 21 3q6 -10 19 -14M111 52q5 -3 12 0q6 -8 16 -9"/>
+   </svg>
+   <div class="building">
+    <svg viewBox="0 0 1000 540" class="facade" aria-hidden="true">
+     <path fill="var(--cast)" d="M178 420H828L997 478H336Z"/>
+     <path fill="var(--side)" d="M750 126L827 171V420H750Z"/>
+     <path fill="var(--face)" d="M178 126H750V420H178Z"/>
+     <path fill="var(--base)" d="M178 410H750V420H178Z"/>
+     <path fill="var(--portico)" d="M528 211H702V410H528Z"/>
+     <path fill="var(--inside)" d="M528 211H702V248H581V410H528Z"/>
+     <path fill="var(--shade)" d="M528 211L581 248V410H528Z"/>
+     <path fill="var(--shade)" d="M702 211L744 239V410H702Z" opacity=".21"/>
+     <path fill="var(--base)" d="M501 202H707L743 225H536Z"/>
+     <path fill="#f3eee6" d="M501 191H707V204H501Z"/>
+     <path fill="var(--side)" d="M707 191L743 214V225L707 204Z"/>
+    </svg>
     <div class="sitter">
      <img src="assets/jinming.webp" width="864" height="1152" alt="刘津铭 · Jinming Liu" fetchpriority="high">
     </div>
-    <a class="prototype" aria-label="双轮足机器人 · 3D 拆解" href="robot.html">
-     <img src="assets/motion-lab.webp" width="680" height="504" fetchpriority="high" alt="">
-     <span><b data-en="Explore the robot in 3D">双轮足机器人 · 3D 拆解</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5H6 M19 5v13"/></svg></span>
+    <a href="#hall" class="portal" aria-label="进入作品展厅">
+     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16H28M18 6l10 10-10 10"/></svg>
     </a>
-    <div class="sound">
-     <button class="player" type="button" aria-label="播放专注音乐" aria-pressed="false" disabled>
-      <span class="disc"><svg viewBox="0 0 24 24" class="start" aria-hidden="true"><path d="M8 5.8Q8 4.4 9.3 5.2L19 11.2Q20.3 12 19 12.8L9.3 18.8Q8 19.6 8 18.2Z"/></svg><svg viewBox="0 0 24 24" class="hold" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></span>
-      <span class="track"><b>Focus Mix</b><span class="meter"></span></span>
-     </button>
-     <small id="music-error" role="status"></small>
-    </div>
-  </div>
-  <div class="caption">
-   <h1 id="identity">Jinming Liu<span>.</span></h1>
-   <p><b>刘津铭</b><i aria-hidden="true">·</i><span data-en="Multimodal emotion &amp; robotics">多模态情感理解与具身智能</span></p>
+    <svg viewBox="0 0 1000 540" class="stairs" aria-hidden="true">
+     <path fill="var(--cast)" d="M524 410H700L863 473V489H407Z"/>
+     <g fill="var(--white)"><path d="M524 410H700L692 418H512Z M512 424H692L684 432H500Z M500 438H684L676 446H488Z M488 452H676L668 460H476Z M476 466H668L660 474H464Z"/></g>
+     <path fill="var(--base)" d="M512 418H692V424H512Z M500 432H684V438H500Z M488 446H676V452H488Z M476 460H668V466H476Z M464 474H660V480H464Z"/>
+     <path fill="var(--side)" d="M700 410V420L660 480V474L668 466V460L676 452V446L684 438V432L692 424V418Z"/>
+    </svg>
+   </div>
+   <a class="prototype" aria-label="双轮足机器人 · 3D 拆解" href="robot.html">
+    <img src="assets/motion-lab.webp" width="680" height="504" fetchpriority="high" alt="">
+    <span><b data-en="Explore the robot in 3D">双轮足机器人 · 3D 拆解</b> ↗</span>
+   </a>
   </div>
  </div>
- <a class="discover" href="#work"><span data-en="Explore work">探索作品</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
+ <div class="caption">
+  <h1 id="identity">Jinming Liu<span>.</span></h1>
+  <p><b>刘津铭</b><i aria-hidden="true">·</i><span data-en="Multimodal emotion &amp; robotics">多模态情感理解与具身智能</span></p>
+  <a class="discover" href="#hall"><span data-en="Enter gallery">进入展厅</span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M7 4l9 7-9 7z"/></svg></a>
+ </div>
+ <div class="sound">
+  <button class="player" type="button" aria-label="播放专注音乐" aria-pressed="false" disabled>
+   <span class="disc"><svg viewBox="0 0 24 24" class="start" aria-hidden="true"><path d="M8 5.8Q8 4.4 9.3 5.2L19 11.2Q20.3 12 19 12.8L9.3 18.8Q8 19.6 8 18.2Z"/></svg><svg viewBox="0 0 24 24" class="hold" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></span>
+   <span class="track"><b>Focus Mix</b><span class="meter"></span></span>
+  </button>
+  <small id="music-error" role="status"></small>
+ </div>
 </section>
-<section id="work" aria-labelledby="work-title">
+<section id="hall" data-panel="hall" hidden aria-labelledby="hall-title">
+ <h1 class="sr" id="hall-title" data-en="Project gallery">作品展厅</h1>
+ <div class="passage"></div>
+ <div class="steps">
+  <button class="previous" aria-label="上一件作品"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21M11 4l-8 8 8 8"/></svg></button>
+  <span class="folio" aria-live="polite">01 / 07</span>
+  <button class="next" aria-label="下一件作品"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button>
+ </div>
+</section>
+<section data-panel="work" hidden id="work" aria-labelledby="work-title">
  <div class="shell">
- <div class="heading"><h2 id="work-title" data-en="Selected work">代表作</h2><div class="work-filters" role="group" aria-label="筛选作品"><button data-en="All 7" data-topic-filter="all" aria-pressed="true">全部 7</button><button data-en="Robotics" data-topic-filter="eng" aria-pressed="false">机器人与控制</button><button data-en="Interaction" data-topic-filter="ai" aria-pressed="false">情感与交互</button><button data-en="AgriTech" data-topic-filter="agri" aria-pressed="false">智慧农业</button></div></div>
+ <div class="heading"><div class="index-title"><h2 id="work-title" data-en="Selected work">代表作</h2><a href="#hall" class="to-hall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l5-2v14l-5-2zM11 5l4-1v16l-4-1zM18 3l4-1v20l-4-1z"/></svg><span data-en="Gallery">展厅视图</span></a></div><div class="work-filters" role="group" aria-label="筛选作品"><button data-en="All 7" data-topic-filter="all" aria-pressed="true">全部 7</button><button data-en="Robotics" data-topic-filter="eng" aria-pressed="false">机器人与控制</button><button data-en="Interaction" data-topic-filter="ai" aria-pressed="false">情感与交互</button><button data-en="AgriTech" data-topic-filter="agri" aria-pressed="false">智慧农业</button></div></div>
  <div class="catalogue">
   <a class="proof" href="robot.html" tabindex="-1" aria-hidden="true">
     <div class="proof-art"></div>
@@ -120,7 +160,6 @@
  </div>
  </div>
 </section>
-</div>
 <section class="shell inner project" id="embodied" data-panel="embodied" hidden>
  <a class="inline back" href="#work"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span data-en="Selected work">返回代表作</span></a>
  <div class="study"><div><div class="kicker">2026.07</div><h1 data-en="Emotion-aware robotics">情感理解与具身交互</h1><div data-en="19th Chinese Collegiate Computing Competition · National first prize" class="recognition">第十九届中国大学生计算机设计大赛 · 全国一等奖</div><p data-en="How should a robot respond when the same “I’m fine” comes with different tones and gestures? Our 2026 competition project connects emotion understanding to embodied interaction.">同一句“我没事”，语气和动作不同，机器人应该给出怎样的回应？2026 年的计设作品把情感理解和具身智能放到同一段互动中。</p><p data-en="Try a hypothetical interaction. Change the cues to see when a robot might respond and when asking first would be more appropriate.">这里用一个假设场景演示设计思路。选择不同线索，看看机器人什么时候可以回应，什么时候先询问会更合适。</p><a class="inline" href="#paper"><span data-en="Related paper · Affective-CoT">相关论文 · Affective-CoT</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><div class="scenario"><div class="simulation"><span data-en="Illustrative scenario">交互示例 · 假设情境</span></div><h2><span data-en="“I’m fine.”">“我没事。”</span></h2><div class="variants"><button data-en="Relaxed" aria-pressed="false">语气轻快</button><button data-en="Hesitant" aria-pressed="true">短暂停顿</button><button data-en="Stop signal" aria-pressed="false">示意暂停</button></div><div aria-live="polite"><div class="response" hidden><p data-en="The speaker looks up briefly and returns to their task, speaking steadily.">语速平稳，看向机器人后继续做手头的事。</p><strong data-en="“Okay, I’m here.” Then give them space.">“好，我在旁边。” 说完留出空间。</strong></div><div class="response"><p data-en="A two-second pause and quieter voice leave the cause uncertain.">说话前停了两秒，声音变轻。仅凭这些线索还不能确定原因。</p><strong data-en="“Would you like company, or should I come back later?” Wait for a choice.">“想让我陪你一会儿，还是等下再来？” 等对方选择。</strong></div><div class="response" hidden><p data-en="The person raises a hand to stop the exchange and turns away.">对方抬手示意停止，同时转身。</p><strong data-en="Stop approaching and asking questions. Let the person initiate again.">暂停靠近，结束追问，等对方再次发起互动。</strong></div></div></div></div>

@@ -6,6 +6,10 @@ const save=(k,v)=>{try{localStorage.setItem('lz-'+k,v)}catch{}};
 const query=new URL(location.href),requested=query.searchParams.get('lang');
 let zh=(requested||read('lang')||'zh')!=='en',dark=read('appearance')==='dark';
 const tr=(a,b)=>zh?a:b;
+if(query.searchParams.get('from')==='hall'){
+ const back=$('.return'),label=back.querySelector('span');
+ back.href='./#hall';label.textContent='返回展厅';label.dataset.en='Back to gallery';
+}
 const labels=all('[data-en]');
 labels.forEach(e=>e.dataset.zh=e.textContent);
 const data=[
