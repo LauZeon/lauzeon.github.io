@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const read=k=>{try{return localStorage.getItem('lz-'+k)}catch{return null}};
 const save=(k,v)=>{try{localStorage.setItem('lz-'+k,v)}catch{}};
 const root=document.documentElement,query=new URL(location.href),reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let lang=(query.searchParams.get('lang')||read('lang')||'zh')==='en'?'en':'zh',dark=read('theme')!=='light';
+let lang=(query.searchParams.get('lang')||read('lang')||'zh')==='en'?'en':'zh',dark=read('appearance')==='dark';
 const t=(a,b)=>lang==='zh'?a:b;
 const items=all('[data-en]');
 items.forEach(e=>e.dataset.zh=e.textContent);
@@ -100,99 +100,43 @@ all('[data-copy]').forEach(b=>b.onclick=async()=>{
  try{await navigator.clipboard.writeText(v);$('#copy-status').textContent=t('已复制 ','Copied ')+v}
  catch{const r=document.createRange();r.selectNodeContents(b.previousElementSibling.lastElementChild);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('#copy-status').textContent=t('已选中，请使用系统复制。','Selected. Use the system copy command.')}
 });
-// Draw each ribbon only on resize. The compositor handles movement between frames.
-const motion=$('#motion'),scene=$('.art'),canvas=$('#signal');
-let playing=!reduced.matches&&read('light-motion')!=='off';
-function labelMotion(){
- motion.setAttribute('aria-pressed',String(playing));
- motion.title=playing?t('暂停光带动画','Pause animation'):t('播放光带动画','Play animation');
- motion.setAttribute('aria-label',motion.title);
- scene.classList.toggle('paused',!playing)
+// A shared, keyboard-accessible contact sheet. The chosen preview does not move the index.
+const topics=all('[data-topic-filter]'),rows=all('.project-row'),proof=$('.proof');
+let featured=rows[0];
+function updatePreview(row=featured){
+ featured=row;
+ rows.forEach(a=>a.classList.toggle('selected',a===row));
+ proof.href=row.href;
+ proof.querySelector('span').textContent=row.querySelector('strong').textContent;
+ proof.querySelector('b').textContent='0'+row.dataset.index+' / 07';
+ if(proof.dataset.frame!==row.dataset.frame){
+  const img=row.querySelector('img').cloneNode();
+  img.loading='eager';img.decoding='async';
+  proof.dataset.frame=row.dataset.frame;
+  $('.proof-art').replaceChildren(img)
+ }
 }
-function toggleMotion(){
- playing=!playing; save('light-motion',playing?'on':'off');labelMotion()
-}
-motion.onclick=toggleMotion;
-reduced.addEventListener('change',e=>{playing=!e.matches&&read('light-motion')!=='off';labelMotion()});
-let pending=0;
-function wave(){
- if(pending)return;
- pending=requestAnimationFrame(()=>{
-  pending=0;
-  const width=canvas.clientWidth,height=canvas.clientHeight;
-  if(!width||!height)return;
-  const ctx=canvas.getContext('2d'),d=Math.min(2,devicePixelRatio||1,2880/width);
-  const w=canvas.width=Math.round(width*d),h=canvas.height=Math.round(height*d);
-  const small=innerWidth<=720;
-  ctx.scale(w,h);
-  ctx.globalCompositeOperation=dark?'lighter':'source-over';
-  const line=(t,type)=>{
-   ctx.beginPath();
-   if(small){
-    ctx.moveTo(-.03,.25+.36*t);
-    ctx.bezierCurveTo(.18,.22+.34*t,.28,.98-.49*t,.58,.58-.1*t);
-    ctx.bezierCurveTo(.78,.26+.32*t,.95,.56-.45*t,1.04,.08+.32*t);
-   }else if(type===0){
-    ctx.moveTo(-.05,.91-.34*t);
-    ctx.bezierCurveTo(.23,.62+.42*t,.37,1.13-.18*t,.58,.49+.08*t);
-    ctx.bezierCurveTo(.74,.02+.34*t,.85,.87-.23*t,1.05,.03+.42*t)
-   }else{
-    ctx.moveTo(-.05,.51+.3*t);
-    ctx.bezierCurveTo(.18,1.13-.12*t,.43,.86+.25*t,.64,.54-.17*t);
-    ctx.bezierCurveTo(.83,.05+.59*t,.98,.17+.23*t,1.04,.76-.5*t)
-   }
-  };
-  const gradient=ctx.createLinearGradient(0,0,1,0);
-  for(const [p,c] of (small?[[0,'#956aff'],[.2,'#e1caff'],[.46,'#704bff'],[.85,'#cea4ff'],[1,'#7f54ec']]:[[0,'#9f63ff'],[.17,'#34185e'],[.31,'#412183'],[.49,'#9660ff'],[.59,'#eabaff'],[.78,'#6037ff'],[.9,'#b58cff'],[1,'#7842f8']]))gradient.addColorStop(p,c);
-  ctx.strokeStyle=gradient;
-  const stroke=(t,k,pixels,alpha)=>{
-   line(t,k);ctx.lineWidth=pixels/height;ctx.globalAlpha=alpha*(dark?1:.92);ctx.stroke()
-  };
-  for(let k=0;k<(small?1:2);k++){
-   const power=k?.46:1;
-   for(let i=0;i<84;i++){
-    const t=i/83;
-    stroke(t,k,1.05,power*(.013+.088*(1-t)**3));
-    if(i%3===0)stroke(t,k,5,power*.009*(1-t))
-   }
-   for(const [radius,a] of [[44,.009],[26,.015],[14,.03],[6,.04],[2,.082],[.72,.34]])stroke(.018,k,radius,a*power);
-   for(let i=0;i<14;i++)stroke(.22+i*.009,k,.54,power*(.17-i*.009));
-  }
-  ctx.setTransform(d,0,0,d,0,0);
-  let seed=143;
-  const rng=()=>{seed=seed*16807%2147483647;return seed/2147483647};
-  for(let i=0;i<Math.min(290,width*.21);i++){
-   const x=rng(),y=rng(),r=.28+rng()**3*1.08;
-   if(!small&&x<.43&&y<.78)continue;
-   ctx.fillStyle=dark?'#ccb2ff':'#7d53f3';ctx.globalAlpha=(.07+.46*rng())*(r>.78?1:.68);
-   ctx.beginPath();ctx.arc(x*width,y*height,r,0,2*Math.PI);ctx.fill()
-  }
- })
-}
-new ResizeObserver(wave).observe(canvas);
-new IntersectionObserver(([entry])=>{scene.classList.toggle('out',!entry.isIntersecting)}).observe(scene);
-const pointer=matchMedia('(hover:hover) and (pointer:fine)');
-$('#home').addEventListener('pointermove',e=>{
- if(!playing||!pointer.matches||reduced.matches)return;
- const r=scene.getBoundingClientRect();
- scene.style.setProperty('--dx',((e.clientX-r.left)/r.width-.5)*26+'px');
- scene.style.setProperty('--dy',((e.clientY-r.top)/r.height-.5)*20+'px')
-},{passive:true});
-$('#home').addEventListener('pointerleave',()=>{scene.style.setProperty('--dx','0px');scene.style.setProperty('--dy','0px')});
-// Project directory and galleries share the site's language and hash navigation.
-const topics=all('[data-topic-filter]');
-function chooseTopic(key){
- const show=e=>key==='all'||e.dataset.topic===key;
- topics.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topicFilter===key)));
- all('[data-topic]').forEach(a=>a.hidden=!show(a));
- const shown=all('.duo a:not([hidden])').length;
- $('.duo').hidden=!shown;$('.duo').classList.toggle('solo',shown===1)
-}
+rows.forEach(a=>{
+ a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')updatePreview(a)});
+ a.addEventListener('focus',()=>updatePreview(a));
+});
 topics.forEach(b=>b.onclick=()=>{
- chooseTopic(b.dataset.topicFilter);
- if($('#work').getBoundingClientRect().top<parseFloat(getComputedStyle(root).getPropertyValue('--nav')))$('#work').scrollIntoView({block:'start'});
+ const key=b.dataset.topicFilter;
+ topics.forEach(tab=>tab.setAttribute('aria-pressed',String(tab===b)));
+ rows.forEach(row=>row.hidden=key!=='all'&&key!==row.dataset.topic);
+ updatePreview(rows.find(row=>!row.hidden));
  active('work')
 });
+const player=$('.player'),mini=$('.mini-play');
+let mainInSight=true;
+function syncPlayer(){
+ const live=player.getAttribute('aria-pressed')==='true';
+ player.setAttribute('aria-label',live?t('暂停专注音乐','Pause Focus Mix'):t('播放专注音乐','Play Focus Mix'));
+ mini.setAttribute('aria-label',t('暂停专注音乐','Pause Focus Mix'));
+ mini.hidden=!live||mainInSight&&current==='home';
+}
+new IntersectionObserver(entries=>{mainInSight=entries[0].isIntersecting;syncPlayer()},{rootMargin:'-68px 0px 0px'}).observe(player);
+player.addEventListener('score-change',syncPlayer);
 all('.variants button').forEach((b,n)=>b.onclick=()=>{
  all('.variants button').forEach((el,i)=>el.setAttribute('aria-pressed',String(n===i)));
  all('.response').forEach((el,i)=>el.hidden=n!==i)
@@ -223,6 +167,7 @@ function shiftPhoto(gallery,direction){
  updateAlbum(gallery,slides.findIndex(s=>s.getAttribute('aria-pressed')==='true')+direction)
 }
 function prepareAlbum(){
+ $('.prototype').setAttribute('aria-label',t('双轮足机器人 · 3D 拆解','Explore the robot in 3D'));
  $('.work-filters').setAttribute('aria-label',t('筛选作品','Filter projects'));
  const gallery=$('.project:not([hidden]) .album');
  if(!gallery)return;
@@ -265,6 +210,7 @@ function setTitle(){
  document.title=t('刘津铭','Jinming Liu')+' · '+t(...(titles[current]||[$("#"+current+" h1")?.textContent,$("#"+current+" h1")?.textContent]))+' | LauZeon'
 }
 function route(initial=false){
+ const previous=current;
  const key=location.hash.slice(1),alias={projects:'work',robot:'work',research:'paper',example:'paper',honors:'journey',about:'home',moments:'life'},id=alias[key]||key;
  current=all('[data-panel]').some(p=>p.dataset.panel===id)?id:'home';
  for(const d of [lightbox,contact])if(d.open)d.close();
@@ -272,19 +218,28 @@ function route(initial=false){
  active(!['journey','life','home'].includes(current)||id==='work'?'work':current);setTitle();
  prepareAlbum();
  if(key==='connect')contact.showModal();
+ syncPlayer()
  if(key==='honors'){filter='award';render()}
  
  if(id==='work'||key==='example'){
   const target=key==='example'?$('#example'):$('#work');
-  target.scrollIntoView({behavior:!initial&&!reduced.matches?'smooth':'instant'})
- }else window.scrollTo({top:0,behavior:'instant'});
+  target.scrollIntoView({behavior:!initial&&previous===current&&!reduced.matches?'smooth':'instant'})
+ }else window.scrollTo({top:0,behavior:!initial&&previous===current&&id==='home'&&!reduced.matches?'smooth':'instant'});
 }
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 addEventListener('hashchange',()=>route(false));addEventListener('scroll',mark,{passive:true});
-document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.hash&&a.href===location.href&&!e.defaultPrevented){e.preventDefault();route()}});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');
+ if(!a||!a.hash||e.defaultPrevented||a.target||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();
+ if(a.hash!==location.hash)history.pushState({},'',a.hash);
+ route();
+ const target=location.hash==='#work'?$('#work'):$('[data-panel]:not([hidden])');
+ if(target){target.tabIndex=-1;target.focus({preventScroll:true})}
+});
 function theme(){
- root.dataset.theme=dark?'dark':'light';$('meta[name=theme-color]').content=dark?'#0a0912':'#f8f7fc';
- $('#theme').setAttribute('aria-pressed',String(dark));$('#theme').setAttribute('aria-label',dark?t('浅色模式','Light mode'):t('深色模式','Dark mode'));wave()
+ root.dataset.theme=dark?'dark':'light';$('meta[name=theme-color]').content=dark?'#101010':'#ffffff';
+ $('#theme').setAttribute('aria-pressed',String(dark));$('#theme').setAttribute('aria-label',dark?t('浅色模式','Light mode'):t('深色模式','Dark mode'))
 }
 function translate(){
  root.lang=lang;items.forEach(e=>e.textContent=e.dataset[lang]);
@@ -292,10 +247,10 @@ function translate(){
  $('#theme').setAttribute('aria-label',dark?t('浅色模式','Light mode'):t('深色模式','Dark mode'));$('nav').setAttribute('aria-label',t('主导航','Main navigation'));
  $('aside .filters').setAttribute('aria-label',t('筛选经历','Filter events'));$('.enlarge').setAttribute('aria-label',t('查看演出照片','Enlarge performance photo'));
  all('.close').forEach(b=>b.setAttribute('aria-label',t('关闭','Close')));
- labelMotion();setTitle();prepareAlbum();render();cue(selectedCue);arrows(document);save('lang',lang)
+ syncPlayer();setTitle();prepareAlbum();updatePreview();render();cue(selectedCue);arrows(document);save('lang',lang)
 }
 $('#lang').onclick=()=>{lang=t('en','zh');translate();if(query.searchParams.has('lang')){query.searchParams.set('lang',lang);query.hash=location.hash;history.replaceState({},'',query)}};
-$('#theme').onclick=()=>{dark=!dark;save('theme',dark?'dark':'light');theme()};
+$('#theme').onclick=()=>{dark=!dark;save('appearance',dark?'dark':'light');theme()};
 theme();translate();route(true);
   const gain=$('#gain'),arm=$('.arm'),angle=$('#angle');
   let theta=0,velocity=0,frame=0,last=0,phase=0;

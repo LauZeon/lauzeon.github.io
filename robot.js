@@ -4,7 +4,7 @@ const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)];
 const read=k=>{try{return localStorage.getItem('lz-'+k)}catch{return null}};
 const save=(k,v)=>{try{localStorage.setItem('lz-'+k,v)}catch{}};
 const query=new URL(location.href),requested=query.searchParams.get('lang');
-let zh=(requested||read('lang')||'zh')!=='en',dark=read('theme')!=='light';
+let zh=(requested||read('lang')||'zh')!=='en',dark=read('appearance')==='dark';
 const tr=(a,b)=>zh?a:b;
 const labels=all('[data-en]');
 labels.forEach(e=>e.dataset.zh=e.textContent);
@@ -158,9 +158,9 @@ function translate(){
  for(const [q,t] of Object.entries(entries))all(q).forEach(b=>{b.title=tr(...t);b.setAttribute('aria-label',tr(...t))});
  setSpin(spin);partText();showPhoto(photo);schedule()
 }
-function theme(){document.documentElement.dataset.theme=dark?'dark':'light';$('#theme').setAttribute('aria-pressed',String(dark));$('#theme').title=dark?tr('浅色模式','Light mode'):tr('深色模式','Dark mode');$('#theme').setAttribute('aria-label',$('#theme').title);$('meta[name=theme-color]').content=dark?'#0a0912':'#f8f7fc'}
+function theme(){document.documentElement.dataset.theme=dark?'dark':'light';$('#theme').setAttribute('aria-pressed',String(dark));$('#theme').title=dark?tr('浅色模式','Light mode'):tr('深色模式','Dark mode');$('#theme').setAttribute('aria-label',$('#theme').title);$('meta[name=theme-color]').content=dark?'#101010':'#ffffff'}
 $('#lang').onclick=()=>{zh=!zh;translate();save('lang',zh?'zh':'en');if(requested){query.searchParams.set('lang',zh?'zh':'en');query.hash=location.hash;try{history.replaceState({},'',query)}catch{}}};
-$('#theme').onclick=()=>{dark=!dark;theme();save('theme',dark?'dark':'light')};
+$('#theme').onclick=()=>{dark=!dark;theme();save('appearance',dark?'dark':'light')};
 const studies=[];
 function drawStudy(kind,yaw,pitch,scale){
  const c=$('#'+kind),view=robotViewport(c,makeRobot(kind));let start=null,frame=0;
@@ -186,7 +186,7 @@ function switchPage(){
  window.scrollTo({top:0,behavior:'instant'})
 }
 if('scrollRestoration' in history)history.scrollRestoration='manual';
-addEventListener('hashchange',switchPage);addEventListener('load',switchPage);switchPage();
+addEventListener('hashchange',switchPage);addEventListener('load',()=>requestAnimationFrame(switchPage));switchPage();
 all('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{if(a.hash===location.hash){e.preventDefault();switchPage()}}));
 
 if(requested)save('lang',zh?'zh':'en');theme();translate();modes();moment();paint()

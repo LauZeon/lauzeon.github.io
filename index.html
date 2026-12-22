@@ -1,26 +1,26 @@
 <!doctype html>
-<html lang="zh" data-theme="dark">
+<html lang="zh" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a0912">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="刘津铭 Jinming Liu，广东技术师范大学计算机科学与技术本科生。多模态情感理解与具身智能，MER 2025 DES 赛道冠军团队成员，双轮足机器人开发者。">
 <meta property="og:title" content="刘津铭 · Jinming Liu | LauZeon">
 <meta property="og:description" content="多模态情感理解与具身智能 · 双轮足机器人及 Affective-CoT 研究">
 <meta property="og:type" content="profile">
 <title>刘津铭 · Jinming Liu | 多模态情感理解与具身智能</title>
 <meta property="og:image" content="https://lauzeon.github.io/assets/jinming.webp">
-<script>try{if(localStorage.getItem('lz-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+<script>try{if(localStorage.getItem('lz-appearance')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
 <link rel="icon" href="favicon.ico?v=3" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/svg+xml" sizes="any" href="assets/lz.svg?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
+<link rel="preload" href="assets/silhouette.svg" as="image">
 <link rel="preload" href="assets/SmileySans-site.woff2" as="font" type="font/woff2" crossorigin>
-
-
-<script defer src="main.js?v=11"></script>
-<link rel="stylesheet" href="ui.css?v=11">
-<link rel="stylesheet" href="style.css?v=11">
-<link rel="stylesheet" href="portfolio.css?v=11">
+<script defer src="main.js?v=18"></script>
+<link rel="stylesheet" href="ui.css?v=18">
+<link rel="stylesheet" href="style.css?v=18">
+<script defer src="score.js?v=18"></script>
+<link rel="stylesheet" href="portfolio.css?v=18">
 </head>
 <body>
 <header class="topbar"><div class="shell nav">
@@ -32,6 +32,7 @@
   <a href="#life" data-en="Life">生活</a>
  </nav>
  <div class="actions">
+  <button class="mini-play" hidden><span class="meter"></span></button>
   <button id="lang" aria-label="Switch to English">EN</button>
   <button id="theme" aria-label="切换外观"><svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><path d="M12 2V.8M12 23.2V22M2 12H.8m22.4 0H22M4.2 4.2l1.2 1.2m13.2 13.2 1.2 1.2m0-15.6-1.2 1.2M5.4 18.6l-1.2 1.2M18 12a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M20.9 14A9 9 0 1 1 10 3a7.8 7.8 0 0 0 10.9 11Z"/></svg></button>
   <a class="contact" href="#connect"><span data-en="Contact">联系我</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18.5 5.5M6 5.5h12.5V18"/></svg></a>
@@ -39,48 +40,90 @@
 </div></header>
 <main>
 <div data-panel="home">
- <section class="hero" id="home">
-  <div class="shell split">
-   <div class="intro">
-    <div class="name-line" data-en="刘津铭">Jinming Liu</div>
-    <h1><span data-en="Jinming Liu">刘津铭</span><i>.</i></h1>
-    <h2 data-en="Multimodal AI &amp; robotics">多模态情感理解与具身智能</h2>
-    <p class="bio"><span data-en="Computer Science · Guangdong Polytechnic Normal University, Class of 2027">广东技术师范大学 · 计算机科学与技术 · 2027 届</span><span data-en="Part of the team that won the MER 2025 DES track.">MER 2025 情感描述赛道全球冠军团队成员</span></p>
-    <div class="cta"><a href="#work" class="solid"><span data-en="Explore work">探索作品</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><a href="#journey" class="secondary"><span data-en="Experience">经历与荣誉</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h17M14 5.5l6.5 6.5-6.5 6.5"/></svg></a></div>
-   </div>
-   <div class="art">
-    <canvas id="signal" aria-hidden="true"></canvas>
-    <div class="photo"><img src="assets/jinming.webp" srcset="assets/jinming-sm.webp 540w, assets/jinming.webp 864w" sizes="(max-width:720px) 85vw, (max-width:1240px) 460px, 565px" width="864" height="1152" alt="刘津铭 · Jinming Liu" fetchpriority="high"></div>
-   </div>
-   <button id="motion" aria-label="暂停光带动画" title="暂停光带动画"><svg viewBox="0 0 24 24" aria-hidden="true" class="pause"><path d="M8.3 6.2v11.6m7.4-11.6v11.6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="play"><path d="M7 5.4 18.5 12 7 18.6Z"/></svg></button>
-  </div>
- </section>
- <section class="shell works" id="work">
-  <div class="heading"><h2 data-en="Selected work">代表作</h2><div class="work-filters" role="group" aria-label="筛选作品"><button data-en="All 7" data-topic-filter="all" aria-pressed="true">全部 7</button><button data-en="Robotics" data-topic-filter="eng" aria-pressed="false">机器人与控制</button><button data-en="Interaction" data-topic-filter="ai" aria-pressed="false">情感与交互</button><button data-en="AgriTech" data-topic-filter="agri" aria-pressed="false">智慧农业</button></div></div>
-  <div class="duo">
-   <a class="feature field" data-topic="eng" href="robot.html" id="robot">
-    <div class="frame"><img src="assets/rover.webp" alt="" width="840" height="780" decoding="async"></div>
-    <div class="feature-body"><div class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg><span data-en="Embodied AI">具身智能</span></div>
-     <h3 data-en="Wheel-legged robot">双轮足机器人</h3>
-     <p>Jetson Orin Nano Super<br>DJI RoboMaster M3508 P19</p>
-     <span class="go"><span data-en="Explore in 3D">交互式 3D 拆解</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h17M14 5.5l6.5 6.5-6.5 6.5"/></svg></span>
+<section id="home" aria-labelledby="identity">
+ <div class="poster">
+  <div class="tableau">
+    <div class="sitter">
+     <img src="assets/jinming.webp" width="864" height="1152" alt="刘津铭 · Jinming Liu" fetchpriority="high">
     </div>
-   </a>
-   <a class="feature affect" data-topic="ai" href="#paper">
-    <div class="frame"><img src="assets/emotion.webp" width="760" height="760" decoding="async" alt=""></div>
-    <div class="feature-body"><div class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 10v4m4-9v14m4-16v18m4-14v10m4-11v12m3-8v4"/></svg><span data-en="Affective computing">情感计算</span></div>
-     <h3>Affective-CoT</h3>
-     <p><span data-en="ACM MM 2025 · Second author">ACM MM 2025 · 论文第二作者</span><br><span data-en="MER 2025 · DES winner">MER 2025 · DES 赛道全球冠军</span></p>
-     <span class="go"><span data-en="Read the research">研究与实例</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h17M14 5.5l6.5 6.5-6.5 6.5"/></svg></span>
+    <a class="prototype" aria-label="双轮足机器人 · 3D 拆解" href="robot.html">
+     <img src="assets/motion-lab.webp" width="680" height="504" fetchpriority="high" alt="">
+     <span><b data-en="Explore the robot in 3D">双轮足机器人 · 3D 拆解</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5H6 M19 5v13"/></svg></span>
+    </a>
+    <div class="sound">
+     <button class="player" type="button" aria-label="播放专注音乐" aria-pressed="false" disabled>
+      <span class="disc"><svg viewBox="0 0 24 24" class="start" aria-hidden="true"><path d="M8 5.8Q8 4.4 9.3 5.2L19 11.2Q20.3 12 19 12.8L9.3 18.8Q8 19.6 8 18.2Z"/></svg><svg viewBox="0 0 24 24" class="hold" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></span>
+      <span class="track"><b>Focus Mix</b><span class="meter"></span></span>
+     </button>
+     <small id="music-error" role="status"></small>
     </div>
+  </div>
+  <div class="caption">
+   <h1 id="identity">Jinming Liu<span>.</span></h1>
+   <p><b>刘津铭</b><i aria-hidden="true">·</i><span data-en="Multimodal emotion &amp; robotics">多模态情感理解与具身智能</span></p>
+  </div>
+ </div>
+ <a class="discover" href="#work"><span data-en="Explore work">探索作品</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
+</section>
+<section id="work" aria-labelledby="work-title">
+ <div class="shell">
+ <div class="heading"><h2 id="work-title" data-en="Selected work">代表作</h2><div class="work-filters" role="group" aria-label="筛选作品"><button data-en="All 7" data-topic-filter="all" aria-pressed="true">全部 7</button><button data-en="Robotics" data-topic-filter="eng" aria-pressed="false">机器人与控制</button><button data-en="Interaction" data-topic-filter="ai" aria-pressed="false">情感与交互</button><button data-en="AgriTech" data-topic-filter="agri" aria-pressed="false">智慧农业</button></div></div>
+ <div class="catalogue">
+  <a class="proof" href="robot.html" tabindex="-1" aria-hidden="true">
+    <div class="proof-art"></div>
+    <div class="proof-label"><span></span><b>01 / 07</b></div>
+  </a>
+  <div class="register">
+   <a class="project-row robot-row" href="robot.html" data-topic="eng" data-index="1" data-frame="robot">
+    <span class="ordinal">01</span>
+    <div class="tile"><img src="assets/motion-lab.webp" loading="lazy" alt=""></div>
+    <div><strong data-en="Wheel-legged robot">双轮足机器人</strong><small data-en="Working prototype · Exploded 3D view">实体样机 · 交互式 3D 拆解</small></div>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5H6 M19 5v13"/></svg>
+   </a>
+   <a class="project-row paper-row" href="#paper" data-topic="ai" data-index="2" data-frame="paper">
+    <span class="ordinal">02</span>
+    <div class="tile"><img src="assets/emotion.webp" loading="lazy" alt=""></div>
+    <div><strong data-en="Affective-CoT">Affective-CoT</strong><small data-en="ACM MM 2025 · MER DES winner">ACM MM 2025 · MER 描述赛道全球冠军</small></div>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5H6 M19 5v13"/></svg>
+   </a>
+   <a class="project-row embodied-row" href="#embodied" data-topic="ai" data-index="3" data-frame="embodied">
+    <span class="ordinal">03</span>
+    <div class="tile"><img src="assets/voices.svg" loading="lazy" alt=""></div>
+    <div><strong data-en="Emotion-aware robotics">情感理解与具身交互</strong><small data-en="2026 Computing Competition · National 1st">2026 计设 · 全国一等奖</small></div>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5H6 M19 5v13"/></svg>
+   </a>
+   <a class="project-row avatar-row" href="#avatar" data-topic="ai" data-index="4" data-frame="avatar">
+    <span class="ordinal">04</span>
+    <div class="tile"><img src="assets/work/avatar5.webp" loading="lazy" alt=""></div>
+    <div><strong data-en="Digital human design">数字人角色设计</strong><small data-en="Turnarounds and facial expressions">多视角设定与表情设计</small></div>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5H6 M19 5v13"/></svg>
+   </a>
+   <a class="project-row agri-row" href="#agri" data-topic="agri" data-index="5" data-frame="agri">
+    <span class="ordinal">05</span>
+    <div class="tile"><img src="assets/mer-team.webp" loading="lazy" alt=""></div>
+    <div><strong data-en="Smart agriculture">智农云鉴</strong><small data-en="Blockchain traceability · 2025 National 2nd">智慧农业与区块链 · 2025 计设全国二等奖</small></div>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5H6 M19 5v13"/></svg>
+   </a>
+   <a class="project-row tracking-row" href="#tracking" data-topic="eng" data-index="6" data-frame="tracking">
+    <span class="ordinal">06</span>
+    <div class="tile"><img src="assets/work/063.webp" loading="lazy" alt=""></div>
+    <div><strong data-en="Mobile vision platform">运动小车与视觉云台</strong><small data-en="Electronic Design Contest · Guangdong 3rd">全国大学生电子设计竞赛 · 广东赛区三等奖</small></div>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5H6 M19 5v13"/></svg>
+   </a>
+   <a class="project-row rescue-row" href="#rescue" data-topic="eng" data-index="7" data-frame="rescue">
+    <span class="ordinal">07</span>
+    <div class="tile"><img src="assets/robot-lab-photo.webp" loading="lazy" alt=""></div>
+    <div><strong data-en="Rescue robot">越障救援机器人</strong><small data-en="Engineering Skills · Provincial 2nd">广东省工科赛 · 省级二等奖</small></div>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5H6 M19 5v13"/></svg>
    </a>
   </div>
-  <div class="registry"><a class="project-row embodied-row" href="#embodied" data-topic="ai"><div class="tile"><svg viewBox="0 0 76 54" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="soundbg" x2=".85" y2="1"><stop stop-color="#4632a1"/><stop offset="1" stop-color="#130e30"/></linearGradient><linearGradient id="soundline" y2="1" x2=".8"><stop stop-color="#f9dfff"/><stop offset="1" stop-color="#9755fa"/></linearGradient></defs><path fill="url(#soundbg)" d="M0 0h76v54H0z"/><g stroke-linejoin="round" stroke-linecap="round"><path fill="#9f62ff" stroke="#c8a4ff" d="M34 26c0-7 7-12 16-12s16 5 16 13c0 4-2 8-5 10l2 6-9-4c-12 2-20-4-20-13Z"/><path stroke="url(#soundline)" stroke-width="1.5" fill="#291856" d="M10 24c0-9 8-16 20-16s20 7 20 16-8 16-20 16l-6-1-10 5 2-8c-4-3-6-7-6-12Z"/><path stroke="#f8f3ff" stroke-width="2.6" d="M18 22v4m5-7v10m5-14v18m5-13v9m5-11v12m5-8v4"/></g></svg></div><div><strong data-en="Emotion-aware robotics">情感理解与具身交互</strong><small data-en="Computing competition · National 1st">中国大学生计算机设计大赛 · 全国一等奖</small></div><time>2026.07</time><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></a><a class="project-row avatar-row" href="#avatar" data-topic="ai"><div class="tile"><img loading="lazy" width="75" height="53" src="assets/work/avatar5.webp" alt=""></div><div><strong data-en="Digital human design">数字人角色设计</strong><small data-en="Character and expression studies">角色三视图与表情设计</small></div><time>2026.03</time><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></a><a class="project-row agri-row" href="#agri" data-topic="agri"><div class="tile"><img loading="lazy" width="75" height="53" src="assets/mer-team.webp" alt=""></div><div><strong data-en="Smart agriculture">智农云鉴</strong><small data-en="Blockchain traceability · National 2nd">智慧农业与区块链 · 计设全国二等奖</small></div><time>2025.08</time><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></a><a class="project-row tracking-row" href="#tracking" data-topic="eng"><div class="tile"><img loading="lazy" width="75" height="53" src="assets/work/063.webp" alt=""></div><div><strong data-en="Mobile vision platform">运动小车与视觉云台</strong><small data-en="Electronics design · Guangdong 3rd">全国大学生电子设计竞赛 · 广东赛区三等奖</small></div><time>2025.07</time><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></a><a class="project-row rescue-row" href="#rescue" data-topic="eng"><div class="tile"><img loading="lazy" width="75" height="53" src="assets/robot-lab-photo.webp" alt=""></div><div><strong data-en="Rescue robot">越障救援机器人</strong><small data-en="Engineering skills · Provincial 2nd">广东省工科赛 · 省级二等奖</small></div><time>2024.10</time><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></a></div>
- </section>
+ </div>
+ </div>
+</section>
 </div>
 <section class="shell inner project" id="embodied" data-panel="embodied" hidden>
  <a class="inline back" href="#work"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span data-en="Selected work">返回代表作</span></a>
- <div class="study"><div><div class="kicker">2026.07</div><h1 data-en="Emotion-aware robotics">情感理解与具身交互</h1><div data-en="19th Chinese Collegiate Computing Competition · National first prize" class="recognition">第十九届中国大学生计算机设计大赛 · 全国一等奖</div><p data-en="How should a robot respond when the same “I’m fine” comes with different tones and gestures? Our 2026 competition project connects emotion understanding to embodied interaction.">同一句“我没事”，语气和动作不同，机器人应该给出怎样的回应？今年的计设作品把情感理解和具身智能放到同一段互动中。</p><p data-en="Try a hypothetical interaction. Change the cues to see when a robot might respond and when asking first would be more appropriate.">这里用一个假设场景演示设计思路。选择不同线索，看看机器人什么时候可以回应，什么时候先询问会更合适。</p><a class="inline" href="#paper"><span data-en="Related paper · Affective-CoT">相关论文 · Affective-CoT</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><div class="scenario"><div class="simulation"><span data-en="Illustrative scenario">交互示例 · 假设情境</span></div><h2><span data-en="“I’m fine.”">“我没事。”</span></h2><div class="variants"><button data-en="Relaxed" aria-pressed="false">语气轻快</button><button data-en="Hesitant" aria-pressed="true">短暂停顿</button><button data-en="Stop signal" aria-pressed="false">示意暂停</button></div><div aria-live="polite"><div class="response" hidden><p data-en="The speaker looks up briefly and returns to their task, speaking steadily.">语速平稳，看向机器人后继续做手头的事。</p><strong data-en="“Okay, I’m here.” Then give them space.">“好，我在旁边。” 说完留出空间。</strong></div><div class="response"><p data-en="A two-second pause and quieter voice leave the cause uncertain.">说话前停了两秒，声音变轻。仅凭这些线索还不能确定原因。</p><strong data-en="“Would you like company, or should I come back later?” Wait for a choice.">“想让我陪你一会儿，还是等下再来？” 等对方选择。</strong></div><div class="response" hidden><p data-en="The person raises a hand to stop the exchange and turns away.">对方抬手示意停止，同时转身。</p><strong data-en="Stop approaching and asking questions. Let the person initiate again.">暂停靠近，结束追问，等对方再次发起互动。</strong></div></div></div></div>
+ <div class="study"><div><div class="kicker">2026.07</div><h1 data-en="Emotion-aware robotics">情感理解与具身交互</h1><div data-en="19th Chinese Collegiate Computing Competition · National first prize" class="recognition">第十九届中国大学生计算机设计大赛 · 全国一等奖</div><p data-en="How should a robot respond when the same “I’m fine” comes with different tones and gestures? Our 2026 competition project connects emotion understanding to embodied interaction.">同一句“我没事”，语气和动作不同，机器人应该给出怎样的回应？2026 年的计设作品把情感理解和具身智能放到同一段互动中。</p><p data-en="Try a hypothetical interaction. Change the cues to see when a robot might respond and when asking first would be more appropriate.">这里用一个假设场景演示设计思路。选择不同线索，看看机器人什么时候可以回应，什么时候先询问会更合适。</p><a class="inline" href="#paper"><span data-en="Related paper · Affective-CoT">相关论文 · Affective-CoT</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><div class="scenario"><div class="simulation"><span data-en="Illustrative scenario">交互示例 · 假设情境</span></div><h2><span data-en="“I’m fine.”">“我没事。”</span></h2><div class="variants"><button data-en="Relaxed" aria-pressed="false">语气轻快</button><button data-en="Hesitant" aria-pressed="true">短暂停顿</button><button data-en="Stop signal" aria-pressed="false">示意暂停</button></div><div aria-live="polite"><div class="response" hidden><p data-en="The speaker looks up briefly and returns to their task, speaking steadily.">语速平稳，看向机器人后继续做手头的事。</p><strong data-en="“Okay, I’m here.” Then give them space.">“好，我在旁边。” 说完留出空间。</strong></div><div class="response"><p data-en="A two-second pause and quieter voice leave the cause uncertain.">说话前停了两秒，声音变轻。仅凭这些线索还不能确定原因。</p><strong data-en="“Would you like company, or should I come back later?” Wait for a choice.">“想让我陪你一会儿，还是等下再来？” 等对方选择。</strong></div><div class="response" hidden><p data-en="The person raises a hand to stop the exchange and turns away.">对方抬手示意停止，同时转身。</p><strong data-en="Stop approaching and asking questions. Let the person initiate again.">暂停靠近，结束追问，等对方再次发起互动。</strong></div></div></div></div>
  <div class="further"><div class="further-label"><h2 data-en="Related research">相关研究</h2></div><div class="cites"><a class="citation" href="https://arxiv.org/abs/2608.25664" target="_blank" rel="noopener noreferrer" title="AffectSim: A Controllable Interactive 3D Simulation Benchmark for Embodied Affective Perception"><div><span>arXiv · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>AffectSim</strong><p data-en="AffectSim replays the same behavior under different distances, orientations and occlusions. Its results help separate insufficient visual evidence from interpretation errors.">AffectSim 固定人物行为，单独改变观察距离、朝向和遮挡，发现视角会影响情绪识别。这个设计能帮助区分“线索不足”和“模型看错”。</p></a><a class="citation" href="https://arxiv.org/abs/2601.17287" target="_blank" rel="noopener noreferrer" title="Real-Time Synchronized Interaction Framework for Emotion-Aware Humanoid Robots"><div><span>arXiv · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>Emotion-aware interaction on NAO</strong><p data-en="The NAO study synchronizes speech prosody with body gestures. In a companion scenario we could separately test pauses after questions and the timing of nods.">这项研究在 NAO 机器人上把语音韵律与肢体动作同步。对陪伴场景，问句后的等待、停顿和点头时机都能单独测试。</p></a></div><div class="hypo"><strong data-en="Proposed test">下一步验证</strong><p data-en="Ask participants which response they prefer. Compare a fixed view, active observation and clarification using interruptions, response delay and agreement with the participant.">让参与者自选希望机器人给出的回应，再比较固定视角、主动调整视角和先询问三种策略。关注误打断次数、回应等待时间，以及回应与本人意愿的一致率。</p></div></div></section><section class="shell inner project" id="avatar" data-panel="avatar" hidden>
  <a class="inline back" href="#work"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span data-en="Selected work">返回代表作</span></a>
  <div class="study"><div><div class="kicker">2026.03</div><h1 data-en="Digital human design">数字人角色设计</h1><div data-en="Character study · Turnarounds and facial details" class="recognition">角色设定 · 全身三视图与面部细节</div><p data-en="Can we recognize the same character across hair styles, expressions and viewpoints? Three full-body studies and two sets of head details show the design under changing conditions.">一个人物换了发型、表情和视角，还能一眼认出来吗？这组设计用三套全身视图和两组头部特写，记录角色在不同条件下的外观。</p><p data-en="A 172 cm reference anchors proportions. Compare lips and eyelids as expressions change, then inspect the bridge of the nose, jawline and hair volume across viewpoints.">全身图以 172 cm 为比例参考。切换表情时，可以对照嘴角和眼睑。切到侧面和背面，则能检查鼻梁、下颌线与发量能否衔接。</p></div><div class="album avatar"><button class="focus-image" aria-haspopup="dialog"><img loading="lazy" alt=""><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16.8 16.8 22 22M18.6 10.6a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM6.6 10.6h8m-4-4v8"/></svg></span></button>
@@ -99,8 +142,9 @@
  <div class="choices" role="group"><span hidden data-shot="robot-lab-photo" data-cn="救援小车 · 机械臂与底盘" data-us="Rescue vehicle · Gripper and chassis" aria-pressed="true"></span><small aria-live="polite"></small></div></div></div>
  <div class="further"><div class="further-label"><h2 data-en="Related research">相关研究</h2></div><div class="cites"><a class="citation" href="https://arxiv.org/abs/2511.23186" target="_blank" rel="noopener noreferrer" title="Obstruction reasoning for robotic grasping"><div><span>CVPR · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>UNOGrasp</strong><p data-en="UNOGrasp reasons about obstacles and removal order. Seeing the object does not guarantee the gripper has room to approach.">UNOGrasp 先判断物体如何阻挡抓取路径，再安排清障顺序。即使相机看见了目标，夹爪也可能没有足够的接近空间。</p></a><a class="citation" href="https://arxiv.org/abs/2511.12795" target="_blank" rel="noopener noreferrer" title="ActiveGrasp: Information-Guided Active Grasping with Calibrated Energy-based Model"><div><span>CVPR · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>ActiveGrasp</strong><p data-en="ActiveGrasp uses estimated information gain to choose another viewpoint. This gives the car a testable choice between attempting the grasp and looking again.">ActiveGrasp 依据候选抓取姿态的不确定性选择下一观察位置。它为小车提供了一个可测的选择：直接抓取，还是先换一次视角？</p></a></div><div class="hypo"><strong data-en="Proposed test">下一步验证</strong><p data-en="Separate spheres and cylinders. Label failures as localization, approach, grip or release, and compare time cost under a fixed view and one additional observation.">将球体和柱体分组，记录每次失败发生在定位、接近、夹持还是放置阶段，再比较固定视角与额外观察一次分别需要多少时间。</p></div></div></section>
 <section class="shell inner" data-panel="journey" id="journey" hidden>
- <div class="kicker" data-en="JINMING LIU   /   EXPERIENCE">刘津铭　/　经历</div>
+
  <h1 data-en="Experience &amp; awards">经历与荣誉</h1>
+ <p class="campus" data-en="Computer Science · Guangdong Polytechnic Normal University, Class of 2027">广东技术师范大学 · 计算机科学与技术 · 2027 届</p>
  <div class="metrics">
   <div><strong>3</strong><span data-en="SCI papers">SCI 论文</span></div>
   <div><strong>1</strong><span data-en="CCF A paper">CCF A 类论文</span></div>
@@ -125,7 +169,7 @@
   <div class="stage-photo">
    <button data-image="drummer" class="enlarge" aria-label="查看演出照片"><img loading="lazy" src="assets/drummer.webp" width="810" height="1440" alt="飞行黄油乐队鼓手刘津铭 · Live on drums"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M4 15v5h5"/></svg></span></button>
   </div>
-  <div class="life-text"><div class="kicker" data-en="JINMING LIU  /  LIFE">刘津铭　/　生活</div>
+  <div class="life-text">
    <h1 data-en="Beyond the lab">实验室之外</h1>
    <article><h2 data-en="Behind the drums">我是「飞行黄油」的鼓手</h2><p data-en="I play drums in the band 飞行黄油. I also play electric and acoustic guitar, bass and ukulele.">乐队演出时，我坐在鼓组后面。除了架子鼓，我也弹电吉他、木吉他、贝斯和尤克里里。</p>
    <button class="choir" data-image="choir"><img src="assets/choir.webp" alt="" loading="lazy"><span data-en="Qingyuan choir first prize · 2021">2021 清远市合唱一等奖</span><b>↗</b></button></article>
