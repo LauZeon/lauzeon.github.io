@@ -71,41 +71,13 @@
     $$(".reveal").forEach(x=>appear.observe(x));
   }else $$(".reveal").forEach(x=>x.classList.add("visible"));
   const sections=$$(".section[id]");
-  const launch=$('.launch'), stage=$('.launch-stage'), next=$('#scene-next'), nextLabel=$('#scene-next-label');
-  const clamp=(n,min=0,max=1)=>Math.max(min,Math.min(max,n));
-  const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t);};
-  let launchProgress=0,lastPhase='', ticking=false;
-  function motion(){
-    if(!launch||!stage)return;
-    const mobile=innerWidth<=760;
-    const travel=Math.max(1,launch.offsetHeight-stage.offsetHeight);
-    launchProgress=reduced.matches?0:clamp((parseFloat(getComputedStyle(doc).getPropertyValue('--nav-h'))-launch.getBoundingClientRect().top)/travel);
-    const p=launchProgress, firstOut=smooth(.10,.48,p), night=smooth(.12,.67,p), secondIn=smooth(.43,.83,p), shift=smooth(.03,.89,p);
-    const artX=mobile?0:Math.min(innerWidth*.24,320)*shift;
-    const artY=mobile?-Math.min(stage.offsetHeight*.20,158)*shift:-40*shift;
-    const phase=p>.50?'night':'day';
-    const vars={
-      '--intro-alpha':1-firstOut,'--night-alpha':night,'--second-alpha':secondIn,
-      '--intro-y':(-42*firstOut)+'px','--dark-y':(38*(1-secondIn))+'px',
-      '--art-scale':1+(mobile?.20:.34)*shift,'--art-x':artX+'px','--art-y':artY+'px',
-      '--art-glow':(.65*(1-night)),'--art-night':night
-    };
-    for(const [k,v] of Object.entries(vars))launch.style.setProperty(k,v);
-    if(lastPhase!==phase){
-      lastPhase=phase;launch.dataset.phase=phase;
-      const dots=$$('.scene-dot');dots.forEach((d,i)=>d.classList.toggle('active',i===(phase==='day'?0:1)));
-      nextLabel.dataset.en=phase==='day'?'Scroll to discover':'Continue';
-      nextLabel.dataset.zh=phase==='day'?'向下探索':'继续探索';
-      nextLabel.textContent=nextLabel.dataset[lang];
-      $('.launch-second').setAttribute('aria-hidden',String(phase==='day'));
-      $('.launch-side').setAttribute('aria-hidden',String(phase==='night'));
-    }
-  }
-  next.addEventListener('click',()=>{
-    if(reduced.matches||launchProgress>.5){$('#about').scrollIntoView({behavior:reduced.matches?'auto':'smooth'});return;}
-    const y=launch.offsetTop-parseFloat(getComputedStyle(doc).getPropertyValue('--nav-h'))+(launch.offsetHeight-stage.offsetHeight)*.91;
-    window.scrollTo({top:y,behavior:'smooth'});
-  });
+  let ticking=false;
+  const clamp=n=>Math.max(0,Math.min(1,n));
+  const cues=$$('.cue-controls button'), answers=$$('.reading [aria-live] p');
+  cues.forEach((button,i)=>button.addEventListener('click',()=>{
+    cues.forEach((item,j)=>item.setAttribute('aria-pressed',String(j===i)));
+    answers.forEach((item,j)=>item.hidden=j!==i);
+  }));
   const counterElements=$$('.metric[data-count]');
   if('IntersectionObserver' in window&&!reduced.matches){
     const countObs=new IntersectionObserver(entries=>entries.forEach(e=>{
@@ -122,7 +94,7 @@
     let active="";
     sections.forEach(s=>{if(s.getBoundingClientRect().top<=window.innerHeight*.36)active=s.id;});
     $$(".navlinks a").forEach(a=>a.classList.toggle("active",a.hash==="#"+active));
-    motion();
+
     ticking=false;
   }
   window.addEventListener("scroll",()=>{if(!ticking){requestAnimationFrame(scrollUpdate);ticking=true}},{passive:true}); window.addEventListener("resize",scrollUpdate);scrollUpdate();

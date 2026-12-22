@@ -10,8 +10,8 @@
 <meta property="og:description" content="Multimodal intelligence, embodied AI, and engineering.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23141416%27/%3E%3Ctext x=%278%27 y=%2743%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2730%27 letter-spacing=%27-3%27 fill=%27white%27%3ELz%3C/text%3E%3Ccircle cx=%2751%27 cy=%2740%27 r=%274%27 fill=%27%23087ae9%27/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
-<script defer src="main.js"></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script defer src="main.js?v=4"></script>
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"></div>
@@ -25,49 +25,30 @@
  </div>
 </header>
 <main id="home">
-<section class="hero launch" aria-labelledby="hero-title">
- <div class="launch-stage">
-  <div class="launch-light" aria-hidden="true"></div>
-  <div class="launch-dark" aria-hidden="true"></div>
-  <div class="launch-shell">
-   <div class="launch-meta"><span class="launch-live"><i></i><span data-zh="保持好奇 · 认真探索">Curiosity in motion</span></span><span>GUANGDONG, CN</span></div>
-   <div class="launch-intro">
-    <p class="launch-kicker" data-zh="你好，我是">Hello, I'm</p>
-    <h1 id="hero-title">Jinming Liu<span>.</span></h1>
-    <p class="launch-fields"><span data-zh="多模态智能">Multimodal AI</span><i></i><span data-zh="具身智能">Embodied AI</span><i></i><span data-zh="创新工程">Engineering</span></p>
-   </div>
-   <div class="launch-art">
-     <div class="launch-halo"></div>
-     <div class="launch-halo-night"></div>
-     <div class="portrait-rim"></div>
-     <img src="assets/portrait-color.webp" width="1039" height="1514" alt="刘津铭 Jinming Liu" fetchpriority="high" decoding="async">
-   </div>
-   <div class="launch-side">
-    <div class="launch-name">刘津铭 <small>LauZeon</small></div>
-    <p data-zh="从好奇心出发，探索智能与现实世界的交汇。">Exploring intelligence at the intersection of ideas and the real world.</p>
-    <a class="launch-primary" href="#research"><span data-zh="探索科研">Explore my work</span></a>
-   </div>
-   <div class="launch-badge"><div class="launch-moon"></div><div><strong>Deep focus.</strong><span data-zh="专注创造">Always creating</span></div></div>
-   <div class="launch-second">
-    <div class="launch-overline" data-zh="保持好奇，深入探索">THE WAY I WORK</div>
-    <h2><span data-zh="深度专注。">Deep focus.</span><span class="launch-second-accent" data-zh="追问更深。">Deeper questions.</span></h2>
-    <p data-zh="以多模态感知、可解释推理与具身智能，探索机器如何理解世界，并在世界中行动。">From multimodal perception to explainable reasoning and embodied AI. Exploring how machines understand the world, and act within it.</p>
-    <a href="#about" class="launch-secondary" data-zh="了解我的方向">Discover my journey</a>
-   </div>
-   <div class="launch-bottom">
-    <span class="launch-footer-text" data-zh="科研 · 工程 · 创新">RESEARCH · ENGINEERING · INNOVATION</span>
-    <button class="launch-next" type="button" id="scene-next"><span class="launch-down" aria-hidden="true"></span><span id="scene-next-label" data-zh="向下探索">Scroll to discover</span></button>
-    <div class="scene-meter" aria-hidden="true"><i class="scene-dot active"></i><i class="scene-dot"></i></div>
-   </div>
-  </div>
+<section class="profile" aria-labelledby="hero-title">
+ <div class="bio">
+  <div class="discipline" data-zh="计算机科学与技术">Computer Science</div>
+  <h1 id="hero-title">Jinming Liu<span>.</span></h1>
+  <div class="han">刘津铭</div>
+  <p data-zh="我在广东技术师范大学攻读本科，研究多模态情感理解与具身智能。我想了解机器如何读懂人的表情、语气和语言，以及如何在真实环境中行动。">I’m an undergraduate at Guangdong Polytechnic Normal University. I study how machines interpret human emotions and learn to act in the physical world.</p>
+  <div class="bio-actions"><a class="explore" href="#research"><span data-zh="查看研究">Explore research</span><span aria-hidden="true">↓</span></a><a href="https://github.com/LauZeon" target="_blank" rel="noopener">GitHub ↗</a><a href="https://orcid.org/0009-0002-8427-9733" target="_blank" rel="noopener">ORCID ↗</a></div>
  </div>
+ <div class="photo"><img src="assets/academic.webp" alt="刘津铭 · AI 生成的学术肖像 / AI-generated academic portrait of Jinming Liu" fetchpriority="high"></div>
 </section>
+<div class="highlights">
+ <h2 data-zh="研究精选">Research highlights</h2>
+ <div class="picks">
+ <button data-detail="paper"><img src="assets/research-poster.webp" alt=""><span><small>ACM MM 2025</small><b>Affective-CoT</b></span></button>
+ <a href="#honors"><img src="assets/mer-team.webp" alt=""><span><small>MER 2025 · DES</small><b data-zh="全球第一">First place</b></span></a>
+ <button data-detail="robot"><img src="assets/robot-render.webp" alt=""><span><small data-zh="在研项目">In progress</small><b data-zh="双轮足机器人">Wheel-legged robot</b></span></button>
+ </div>
+</div>
 <section class="intro section" id="about">
  <div class="section-shell">
   <div class="section-label reveal" data-zh="关于我">ABOUT ME</div>
   <div class="intro-grid">
-   <h2 class="reveal"><span data-zh="不断学习。">Always learning.</span><br><span class="muted" data-zh="不断构建。">Always building.</span></h2>
-   <div class="intro-copy reveal"><p data-zh="我是刘津铭，广东技术师范大学计算机科学与技术（师范）专业本科生。我的兴趣集中在多模态理解、情感智能、具身智能与智能系统工程。">I'm Jinming Liu, an undergraduate in Computer Science and Technology (Teacher Education) at Guangdong Polytechnic Normal University. I'm interested in multimodal understanding, affective intelligence, embodied AI, and intelligent systems engineering.</p><p data-zh="从多模态情绪推理到物联网与边缘计算，我希望让算法与真实世界连接，将科研探索转化为有价值的工程实践。">From multimodal emotion reasoning to IoT and edge computing, I enjoy connecting algorithms with real environments and turning ideas into meaningful systems.</p><div class="inline-links"><a href="https://orcid.org/0009-0002-8427-9733" target="_blank" rel="noopener">ORCID</a><a href="https://dblp.org/rec/conf/mm/HuangLCLCD25.html" target="_blank" rel="noopener">DBLP</a></div></div>
+   <h2 class="reveal"><span data-zh="多模态智能">Multimodal AI</span><br><span class="muted" data-zh="与机器人。">& robotics.</span></h2>
+   <div class="intro-copy reveal"><p data-zh="在情感识别研究中，我关注不同信息之间的矛盾。如果一句话听起来很轻松，表情却很紧张，模型应该如何解释自己的判断？">In emotion recognition, I’m interested in moments when the evidence disagrees. If someone sounds relaxed but looks tense, how should a model explain its interpretation?</p><p data-zh="在机器人项目中，我从带机械臂的移动小车转向双轮足平台。下一步计划在仿真中测试机器人受扰动后的平衡恢复能力。">My robotics work has taken me from a mobile platform with a gripper to a two-wheel-legged design. I plan to test how well it recovers its balance after a disturbance in simulation.</p><div class="inline-links"><a href="https://orcid.org/0009-0002-8427-9733" target="_blank" rel="noopener">ORCID</a><a href="https://dblp.org/rec/conf/mm/HuangLCLCD25.html" target="_blank" rel="noopener">DBLP</a></div></div>
   </div>
   <div class="numbers reveal">
    <div class="number"><span class="metric" data-count="1" data-prefix="#">#1</span><span data-zh="MER25-DES 全球第一">Worldwide · MER25-DES</span></div>
@@ -85,7 +66,18 @@
    <div class="research-copy"><div class="venue">ACM MULTIMEDIA 2025 <span>·</span> CCF A</div><h3>Affective-CoT.</h3><p class="paper-title">Decomposing Multimodal Emotion Reasoning through a Hierarchical Cognitive Workflow</p><p class="authors">Yuesheng Huang, <strong>Jinming Liu</strong>, Jiajia Chen, Yihang Lin, Yanmei Chen, Jianwei Dong</p><p data-zh="通过层次化认知工作流，将多模态感知与高层情绪推理解耦，利用结构化证据和冲突检测生成可解释的情绪描述。">A hierarchical cognitive workflow that separates multimodal perception from high-level emotion reasoning, producing interpretable descriptions through structured evidence and conflict detection.</p><div class="research-actions"><a class="primary light" href="https://doi.org/10.1145/3746027.3762009" target="_blank" rel="noopener" data-zh="阅读论文">Read paper</a><button class="text-button" data-detail="paper" data-zh="研究详情 +">Project details +</button></div></div>
    <div class="research-visual"><div class="workflow"><div class="workflow-top"><span data-zh="视觉">Visual</span><span data-zh="音频">Audio</span><span data-zh="文本">Text</span></div><div class="connectors"></div><div class="workflow-node"><span class="node-icon">✳</span><span data-zh="多模态证据">Multimodal evidence</span></div><div class="vline"></div><div class="workflow-node reasoning"><span class="node-icon">◎</span><span data-zh="认知推理">Cognitive reasoning</span></div><div class="vline"></div><div class="workflow-node output"><span class="node-icon">✓</span><span data-zh="情绪描述">Emotion description</span></div><div class="workflow-caption" data-zh="层次化认知工作流（概念简图）">HIERARCHICAL COGNITIVE WORKFLOW · OVERVIEW</div></div><div class="winner-card"><span class="winner-symbol">1</span><div><strong data-zh="全球冠军">World Champion</strong><small>MER 2025 · DES Track</small></div></div></div>
   </article>
-  <div class="research-topics reveal"><div class="topic"><span class="topic-icon"><i class="topic-orb"></i></span><h3 data-zh="多模态智能">Multimodal AI</h3><p data-zh="多模态情感理解、跨模态证据融合与可解释推理。">Multimodal emotion understanding, evidence fusion, explainable reasoning.</p></div><div class="topic"><span class="topic-icon orbit"><i></i><i></i><i></i></span><h3 data-zh="具身智能">Embodied AI</h3><p data-zh="面向真实物理交互的机器人学习、仿真与强化学习。">Robot learning, simulation and reinforcement learning for physical interaction.</p></div><div class="topic"><span class="topic-icon chip"><i></i></span><h3 data-zh="边缘智能">Edge Intelligence</h3><p data-zh="面向实时场景的 AIoT、嵌入式系统与视觉感知。">AIoT, embedded systems and visual perception in real-world scenarios.</p></div></div>
+  <div class="reading">
+ <h3 data-zh="一句“我没事”，能听出什么？">What does “I’m fine” sound like?</h3>
+ <p data-zh="这是一个假设情境。逐步加入声音和画面，看看哪些线索会改变你的判断。">In this hypothetical example, add voice and facial cues to see how the same words can suggest different emotions.</p>
+ <div class="cue-controls"><button aria-pressed="true" data-zh="仅文字">Text</button><button aria-pressed="false" data-zh="文字与声音">Add voice</button><button aria-pressed="false" data-zh="再加画面">Add video</button></div>
+ <div aria-live="polite">
+ <p data-zh="“我没事。”这句话表达了安好。单凭文字，很难判断说话人是在陈述事实，还是在安慰对方。">“I’m fine.” The speaker might feel fine, or they might be trying to reassure someone. The words alone leave both possibilities open.</p>
+ <p hidden data-zh="说话人停顿了两秒，音量也变低了。语气让人听出迟疑，但疲惫也能带来类似的变化。">The speaker pauses for two seconds and lowers their voice. That hesitation could signal unease, though fatigue could sound similar.</p>
+ <p hidden data-zh="说话人短暂微笑，随后低下头。结合停顿与语调，可以描述为“试图让对方放心，但略显迟疑”。更具体的情绪还需要上下文。">A brief smile gives way to a downward glance. Together with the pause, it suggests a hesitant attempt to reassure. Naming a specific emotion would require more context.</p>
+ </div>
+ <small data-zh="研究思路示例，非模型实测输出。">Illustrative example, not a model prediction.</small>
+</div>
+<div class="research-topics reveal"><div class="topic"><span class="topic-icon"><i class="topic-orb"></i></span><h3 data-zh="多模态智能">Multimodal AI</h3><p data-zh="多模态情感理解、跨模态证据融合与可解释推理。">Multimodal emotion understanding, evidence fusion, explainable reasoning.</p></div><div class="topic"><span class="topic-icon orbit"><i></i><i></i><i></i></span><h3 data-zh="具身智能">Embodied AI</h3><p data-zh="面向真实物理交互的机器人学习、仿真与强化学习。">Robot learning, simulation and reinforcement learning for physical interaction.</p></div><div class="topic"><span class="topic-icon chip"><i></i></span><h3 data-zh="边缘智能">Edge Intelligence</h3><p data-zh="面向实时场景的 AIoT、嵌入式系统与视觉感知。">AIoT, embedded systems and visual perception in real-world scenarios.</p></div></div>
  </div>
 </section>
 <section class="projects section" id="projects">
@@ -148,7 +140,7 @@
  </div>
 </section>
 <section class="closing section" id="connect">
- <div class="section-shell closing-inner reveal"><div class="closing-portrait"><img src="assets/portrait-color.webp" loading="lazy" alt="Jinming Liu"></div><div><div class="section-label" data-zh="保持联系">LET'S CONNECT</div><h2><span class="closing-title" data-zh="保持好奇">Stay curious</span><span>.</span></h2><p data-zh="欢迎在多模态智能、具身智能与创新工程方向交流。">Open to conversations about multimodal AI, embodied intelligence, and innovative engineering.</p><div class="contact-links"><a class="primary light" href="https://orcid.org/0009-0002-8427-9733" target="_blank" rel="noopener">ORCID</a><a class="outline light-outline" href="https://dblp.org/rec/conf/mm/HuangLCLCD25.html" target="_blank" rel="noopener">DBLP</a></div></div></div>
+ <div class="section-shell closing-inner reveal"><div class="closing-portrait"><img src="assets/academic.webp" loading="lazy" alt="Jinming Liu"></div><div><div class="section-label" data-zh="保持联系">LET'S CONNECT</div><h2><span class="closing-title" data-zh="保持好奇">Stay curious</span><span>.</span></h2><p data-zh="欢迎在多模态智能、具身智能与创新工程方向交流。">Open to conversations about multimodal AI, embodied intelligence, and innovative engineering.</p><div class="contact-links"><a class="primary light" href="https://orcid.org/0009-0002-8427-9733" target="_blank" rel="noopener">ORCID</a><a class="outline light-outline" href="https://dblp.org/rec/conf/mm/HuangLCLCD25.html" target="_blank" rel="noopener">DBLP</a></div></div></div>
 </section>
 </main>
 <footer><div class="footer-inner"><a href="#home" class="brand"><span class="mark">Lz<span>.</span></span><span>LauZeon</span></a><span>© 2026 Jinming Liu · 刘津铭</span><a href="#home" class="to-top" data-zh="返回顶部">Back to top</a></div></footer>
