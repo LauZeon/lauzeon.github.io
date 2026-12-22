@@ -11,8 +11,8 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23141416%27/%3E%3Ctext x=%278%27 y=%2743%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2730%27 letter-spacing=%27-3%27 fill=%27white%27%3ELz%3C/text%3E%3Ccircle cx=%2751%27 cy=%2740%27 r=%274%27 fill=%27%23087ae9%27/%3E%3C/svg%3E">
 <link rel="preload" href="assets/SmileySans-Oblique.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=8">
-<script defer src="main.js?v=8"></script>
+<link rel="stylesheet" href="style.css?v=9">
+<script defer src="main.js?v=9"></script>
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"></div>
@@ -53,7 +53,7 @@
  <div class="picks">
  <button data-detail="paper"><img src="assets/research-poster.webp" alt=""><span><small>ACM MM 2025</small><b>Affective-CoT</b></span></button>
  <a href="#honors"><img src="assets/mer-team.webp" alt=""><span><small>MER 2025 · DES</small><b data-zh="全球第一">First place</b></span></a>
- <button data-detail="robot"><img src="assets/robot-render.webp" alt=""><span><small data-zh="在研项目">In progress</small><b data-zh="双轮足机器人">Wheel-legged robot</b></span></button>
+ <a href="robot.html"><img src="assets/robot/view-3.webp" alt=""><span><small data-zh="实物样机 · 3D 拆解">Prototype · 3D teardown</small><b data-zh="双轮足机器人">Wheel-legged robot</b></span></a>
  </div>
 </div>
 <section class="intro section" id="about">
@@ -61,7 +61,7 @@
   <div class="section-label reveal" data-zh="关于我">ABOUT ME</div>
   <div class="intro-grid">
    <h2 class="reveal"><span data-zh="多模态智能">Multimodal AI</span><br><span class="muted" data-zh="与机器人。">& robotics.</span></h2>
-   <div class="intro-copy reveal"><p data-zh="我是刘津铭，广东技术师范大学计算机科学与技术（师范）专业本科生。">I’m Jinming Liu, an undergraduate studying Computer Science and Technology (Teacher Education) at Guangdong Polytechnic Normal University.</p><p data-zh="在情感识别研究中，我关注不同信息之间的矛盾。如果一句话听起来很轻松，表情却很紧张，模型应该如何解释自己的判断？">In emotion recognition, I’m interested in moments when the evidence disagrees. If someone sounds relaxed but looks tense, how should a model explain its interpretation?</p><p data-zh="在机器人项目中，我从带机械臂的移动小车转向双轮足平台。下一步计划在仿真中测试机器人受扰动后的平衡恢复能力。">My robotics work has taken me from a mobile platform with a gripper to a two-wheel-legged design. I plan to test how well it recovers its balance after a disturbance in simulation.</p><div class="inline-links"><a href="https://github.com/LauZeon" target="_blank" rel="noopener">GitHub</a><a href="https://orcid.org/0009-0002-8427-9733" target="_blank" rel="noopener">ORCID</a><a href="https://dblp.org/rec/conf/mm/HuangLCLCD25.html" target="_blank" rel="noopener">DBLP</a></div></div>
+   <div class="intro-copy reveal"><p data-zh="我是刘津铭，广东技术师范大学计算机科学与技术（师范）专业本科生。">I’m Jinming Liu, an undergraduate studying Computer Science and Technology (Teacher Education) at Guangdong Polytechnic Normal University.</p><p data-zh="在情感识别研究中，我关注不同信息之间的矛盾。如果一句话听起来很轻松，表情却很紧张，模型应该如何解释自己的判断？">In emotion recognition, I’m interested in moments when the evidence disagrees. If someone sounds relaxed but looks tense, how should a model explain its interpretation?</p><p data-zh="从带夹爪的小车到双轮足机器人，我用 DJI 套件和 NVIDIA 计算核心搭出了实物样机。我最关心的是，当机械臂向前伸出时，轮子怎样配合，机身才能保持平衡？">I started with a mobile gripper and built a wheel-legged prototype using DJI hardware and NVIDIA computing. One question motivates this project. How should the wheels respond when the arms reach forward and shift the robot’s weight?</p><div class="inline-links"><a href="https://github.com/LauZeon" target="_blank" rel="noopener">GitHub</a><a href="https://orcid.org/0009-0002-8427-9733" target="_blank" rel="noopener">ORCID</a><a href="https://dblp.org/rec/conf/mm/HuangLCLCD25.html" target="_blank" rel="noopener">DBLP</a></div></div>
   </div>
   <div class="numbers reveal">
    <div class="number"><span class="metric" data-count="1" data-prefix="#">#1</span><span data-zh="MER25-DES 全球第一">Worldwide · MER25-DES</span></div>
@@ -99,9 +99,11 @@
   <div class="section-label reveal" data-zh="工程项目">SELECTED PROJECTS</div>
   <div class="section-title reveal"><h2 data-zh="将想法变成现实。">Ideas into reality.</h2><p data-zh="融合人工智能、硬件与应用场景的探索。">Experiments at the intersection of AI, hardware, and the real world.</p></div>
   <div class="project-grid">
-   <article class="project-card robot-showcase reveal">
-    <div class="robot-render"><img src="assets/robot-render.webp" alt="Concept visualization of the proposed six-actuator two-wheel-legged robot" loading="lazy" width="1586" height="992"><span class="render-label" data-zh="概念效果图 · 非实物">CONCEPT RENDER · NOT A PROTOTYPE</span></div>
-    <div class="robot-story"><span class="robot-tag" data-zh="拟开展的研究">RESEARCH IN DEVELOPMENT</span><h3 data-zh="让智能，走向现实。">Intelligence in motion.</h3><p class="robot-subtitle" data-zh="双轮足机器人">Wheel-Legged Robot</p><p data-zh="仿真优先的双轮足机器人研究计划：六驱动关节、强化学习控制与可视化仿真。">A simulation-first research plan for a two-wheel-legged robot: six actuators, reinforcement learning control, and visual simulation.</p><div class="robot-specs"><div><strong>6</strong><span data-zh="驱动自由度">Actuators</span></div><div><strong>2</strong><span data-zh="轮足">Wheel legs</span></div><div><strong>RL</strong><span data-zh="控制方向">Control focus</span></div></div><button class="robot-more" data-detail="robot" data-zh="查看研究计划">View research plan</button></div>
+   <article id="robot" class="project-card robot-showcase reveal">
+    <a href="robot.html" class="robot-render"><img src="assets/robot/view-4.webp" alt="双轮足机器人实物样机 · Wheel-legged prototype" loading="lazy" width="1704" height="1279"><span class="render-label" data-zh="样机实拍">PROTOTYPE PHOTO</span></a>
+    <div class="robot-story"><span class="robot-tag" data-zh="具身智能 · 实物样机">EMBODIED AI · HARDWARE PROTOTYPE</span><h3 data-zh="双轮足机器人">Wheel-legged robot</h3><p data-zh="两条轮腿托起机身，双臂末端各有一个夹爪。旋转三维模型，拆开七组部件，对照实拍观察它们如何连接。">Two wheel legs support the body, with a gripper on each arm. Explore seven assemblies in 3D and compare the model with photos of the build.</p>
+    <div class="robot-specs"><div><strong>DJI</strong><span data-zh="硬件套件">Hardware kit</span></div><div><strong>NVIDIA</strong><span data-zh="计算核心">Compute</span></div><div><strong>Livox</strong><span data-zh="激光雷达">LiDAR</span></div></div>
+    <a class="robot-more" href="robot.html" data-zh="探索 3D 拆解">Explore in 3D</a></div>
    </article><article class="lab" id="balance">
  <div><div class="section-label" data-zh="交互实验 · 简化模型">INTERACTIVE DEMO · SIMPLIFIED MODEL</div>
  <h3 data-zh="推一下，能站稳吗？">Can it stay upright?</h3>
@@ -143,7 +145,7 @@
     <article><div class="year">2024</div><h3 data-zh="工程与创新实践">Engineering & Innovation</h3><p data-zh="全国大学生技术创新创业大赛全国一等奖；广东省工科大学生实践综合技能竞赛省级二等奖。">National First Prize in the College Student Technology Innovation & Entrepreneurship Competition; Provincial Second Prize in engineering practical skills.</p></article>
     <article><div class="year">2025</div><h3 data-zh="从竞赛到科研">From Competition to Research</h3><p data-zh="MER25-DES 全球第一；ACM MM 2025 论文第二作者；国家级大学生创新创业训练计划负责人。">MER25-DES champion, second-author ACM MM 2025 paper, and national undergraduate innovation project lead.</p></article>
     <article><div class="year">2025</div><h3 data-zh="团队协作与传承">Teamwork & Mentoring</h3><p data-zh="AIoT 实验室负责人，协助同学参与学科竞赛和创新创业训练。">AIoT laboratory lead, supporting peers in competitions and innovation training.</p></article>
-    <article><div class="year" data-zh="正在探索">NOW EXPLORING</div><h3 data-zh="具身智能与强化学习">Embodied Intelligence & RL</h3><p data-zh="面向仿真优先、低成本机器人研究的下一步探索。">Exploring the next step in simulation-first, accessible robotics research.</p></article>
+    <article><div class="year" data-zh="近期项目">LATEST BUILD</div><h3 data-zh="双轮足机器人样机">Wheel-legged prototype</h3><p data-zh="完成实体搭建，进一步研究双臂动作与机身平衡之间的关系。">Built a physical prototype to study how arm movements affect balance on two wheels.</p></article>
    </div>
    <div class="journey-gallery reveal"><div class="gallery-top"><img loading="lazy" src="assets/workbench.webp" alt="Jinming Liu working on a laptop"><button class="image-zoom" data-gallery="assets/workbench.webp" data-caption="Engineering practice">⤢</button></div><div class="gallery-row"><div><img loading="lazy" src="assets/mer-team.webp" alt="Research team at MER"><button class="image-zoom" data-gallery="assets/mer-team.webp" data-caption="Research & teamwork">⤢</button></div><div><img loading="lazy" src="assets/aiot-team.webp" alt="AIoT laboratory team"><button class="image-zoom" data-gallery="assets/aiot-team.webp" data-caption="AIoT Laboratory">⤢</button></div></div><p data-zh="从实验室到竞赛现场，在合作中成长。">From the laboratory to the competition floor, growing through collaboration.</p></div>
   </div>

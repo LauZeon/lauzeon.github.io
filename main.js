@@ -122,13 +122,6 @@
       enItems:["2024 Guangdong engineering practical skills competition.","2025 National Undergraduate Electronics Design Contest (Guangdong division).","Prototype development and hardware/software integration."],
       zhItems:["2024 年广东省工科大学生实践综合技能竞赛。","2025 年全国电子设计大赛广东赛区。","原型开发及软硬件集成实践。"],
       image:"assets/robot-lab-photo.webp"
-    },
-    robot:{
-      title:"Wheel-Legged Robot",zhTitle:"双轮足机器人",type:"EMBODIED AI · PLANNED RESEARCH",
-      en:"A simulation-first research direction for a two-wheel-legged robot, investigating reinforcement-learning control and low-cost physical prototyping. This is an intended research direction, not a completed system.",
-      zh:"面向双轮足机器人的仿真优先研究方向，拟探索强化学习控制与低成本实物原型。该项目为计划开展的研究，而非已完成成果。",
-      enItems:["Build a two-wheel-legged mechanical and simulation model.","Explore balance and locomotion with reinforcement learning.","Develop a visual simulation and monitoring interface."],
-      zhItems:["建立双轮足机械结构与仿真模型。","探索强化学习平衡与运动控制。","构建可视化仿真与监测界面。"], image:"assets/robot-concept.png"
     }
   };
   const detailDialog=$("#detail-dialog"), galleryDialog=$("#gallery-dialog");

@@ -243,3 +243,13 @@ body #hero-title{letter-spacing:-.066em!important;text-indent:-.038em}
 }
 @media(min-width:761px) and (max-width:960px){#signal{top:26%;height:21%}.portrait-notes{width:25%}}
 @media(max-width:760px){.ensemble{margin-top:-1.8cqw}#signal{top:27cqw}}
+
+#robot{scroll-margin-top:85px;background:#191a1e}
+#robot .robot-render{background:#c0c5cb;min-height:0;align-self:center;aspect-ratio:1704/1279}
+#robot .robot-render>img{object-fit:contain}
+#robot .robot-tag{color:#ffb4bf}
+#robot .robot-story h3{font-size:clamp(34px,3.8vw,52px)}
+#robot .robot-specs{gap:clamp(13px,2.3vw,32px)}
+#robot .robot-specs strong{font-size:clamp(20px,2.25vw,28px);letter-spacing:-.04em}
+#robot .robot-more{display:inline-flex;align-items:center;justify-content:center;gap:12px}
+#robot .robot-more::after{content:"";width:7px;height:7px;border-top:1.6px solid;border-right:1.6px solid;transform:rotate(45deg)}
