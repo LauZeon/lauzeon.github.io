@@ -1,166 +1,178 @@
-(() => {
-  "use strict";
-  const doc = document.documentElement;
-  doc.classList.add("js");
-  const $ = (s, root=document) => root.querySelector(s);
-  const $$ = (s, root=document) => Array.from(root.querySelectorAll(s));
-  const storage = {
-    get(k){try {return localStorage.getItem(k)}catch{return null}},
-    set(k,v){try {localStorage.setItem(k,v)}catch{}}
-  };
-  let lang = storage.get("lz-lang") === "zh" ? "zh" : "en", filter = "all";
-  const translatable = $$("[data-zh]");
-  translatable.forEach(el=>el.dataset.en=el.textContent);
-  const awards = [
-    [2025,"international","MER Challenge · DES Track","MER25 全球多模态情感识别锦标赛 DES 赛道","World Champion","全球第一"],
-    [2025,"national","18th China College Student Computer Design Competition","第十八届中国大学生计算机设计大赛","National Second Prize","全国二等奖"],
-    [2024,"national","4th National College Student Technology Innovation & Entrepreneurship Competition","第四届全国大学生技术创新创业大赛","National First Prize · 1st Place","全国一等奖（全国第一）"],
-    [2025,"national","Greater Bay Area IT Application System Development Competition","粤港澳 IT 应用系统开发大赛","National Grand Prize","全国特等奖"],
-    [2025,"national","National College Student Olympic Mathematics Competition","全国大学生奥林匹克数学竞赛","National First Prize","全国一等奖"],
-    [2025,"national","DigitalCup College Student Innovation & Entrepreneurship Competition","“DigitalCup”大学生创新创业大赛","National Second Prize","全国二等奖"],
-    [2025,"national","4th National College Student Technology Innovation & Entrepreneurship Competition","第四届全国大学生技术创新创业大赛","National Third Prize","全国三等奖"],
-    [2025,"national","National College Student High Technology Competition","全国大学生高新技术竞赛","National Third Prize","全国三等奖"],
-    [2024,"provincial","Guangdong Engineering Student Practical Skills Competition","广东省工科大学生实践综合技能竞赛","Provincial Second Prize","省级二等奖"],
-    [2025,"provincial","National Undergraduate Electronics Design Contest · Guangdong","全国电子设计大赛广东赛区","Provincial Third Prize","省级三等奖"],
-    [2025,"provincial","Greater Bay Area IT Application System Development Competition","粤港澳 IT 应用系统开发大赛","Provincial First Prize","省级一等奖"]
-  ];
-  function renderAwards(){
-    const list=$("#awardlist");list.replaceChildren();
-    const visible=awards.filter(a=>filter==="all"||a[1]===filter);
-    visible.forEach(a=>{
-      const row=document.createElement("div");row.className="award-row";
-      const year=document.createElement("span");year.className="award-year";year.textContent=a[0];
-      const name=document.createElement("span");name.className="award-name";name.textContent=a[lang==="zh"?3:2];
-      const prize=document.createElement("span");prize.className="award-prize";prize.textContent=a[lang==="zh"?5:4];
-      row.append(year,name,prize);list.append(row);
-    });
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const read=k=>{try{return localStorage.getItem('lz-'+k)}catch{return null}};
+const save=(k,v)=>{try{localStorage.setItem('lz-'+k,v)}catch{}};
+const root=document.documentElement,query=new URL(location.href),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let lang=(query.searchParams.get('lang')||read('lang')||'zh')==='en'?'en':'zh',dark=read('theme')==='dark';
+const t=(a,b)=>lang==='zh'?a:b;
+const items=all('[data-en]');
+items.forEach(e=>e.dataset.zh=e.textContent);
+const photoNames={
+ 'research-poster':['Affective-CoT 研究海报','Affective-CoT research poster'],
+ 'mer-certificate':['MER 2025 · DES 赛道第一名','MER 2025 · First place in DES'],
+ drummer:['飞行黄油 · 鼓手刘津铭','Jinming Liu on drums · 飞行黄油'],
+ choir:['2021 年清远市第七届中小学生艺术展演 · 合唱一等奖','Qingyuan school arts festival · First prize in choir, 2021'],
+ 'robot-lab-photo':['越障救援机器人 · 机械臂','Rescue robot · Gripper'],
+};
+// Each date is tied to its event. The project and competition links describe their own records.
+const entries=[
+ ['2026.10.16–19','practice',['“宏志助航计划”就业能力培训','Hongzhi employment skills program'],['学生代表','Student representative'],['作为学生代表参加广东技术师范大学培训基地的活动。集中培训涵盖求职准备、岗位实训和企业参访。','I represented students in the national graduate employment program at GPNU, covering job preparation, practical training and company visits.'],'https://www.gpnu.edu.cn/info/1037/66924.htm'],
+ ['2026.08','practice',['广州青年大学生职业生涯研习交流营','Guangzhou youth career study camp'],['学生代表','Student representative'],['作为学生代表参与广州青年大学生职业生涯研习交流营，了解企业岗位与个人发展方向。','I participated as a student representative, exploring career paths and the skills employers look for.']],
+ ['2026.07','award',['第十九届中国大学生计算机设计大赛','19th Chinese Collegiate Computing Competition'],['全国一等奖','National first prize'],['7 月参赛。第十九届全国决赛评审在 7 至 8 月进行，组委会于 9 月 14 日发布获奖公告。','I competed in July. National judging ran through July and August, and the organizers published results on September 14.'],'https://jsjds.blcu.edu.cn/info/1041/2914.htm'],
+ ['2026.01.20–02.28','practice',['嵌入式控制系统开发实习','Embedded control internship'],['开发与调试','Development'],['参与嵌入式控制系统的开发和调试，完成控制模块的功能实现与集成验证。','I developed and debugged embedded control functions, then checked the control module as part of the integrated system.']],
+ ['2025.11.22','award',['第十届粤港澳大湾区 IT 应用系统开发大赛','10th Greater Bay Area IT Application Development Competition'],['总决赛特等奖（铜奖）','Grand prize · Bronze'],['团队作品《智链农判》将 YOLOv11n 与电泳识别结合，用于农产品溯源。总决赛和颁奖典礼在广州南沙举行。','Our traceability platform combined YOLOv11n and electrophoresis recognition. The final and awards ceremony were held in Nansha, Guangzhou.'],'https://cse.sysu.edu.cn/gdhpcs/docs/20251126153424209102.pdf'],
+ ['2025.10.27','award',['MER 2025 全球多模态情感识别挑战赛','MER 2025 Multimodal Emotion Recognition Challenge'],['DES 赛道全球冠军','DES world champions'],['团队以 Affective-CoT 获描述式情感理解赛道第一名。10 月 27 日，获胜方案列入都柏林 ACM Multimedia 的 MRAC 工作坊议程。我是同名 ACM MM 论文的第二作者。','Our Affective-CoT team won the DES track. The winner presentation was on the October 27 MRAC workshop program in Dublin. I was second author of the ACM MM paper.'],'https://zeroqiaoba.github.io/MER2025-website/img/schedule.pdf','mer-certificate','#paper'],
+ ['2025.09–2026','roles',['广东技术师范大学就业服务团队','GPNU student employment service'],['学生主任','Student director'],['协调三个校区约 120 名同学的工作，参与开发就业服务系统，优化求职补贴申请流程，参与组织招聘会和就业宣讲会。','I coordinated a 120-student team across three campuses, helped build an employment service system, streamlined subsidy applications and organized recruiting events.']],
+ ['2025.08.08–12','award',['第十八届中国大学生计算机设计大赛','18th Chinese Collegiate Computing Competition'],['全国二等奖','National second prize'],['团队作品《智农云鉴》进入物联网应用全国总决赛。我把 YOLOv8n 部署到 MaixCAM，针对弱光下识别不稳定的问题，加入图像预处理并在设备上反复测试。','Our agricultural monitoring system competed in the national IoT final. I deployed YOLOv8n to MaixCAM and tested image preprocessing on the device to improve low-light detection.'],'https://www.gpnu.edu.cn/info/1037/62841.htm'],
+ ['2025.07.30–08.02','award',['全国大学生电子设计竞赛 · 广东赛区','National Undergraduate Electronics Design Contest · Guangdong'],['省级三等奖','Provincial third prize'],['负责小车结构和自主瞄准云台设计，通过静态瞄准和行驶中连续瞄准测试，检查视觉、车体与云台的配合。','I designed the chassis and aiming gimbal, then tested how vision and motion worked together on a stationary and moving platform.'],'https://www.nuedc-training.com.cn/index/news/details/new_id/333'],
+ ['2025.07.23–08.30','practice',['具身智能机器人调试实习','Robotics testing internship'],['整机联调','Systems integration'],['参与机器人调试、功能验证和场景测试，跟进系统联调中出现的问题。','I worked on robot commissioning, functional verification and scenario tests, investigating issues across subsystems.']],
+ ['2025.05','practice',['大学生创新创业训练计划','Undergraduate Innovation and Entrepreneurship Training Program'],['国家级立项 · 第一负责人','National project · Lead'],['从老年人收到提醒后仍可能忘记确认用药的问题出发，团队做了结合 RFID 药品识别与个性化提醒的原型。我作为第一负责人推进项目立项、开发和结项。','We built a prototype combining RFID medication identification with personalized reminders for older adults. I led the project from proposal and prototyping to completion.']],
+ ['2025.05–2026','roles',['广东技术师范大学智联 AIoT Lab','GPNU AIoT Lab'],['学生负责人','Student lead'],['协助老师组织实验室工作与学科竞赛，协调调研和研发进度，跟进同学的项目。','I helped faculty coordinate student projects, field research, development and competitions across the lab.']],
+ ['2024.10.27','award',['广东省工科大学生实验综合技能竞赛','Guangdong Engineering Laboratory Skills Competition'],['省级二等奖','Provincial second prize'],['设计和测试救援机器人机械臂。在实验环境里，抓取彩色球体和柱状目标的成功率为 90%，从启动到放置平均约 30 秒。数据来自这一版救援小车。','I designed and tested a rescue robot arm. In lab trials on colored balls and cylindrical objects, this earlier mobile robot achieved a 90% grasp success rate and averaged about 30 seconds from start to placement.'],'https://www.sgu.edu.cn/info/1010/8711.htm','robot-lab-photo'],
+ ['2023.09–2027.06','roles',['广东技术师范大学','Guangdong Polytechnic Normal University'],['本科在读','Undergraduate'],['计算机科学与技术（师范）专业，预计 2027 年 6 月毕业。','Computer Science and Technology (Teacher Education). Expected graduation in June 2027.']],
+ ['2021.07.08','award',['清远市第七届中小学生艺术展演','7th Qingyuan School Arts Showcase'],['合唱一等奖','First prize · Choir'],['暨清远市第三届中小学生美育节，合唱城市学校专场高中组一等奖。日期取自奖牌落款。','Also part of the third Qingyuan school arts education festival. First prize in the urban high school choir category. Date from the plaque.'],null,'choir']
+];
+let filter='all',newest=true,opened=new Set();
+function make(tag,cls,txt){
+ const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e
+}
+function arrows(node){
+ for(const a of node.querySelectorAll('a,button,b')){
+  const z=a.lastChild;
+  if(z?.nodeType===3&&z.textContent.endsWith('↗')){
+   z.textContent=z.textContent.slice(0,-1);const icon=make('span','ext');icon.setAttribute('aria-hidden','true');a.append(icon);
   }
-  function updateLanguage(){
-    doc.lang=lang;
-    translatable.forEach(el=>el.textContent=el.dataset[lang]);
-    $("#lang").textContent=lang==="en"?"中文":"EN";
-    $("#lang").setAttribute("aria-label",lang==="en"?"切换到中文":"Switch to English");
-    storage.set("lz-lang",lang);renderAwards();
+ }
+}
+function render(){
+ const list=$('#timeline');list.replaceChildren();
+ let year='';
+ for(const [date,type,name,rank,copy,url,pic,more] of (newest?entries:[...entries].reverse())){
+  if(filter!=='all'&&filter!==type)continue;
+  if(date.slice(0,4)!==year){year=date.slice(0,4);list.append(make('h3','year',year))}
+  const row=make('details'),summary=make('summary'),desc=make('div','detail');
+  row.open=opened.has(date);row.ontoggle=()=>{if(row.isConnected){if(row.open)opened.add(date);else opened.delete(date)}};
+  summary.append(make('span','date',date),make('span','item-title',t(...name)),make('span','result',t(...rank)));
+  desc.append(make('p','',t(...copy)));
+  if(url){
+   const a=make('a','',t('活动资料 ↗','Event source ↗'));a.href=url;a.target='_blank';a.rel='noopener';desc.append(a)
   }
-  $("#lang").addEventListener("click",()=>{lang=lang==="en"?"zh":"en";updateLanguage()});
-  updateLanguage();
-  const themeBtn=$("#theme");
-  function setTheme(theme){
-    doc.dataset.theme=theme;
-    themeBtn.setAttribute("aria-label",theme==="dark"?"Switch to light theme":"Switch to dark theme");
-    themeBtn.setAttribute("aria-pressed",String(theme==="dark"));
-    storage.set("lz-theme",theme);
-    $('meta[name="theme-color"]').content=theme==="dark"?"#0e0e10":"#f8f8fa";
+  if(pic){
+   const a=make('button','',t('查看图片 ↗','View image ↗'));a.dataset.image=pic;desc.append(a)
   }
-  setTheme(storage.get("lz-theme")==="dark"?"dark":"light");
-  themeBtn.addEventListener("click",()=>setTheme(doc.dataset.theme==="dark"?"light":"dark"));
-  const menu=$("#menu"), nav=$(".navlinks");
-  function closeMenu(){nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}
-  menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open))});
-  $$(".navlinks a").forEach(a=>a.addEventListener("click",closeMenu));
-  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
-  $$(".filter").forEach(b=>b.addEventListener("click",()=>{
-    filter=b.dataset.filter;
-    $$(".filter").forEach(x=>{x.classList.toggle("active",x===b);x.setAttribute("aria-pressed",String(x===b))});
-    renderAwards();
-  }));
-  $$(".filter").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter==="all")));
-  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-  if("IntersectionObserver" in window&&!reduced.matches){
-    const appear=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");appear.unobserve(e.target)}})},{threshold:.09,rootMargin:"0px 0px -10px 0px"});
-    $$(".reveal").forEach(x=>appear.observe(x));
-  }else $$(".reveal").forEach(x=>x.classList.add("visible"));
-  const sections=$$(".section[id]");
-  let ticking=false;
-  const clamp=n=>Math.max(0,Math.min(1,n));
-  const cues=$$('.cue-controls button'), answers=$$('.reading [aria-live] p');
-  cues.forEach((button,i)=>button.addEventListener('click',()=>{
-    cues.forEach((item,j)=>item.setAttribute('aria-pressed',String(j===i)));
-    answers.forEach((item,j)=>item.hidden=j!==i);
-  }));
-  const counterElements=$$('.metric[data-count]');
-  if('IntersectionObserver' in window&&!reduced.matches){
-    const countObs=new IntersectionObserver(entries=>entries.forEach(e=>{
-      if(!e.isIntersecting)return;countObs.unobserve(e.target);
-      const el=e.target,target=Number(el.dataset.count),prefix=el.dataset.prefix||'',begin=performance.now();
-      const frame=t=>{const p=clamp((t-begin)/650);el.textContent=prefix+Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(frame)};
-      requestAnimationFrame(frame);
-    }),{threshold:.5});counterElements.forEach(el=>countObs.observe(el));
-  }
-
-  function scrollUpdate(){
-    const y=window.scrollY,max=document.documentElement.scrollHeight-window.innerHeight;
-    $(".reading-progress").style.width=(max>0?Math.min(100,y/max*100):0)+"%";
-    let active="";
-    sections.forEach(s=>{if(s.getBoundingClientRect().top<=window.innerHeight*.36)active=s.id;});
-    $$(".navlinks a").forEach(a=>a.classList.toggle("active",a.hash==="#"+active));
-
-    ticking=false;
-  }
-  window.addEventListener("scroll",()=>{if(!ticking){requestAnimationFrame(scrollUpdate);ticking=true}},{passive:true}); window.addEventListener("resize",scrollUpdate);scrollUpdate();
-  const details = {
-    paper:{
-      title:"Affective-CoT", type:"ACM MULTIMEDIA 2025 · SECOND AUTHOR",
-      en:"Decomposing Multimodal Emotion Reasoning through a Hierarchical Cognitive Workflow. The approach separates visual, acoustic and textual perception from high-level reasoning, with structured evidence, conflict detection and interpretable emotion descriptions.",
-      zh:"面向多模态情绪推理的层次化认知工作流：将视觉、音频和文本的感知与高层推理解耦，以结构化证据和冲突检测帮助生成可解释的情绪描述。",
-      enItems:["Published in ACM Multimedia 2025 (pp. 13848–13855).","MER 2025 Challenge: first place, DES track.","Authors: Yuesheng Huang, Jinming Liu, Jiajia Chen, Yihang Lin, Yanmei Chen, Jianwei Dong."],
-      zhItems:["发表于 ACM Multimedia 2025（13848–13855 页）。","MER 2025 Challenge DES 赛道全球第一。","作者：Yuesheng Huang、Jinming Liu、Jiajia Chen、Yihang Lin、Yanmei Chen、Jianwei Dong。"],
-      image:"assets/research-poster.webp",link:"https://doi.org/10.1145/3746027.3762009"
-    },
-    agri:{
-      title:"Smart Agriculture",zhTitle:"智农云鉴",type:"AIoT · COMPUTER VISION",
-      en:"An intelligent agricultural monitoring and traceability system, with a focus on combining visual perception, embedded computing and IoT sensing in practical agricultural environments.",
-      zh:"以农业实际产业场景为导向，融合视觉感知、嵌入式计算与物联感知，探索智能监控及产业链溯源。",
-      enItems:["YOLOv11n and RT-Thread-based monitoring.","IoT sensing and intelligent prediction components.","Recognized in the 2025 China College Student Computer Design Competition."],
-      zhItems:["基于 YOLOv11n 与 RT-Thread 的监控方案。","融合物联网感知与智能预测模块。","获 2025 年第十八届中国大学生计算机设计大赛相关奖项。"],
-      image:"assets/agriculture-device.webp"
-    },
-    hardware:{
-      title:"Robotics & Hardware",zhTitle:"智能硬件实践",type:"ROBOTICS · EMBEDDED SYSTEMS",
-      en:"Hands-on engineering experiences across robotics, electronics, embedded systems and system integration. Competition practice has provided opportunities to work on real prototypes and collaborate under practical constraints.",
-      zh:"机器人、电子设计、嵌入式系统及系统集成的实践经历。在真实原型与竞赛中探索工程实现、调试和团队合作。",
-      enItems:["2024 Guangdong engineering practical skills competition.","2025 National Undergraduate Electronics Design Contest (Guangdong division).","Prototype development and hardware/software integration."],
-      zhItems:["2024 年广东省工科大学生实践综合技能竞赛。","2025 年全国电子设计大赛广东赛区。","原型开发及软硬件集成实践。"],
-      image:"assets/robot-lab-photo.webp"
+  if(more){const a=make('a','',t('研究详情 →','Research →'));a.href=more;desc.append(a)}
+  row.append(summary,desc);list.append(row)
+ }
+ arrows(list);
+ $('.sort span').textContent=newest?t('从新到旧','Newest first'):t('从旧到新','Oldest first');
+ all('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)))
+}
+all('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render();returnToHistory()});
+function returnToHistory(){if($('.history').getBoundingClientRect().top<60)$('.history').scrollIntoView()}
+$('.sort').onclick=()=>{newest=!newest;render();returnToHistory()};
+const cues=[
+ ['“我没事。”只看文字，既可能是如实回答，也可能是在安慰对方。','“I’m fine.” The speaker may be answering honestly or reassuring someone.'],
+ ['他说话前停了两秒，音量也比刚才低。迟疑是一种解释，疲惫也有可能。','He pauses for two seconds and speaks more quietly. He might be hesitant or simply tired.'],
+ ['他短暂地笑了笑，随后低下头。结合停顿和语气，可以试着描述为“想让对方放心，但有些迟疑”。','He smiles briefly and looks down. The pause and change in tone suggest he may be trying to reassure someone while feeling hesitant.']
+];
+let selectedCue=0;
+function cue(i){selectedCue=i;all('.cue-controls button').forEach((a,k)=>a.setAttribute('aria-pressed',String(k===i)));$('#cue').textContent=t(...cues[i])}
+all('.cue-controls button').forEach((b,i)=>b.onclick=()=>cue(i));
+const contact=$('#contact'),lightbox=$('#lightbox');
+function preview(key){
+ if(!photoNames[key])return;
+ const title=t(...photoNames[key]);$('#lightbox img').src='assets/'+key+'.webp';$('#lightbox img').alt=title;$('#lightbox p').textContent=title;lightbox.setAttribute('aria-label',title);lightbox.showModal()
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-image]');if(a)preview(a.dataset.image);
+ const link=e.target.closest('a[href="#connect"]');if(link){e.preventDefault();$('#copy-status').textContent='';contact.showModal()}
+});
+[contact,lightbox].forEach(d=>{
+ d.querySelector('button.close').onclick=()=>d.close();
+ d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})
+});
+all('[data-copy]').forEach(b=>b.onclick=async()=>{
+ const v=b.dataset.copy;
+ try{await navigator.clipboard.writeText(v);$('#copy-status').textContent=t('已复制 ','Copied ')+v}
+ catch{const r=document.createRange();r.selectNodeContents(b.previousElementSibling.lastElementChild);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('#copy-status').textContent=t('已选中，请使用系统复制。','Selected. Use the system copy command.')}
+});
+// Line fields respond to the pointer. Frames stop when the pointer settles.
+function field(canvas,hero){
+ const ctx=canvas.getContext('2d'),host=canvas.closest(hero?'.hero':'.feature');
+ let pos=.5,goal=.5,raf=0;
+ function draw(){
+  const w=canvas.width,h=canvas.height;if(!w||!h)return;
+  ctx.clearRect(0,0,w,h);
+  const inks=hero?(dark?['#f5a6b2','#efbc8c']:['#9a2645','#b17b49']):['#ff91aa','#efc399','#ccc0ff'];
+  inks.forEach((ink,k)=>{
+   const gradient=ctx.createLinearGradient(0,0,w,0);
+   gradient.addColorStop(0,'transparent');gradient.addColorStop(.17,ink);gradient.addColorStop(.8,ink);gradient.addColorStop(1,'transparent');
+   ctx.strokeStyle=gradient;ctx.lineWidth=Math.max(.85,w/1250);
+   for(let j=0;j<23;j++){
+    const layer=j/22,ph=(pos-.5)*2+layer*2+k*2.1;
+    ctx.globalAlpha=(hero?.13:.34)*(.42+.58*Math.sin(layer*Math.PI));ctx.beginPath();
+    for(let i=0;i<=360;i++){
+     const u=i/360,f=hero?(.9*Math.exp(-Math.pow(u-.23,2)*70)+.91*Math.exp(-Math.pow(u-.72,2)*68)):1-.86*Math.exp(-Math.pow(u-.5,2)*31);
+     const y=(hero?.56:.5)+f*((hero?.20:.245)*Math.sin(u*16+ph)+.117*Math.sin(u*27-ph)+.039*Math.sin(u*44+ph));
+     ctx.lineTo(u*w,y*h)
     }
-  };
-  const detailDialog=$("#detail-dialog"), galleryDialog=$("#gallery-dialog");
-  function showDetails(key){
-    const d=details[key];if(!d)return;
-    const title=lang==="zh"?(d.zhTitle||d.title):d.title;
-    const description=d[lang], items=d[lang+"Items"];
-    $("#dialog-content").innerHTML='<div class="section-label">'+d.type+'</div><h2>'+title+'</h2><p>'+description+'</p>'+(d.image?'<img alt="'+title+'" src="'+d.image+'">':'')+'<h3>'+(lang==="zh"?"研究与实践要点":"Highlights")+'</h3><ul>'+items.map(i=>"<li>"+i+"</li>").join("")+'</ul>'+(d.link?'<a class="primary" href="'+d.link+'" target="_blank" rel="noopener">'+(lang==="zh"?"访问论文":"View publication")+'</a>':'');
-    detailDialog.showModal();detailDialog.scrollTop=0;
-  }
-  $$("[data-detail]").forEach(b=>b.addEventListener("click",()=>showDetails(b.dataset.detail)));
-  $$("[data-gallery]").forEach(b=>b.addEventListener("click",()=>{
-    const caption=lang==="zh"?(b.dataset.captionZh||b.dataset.caption):b.dataset.caption;
-    $("#zoom-image").src=b.dataset.gallery;$("#zoom-image").alt=caption;
-    $("#zoom-caption").textContent=caption;galleryDialog.showModal();
-  }));
-  [detailDialog,galleryDialog].forEach(d=>{
-    $(".dialog-close",d).addEventListener("click",()=>d.close());
-    d.addEventListener("click",e=>{if(e.target===d)d.close()});
-  });
-  const canvas=$('.wave canvas'),pen=canvas.getContext('2d');
-  function waves(time){
-    pen.clearRect(0,0,1040,820);
-    ['#147df3','#8a54ee','#e45695'].forEach((color,k)=>{
-      pen.strokeStyle=color;
-      for(let j=0;j<29;j++){
-        pen.beginPath();pen.lineWidth=2;pen.globalAlpha=.18;
-        for(let x=0;x<=1040;x+=4){
-          const u=x/1040,a=Math.pow(Math.sin(Math.PI*u),1.6);
-          const y=410+(k-1)*15+a*(185*Math.sin(9*u+time+k*2+j*.037)+80*Math.sin(18*u-time+j*.065)+3*(j-14));
-          pen.lineTo(x,y);
-        }
-        pen.stroke();
-      }
-    });
-  }
-  canvas.addEventListener('pointermove',e=>{if(!reduced.matches)waves((e.clientX-canvas.getBoundingClientRect().left)/canvas.clientWidth*4)});
-  waves(1);
-  $$('.cue-controls button').forEach((button,i)=>button.addEventListener('click',()=>waves(1+i*1.7)));
+    ctx.stroke()
+   }
+  })
+ }
+ function tick(){pos+=(goal-pos)*.12;draw();raf=Math.abs(goal-pos)>.002?requestAnimationFrame(tick):0}
+ function move(p){if(reduced.matches)return;goal=p;if(!raf)raf=requestAnimationFrame(tick)}
+ host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();move((e.clientX-r.left)/r.width)},{passive:true});
+ host.addEventListener('pointerleave',()=>move(.5));host.addEventListener('pointerup',e=>{if(e.pointerType==='touch')move(.5)});
+ function resize(){const dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.round(canvas.clientWidth*dpr);canvas.height=Math.round(canvas.clientHeight*dpr);draw()}
+ new ResizeObserver(resize).observe(canvas);resize();return draw
+}
+const wave=field($('#signal'),true);field($('#evidence'),false);
+let current='home';
+function active(name){
+ all('nav a').forEach(a=>{if(a.hash==='#'+name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
+}
+function mark(){
+ if(current!=='home')return;
+ active($('#work').getBoundingClientRect().top<Math.max(118,innerHeight*.45)||scrollY>45&&innerHeight+scrollY>=document.documentElement.scrollHeight-8?'work':'home')
+}
+function setTitle(){
+ const titles={home:['多模态情感理解与具身智能','Multimodal AI & Robotics'],paper:['Affective-CoT','Affective-CoT'],journey:['经历与荣誉','Experience & Awards'],life:['实验室之外','Life'],balance:['平衡实验','Balance demo']};
+ document.title=t('刘津铭','Jinming Liu')+' · '+t(...titles[current])+' | LauZeon'
+}
+function route(initial=false){
+ const key=location.hash.slice(1),alias={projects:'work',robot:'work',research:'paper',example:'paper',honors:'journey',about:'home',moments:'life'},id=alias[key]||key;
+ const prev=current;current=['paper','journey','life','balance'].includes(id)?id:'home';
+ for(const d of [lightbox,contact])if(d.open)d.close();
+ all('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==current);
+ active(current==='paper'||current==='balance'||id==='work'?'work':current);setTitle();
+ if(key==='connect')contact.showModal();
+ if(key==='honors'){filter='award';render()}
+ if(key==='journey'&&prev!==current){filter='all';render()}
+ if(id==='work'||key==='example'){
+  const target=key==='example'?$('#example'):$('#work');
+  target.scrollIntoView({behavior:!initial&&prev===current&&!reduced.matches?'smooth':'instant'})
+ }else window.scrollTo({top:0,behavior:'instant'});
+}
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+addEventListener('hashchange',()=>route(false));addEventListener('scroll',mark,{passive:true});
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.hash&&a.href===location.href&&!e.defaultPrevented){e.preventDefault();route()}});
+function theme(){
+ root.dataset.theme=dark?'dark':'light';$('meta[name=theme-color]').content=dark?'#101013':'#fff';
+ $('#theme').setAttribute('aria-pressed',String(dark));wave()
+}
+function translate(){
+ root.lang=lang;items.forEach(e=>e.textContent=e.dataset[lang]);
+ $('#lang').textContent=t('EN','中文');$('#lang').setAttribute('aria-label',t('Switch to English','切换为中文'));
+ $('#theme').setAttribute('aria-label',t('切换外观','Toggle appearance'));$('nav').setAttribute('aria-label',t('主导航','Main navigation'));
+ $('aside .filters').setAttribute('aria-label',t('筛选经历','Filter events'));$('.enlarge').setAttribute('aria-label',t('查看演出照片','Enlarge performance photo'));
+ all('.close').forEach(b=>b.setAttribute('aria-label',t('关闭','Close')));
+ setTitle();render();cue(selectedCue);arrows(document);save('lang',lang)
+}
+$('#lang').onclick=()=>{lang=t('en','zh');translate();if(query.searchParams.has('lang')){query.searchParams.set('lang',lang);query.hash=location.hash;history.replaceState({},'',query)}};
+$('#theme').onclick=()=>{dark=!dark;save('theme',dark?'dark':'light');theme()};
+theme();translate();route(true);
   const gain=$('#gain'),arm=$('.arm'),angle=$('#angle');
   let theta=0,velocity=0,frame=0,last=0,phase=0;
   function paint(){
@@ -186,63 +198,4 @@
   $('#restart').onclick=()=>{cancelAnimationFrame(frame);theta=velocity=phase=0;paint()};
   gain.oninput=()=>{$('#gainvalue').textContent=gain.value;if(phase===4)start()};
   $('#lang').addEventListener('click',paint);paint();
-})();
-
-/* Both entrances use the same working experiment, preserving its state. */
-(()=>{
- const sheet=document.querySelector('#quick-lab'), slot=sheet.querySelector('.lab-slot');
- const topbar=document.querySelector('.topbar');
- function navLine(){topbar.classList.toggle('raised',scrollY>10)}
- addEventListener('scroll',navLine,{passive:true});navLine();
- let origin,trigger;
- document.querySelectorAll('[data-lab]').forEach(b=>b.addEventListener('click',()=>{
-   if(sheet.open)return;
-   trigger=b;
-   const experiment=document.getElementById(b.dataset.lab);
-   origin=document.createComment('Interactive lab');
-   experiment.replaceWith(origin);
-   slot.append(experiment);
-   sheet.setAttribute('aria-label',b.textContent.trim());
-   sheet.showModal();sheet.scrollTop=0;
- }));
- sheet.querySelector('.dialog-close').onclick=()=>sheet.close();
- sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()});
- sheet.addEventListener('close',()=>{
-   origin.replaceWith(slot.firstElementChild);
-   trigger.focus({preventScroll:true});
- });
- const studio=document.querySelector('#studio'),c=document.querySelector('#signal'),p=c.getContext('2d');
- const reduce=matchMedia('(prefers-reduced-motion:reduce)');
- let x=.5,target=.5,amp=0,boost=0,raf=0;
- function draw(){
-   const w=c.width,h=c.height;
-   p.clearRect(0,0,w,h);
-   const dark=document.documentElement.dataset.theme==='dark';
-   const shade=p.createLinearGradient(0,0,w,0);
-   shade.addColorStop(0,'transparent');shade.addColorStop(.24,dark?'#fc8f97':'#9b314e');shade.addColorStop(.50,dark?'#ffdeb6':'#d2a274');shade.addColorStop(.76,dark?'#fc8f97':'#9b314e');shade.addColorStop(1,'transparent');
-   p.strokeStyle=shade;p.lineWidth=Math.max(1,w/1600);
-   for(let k=0;k<29;k++){
-     const r=k/28,ph=r*3+(x-.5)*3;
-     p.globalAlpha=.1+.16*Math.sin(Math.PI*r);
-     p.beginPath();
-     for(let i=0;i<=600;i++){
-       const t=i/600,sine=Math.sin;
-       const f=.92*Math.exp(-((t-.224)**2)*85)+.83*Math.exp(-((t-.785)**2)*87);
-       const y=h*(.5+(.29+amp*.07)*f*(sine(t*21+ph)*.78+sine(t*31-ph*1.8)*.26+sine(t*8+ph)*.25));
-       p.lineTo(t*w,y);
-     }
-     p.stroke();
-   }
- }
- function advance(){
-   x+=(target-x)*.09;amp+=(boost-amp)*.1;draw();raf=0;
-   if(Math.abs(target-x)+Math.abs(boost-amp)>.002)raf=requestAnimationFrame(advance);
- }
- function steer(t,b){if(reduce.matches)return;target=t;boost=b;if(!raf)raf=requestAnimationFrame(advance)}
- studio.addEventListener('pointermove',e=>steer(e.clientX/innerWidth,.6),{passive:true});
- studio.addEventListener('pointerleave',()=>steer(.5,0));
- studio.addEventListener('pointerup',e=>{if(e.pointerType==='touch')steer(.5,0)});
- const resize=()=>{const scale=Math.min(devicePixelRatio,2);c.width=Math.round(c.clientWidth*scale);c.height=Math.round(c.clientHeight*scale);draw()};
- new ResizeObserver(resize).observe(c);resize();
- document.querySelector('#theme').addEventListener('click',draw);
 })();

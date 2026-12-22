@@ -83,3 +83,33 @@ footer.wrap{margin-top:48px}h2{margin:9px 0 21px}.calc{padding:18px}
 
 #partBadge{position:absolute;right:18px;bottom:19px;z-index:2;color:#fff;background:#762339ee;font-weight:500;font-size:13px;border-radius:24px;padding:7px 13px;pointer-events:none}
 @media(max-width:590px){#partBadge{bottom:10px;right:12px;font-size:11px;padding:6px 10px}}
+[hidden]{display:none!important}
+.wrap{width:min(1160px,89%)}nav{height:66px}nav .links{margin:0 auto;height:100%;gap:clamp(20px,3.2vw,46px)}
+nav .links a{display:grid;position:relative;place-items:center;height:100%;font-weight:500;font-size:14px;color:var(--muted)}
+nav .links a[aria-current]{color:var(--ink);font-weight:650}nav .links a[aria-current]:after{content:'';position:absolute;bottom:9px;background:var(--accent);width:18px;height:2px;border-radius:3px}
+#theme,#lang{background:transparent}#theme:hover,#lang:hover{background:var(--tint)}
+.brand{margin-right:0}.brand span{display:block}header{background:var(--card)}.hero{padding:34px 0 26px;gap:22px}.hero h1{font-size:clamp(40px,4.5vw,66px);margin:8px 0}
+#gallery,#analysis{margin:0}.photo-grid{border:1px solid var(--line)}
+#gallery>h2,#analysis>h2{font-size:32px;margin:5px 0 18px}.lead{font-size:14px}
+.articles{align-items:start}.articles details{background:var(--card);border:1px solid var(--line);border-radius:20px}.articles summary{list-style:none;padding:23px 26px;cursor:pointer;display:grid;grid-template-columns:1fr 34px;align-items:center;gap:5px 14px}
+.articles summary::-webkit-details-marker{display:none}
+.articles summary span:last-child{font:clamp(23px,2vw,31px)/1.25 var(--display)}
+.articles summary:after{grid-area:1/2/3/3;content:'+';display:grid;place-items:center;background:var(--tint);border-radius:50%;height:34px;font-size:20px;transition:transform .2s}
+.articles details[open] summary:after{transform:rotate(45deg)}
+.prose{padding:0 26px 25px}.prose p,.hardware-grid p{font-size:15px}.prose p+p{margin-top:10px}
+.prose a,.hardware-grid a{display:inline-block;color:var(--accent);font-weight:600;font-size:14px;margin-top:20px}.prose a:hover,.hardware-grid a:hover{text-decoration:underline}
+.hardware-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.hardware-grid article{--pad:clamp(24px,2.5vw,34px);padding:var(--pad);border:1px solid var(--line)}
+.spec-visual{margin:calc(-1 * var(--pad)) calc(-1 * var(--pad)) 25px;height:clamp(235px,22vw,305px);background:radial-gradient(ellipse,#fafbfc,#dfe4e8);position:relative}
+.spec-visual:before{content:'';position:absolute;inset:72% 16% 4%;background:radial-gradient(ellipse,#18213643,transparent 68%);filter:blur(11px);pointer-events:none}
+[data-theme=dark] .spec-visual{background:radial-gradient(ellipse,#898f98,#41464e)}
+.spec-visual canvas{display:block;width:100%;height:100%;position:relative;cursor:grab;touch-action:none}
+.spec-visual canvas:active{cursor:grabbing}.hardware-grid h2{margin:7px 0 2px;font-size:clamp(30px,3.2vw,42px)}
+.spec-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0;padding:19px 0;border-block:1px solid var(--line)}
+.spec-row strong{font:clamp(26px,2.6vw,38px)/1 var(--display);white-space:nowrap}.spec-row small{font-size:.58em}
+.spec-row span{display:block;margin-top:6px;font-size:12px;color:var(--muted)}.hint{margin:14px 0;font-size:13px}
+footer.wrap{margin-top:38px;padding:24px 0 36px}
+@media(max-width:1050px){.wrap{width:92%}}
+@media(max-width:780px){.hardware-grid{grid-template-columns:1fr}.hero{padding:24px 0 18px;gap:12px}.hero p{font-size:14px}.hero h1{font-size:40px}.articles summary{padding:18px 21px}.prose{padding:0 21px 21px}}
+@media(max-width:720px){:root{scroll-padding-top:105px}nav{height:96px;display:grid;grid-template-columns:1fr auto auto;grid-template-rows:54px 42px;gap:0 6px}nav .links{width:100%;grid-area:2/1/3/4;justify-content:space-around;gap:0}nav .links a,nav .links a:first-child,nav .links a:nth-child(2){display:grid;font-size:13px;padding:0 1px 5px}nav .links a[aria-current]:after{bottom:3px}
+.brand{font-size:19px;gap:7px}.brand span{font-size:27px}.hardware-grid article{--pad:20px}.spec-visual{height:235px;margin-bottom:20px}.spec-row{gap:6px}.spec-row span{font-size:11px}
+}

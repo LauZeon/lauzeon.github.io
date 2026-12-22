@@ -14,8 +14,8 @@ const data=[
  [['前向视觉','Vision'],['黑色视窗里的镜头','Behind the front window'],['实拍可见 · 规格待核对','Visible · sensor type unknown'],['白色头部正面有一条黑色视窗，能看到多个光学窗口。它们朝向行进方向。仅凭开孔无法确定深度测量方式，也不能判断每个窗口的功能。','Several optical elements face forward behind the dark strip in the head. Their appearance alone does not establish the depth-sensing method or the function of each aperture.'],3,'52% 22%',335],
  [['双臂夹爪','Grippers'],['两种夹爪，一个近景视角','A closer view of a grasp'],['实拍可见 · 末端机构','Visible · end effectors'],['从正面看，左侧是张开的白色夹爪，右侧黑色夹爪上方有标着 HIKVISION 的相机。这个视角适合检查夹爪与物体的相对位置。伸臂时还要考虑重心前移。','In the front view, the open white gripper is on the left. A HIKVISION camera sits above the dark gripper on the right. It could show the gap to an object as a reach shifts the center of mass.'],2,'48% 43%',255],
  [['机身外壳','Shell'],['从斜面到下舱','The enclosure'],['正面可见 · 背面推测','Visible front · inferred rear'],['上部斜面把前向视窗过渡到白色机壳。下沿留有开口，能看到支撑件和线束。模型将外壳整体后移，方便看清内部，真实拆装顺序需以实物为准。','A sloping panel meets the white body. The bottom opening exposes a support plate and wires. The model slides the cover back for visibility. The actual disassembly sequence is unknown.'],4,'55% 44%',205],
- [['计算与供电','Compute'],['NVIDIA 计算核心','NVIDIA computing'],['核心已确认 · 内部布局推测','Core confirmed · layout inferred'],['样机以 NVIDIA 为计算核心，使用 DJI 套件。模型用带散热片的板卡、供电块和底板表示机舱功能分区。具体板型、电池位置、接口和走线尚未开盖核实。','The build uses NVIDIA computing and DJI hardware. The finned board, power block and base illustrate a possible arrangement. The exact board, battery placement, interfaces and wiring remain unverified.'],3,'53% 76%',305],
- [['轮腿连杆','Linkages'],['机身和轮轴之间','Between chassis and axle'],['实拍可见 · 运动学推断','Visible · inferred kinematics'],['侧面金属杆在轮轴附近汇合，上端通过铰点接入机身。杆件夹角决定力的传递关系。这里按可见轮廓重建，主动关节和内部传动方式仍待确认。','The metal links converge at the axle and meet pivots near the body. Their angles change how forces travel. The photos show the outlines, but do not identify the actuated joints or internal transmission.'],1,'73% 78%',245],
+ [['计算与供电','Compute'],['Jetson Orin Nano Super','Jetson Orin Nano Super'],['核心已确认 · 内部布局推测','Core confirmed · layout inferred'],['8 GB 开发套件承担机载计算，INT8 稀疏峰值算力为 67 TOPS。拆解图用板卡和供电块示意功能分区，安装方向、电池位置和实际走线仍需开盖确认。','The 8 GB kit provides up to 67 sparse INT8 TOPS. The board and power block illustrate a possible layout. Mounting orientation, battery location and wiring remain unverified.'],3,'53% 76%',305],
+ [['轮腿连杆','Linkages'],['机身和轮轴之间','Between chassis and axle'],['实拍可见 · 运动学推断','Visible · inferred kinematics'],['样机选用 DJI RoboMaster M3508 P19 无刷减速电机。金属杆在轮轴附近汇合，杆件夹角影响力的传递。具体电机安装点和主动关节无法从外观确认。','The prototype uses DJI RoboMaster M3508 P19 gear motors. Link angles affect force transfer between the wheels and body. Exact motor mounts and driven joints cannot be inferred from exterior photos.'],1,'73% 78%',245],
  [['车轮轮毂','Wheels'],['仅有两处接地','Two contact patches'],['实拍可见 · 轮组','Visible · wheel assemblies'],['轮胎表面有斜纹，浅色轮毂外圈可见紧固件。两轮若能独立驱动，同向加减速可调节前后运动，左右轮速差可用于转向。实际可用牵引力受地面摩擦限制。','The tires have diagonal tread and the hubs show perimeter fasteners. With independent drives, common wheel speed controls travel and a speed difference produces a turn. Available traction depends on the surface.'],5,'29% 94%',310]
 ];
 const photos=[
@@ -141,7 +141,7 @@ model.onkeydown=e=>{
 };
 new ResizeObserver(schedule).observe(model);
 new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)schedule()}).observe(model);
-all('.jump').forEach(b=>b.onclick=()=>{select(Number(b.dataset.id));if(Number(b.dataset.id)!==4)transition(1,.73,.2);$('#studio').scrollIntoView({block:'start'})});
+all('.jump').forEach(b=>b.onclick=()=>{history.pushState({},'','#studio');switchPage();select(Number(b.dataset.id));if(Number(b.dataset.id)!==4)transition(1,.73,.2);$('#studio').scrollIntoView({block:'start'})});
 $('#download').onclick=()=>{
  const link=document.createElement('a'),url=URL.createObjectURL(robotGLB(groups));
  link.href=url;link.download='LauZeon-wheel-legged-robot.glb';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
@@ -161,5 +161,33 @@ function translate(){
 function theme(){document.documentElement.dataset.theme=dark?'dark':'light';$('#theme').setAttribute('aria-pressed',String(dark));$('meta[name=theme-color]').content=dark?'#101013':'#f6f6f8'}
 $('#lang').onclick=()=>{zh=!zh;translate();save('lang',zh?'zh':'en');if(requested){query.searchParams.set('lang',zh?'zh':'en');query.hash=location.hash;try{history.replaceState({},'',query)}catch{}}};
 $('#theme').onclick=()=>{dark=!dark;theme();save('theme',dark?'dark':'light')};
+const studies=[];
+function drawStudy(kind,yaw,pitch,scale){
+ const c=$('#'+kind),view=robotViewport(c,makeRobot(kind));let start=null,frame=0;
+ function draw(){frame=0;if(c.clientWidth)view.draw(yaw,pitch,0,-1,scale,!!start)}
+ function update(){if(!frame)frame=requestAnimationFrame(draw)}
+ c.onpointerdown=e=>{if(start)return;c.setPointerCapture(e.pointerId);start={x:e.clientX,y:e.clientY,id:e.pointerId}};
+ c.onpointermove=e=>{
+  if(!start||e.pointerId!==start.id)return;
+  yaw+=(e.clientX-start.x)*.012;pitch=Math.max(-1.54,Math.min(1.54,pitch+(e.clientY-start.y)*.011));
+  start.x=e.clientX;start.y=e.clientY;update()
+ };
+ c.onpointerup=c.onpointercancel=c.onlostpointercapture=e=>{if(e.pointerId===start?.id){start=null;update()}};
+ c.onkeydown=e=>{const dir={ArrowLeft:[-.18,0],ArrowRight:[.18,0],ArrowDown:[0,.14],ArrowUp:[0,-.14]}[e.key];if(dir){e.preventDefault();yaw+=dir[0];pitch=Math.max(-1.54,Math.min(1.54,pitch+dir[1]));update()}}
+ new ResizeObserver(update).observe(c);update();return update
+}
+function switchPage(){
+ const id=['hardware','gallery','analysis'].includes(location.hash.slice(1))?location.hash.slice(1):'studio';
+ const key=id==='studio'?'overview':id;
+ for(const pane of ['overview','hardware','gallery','analysis'])$('#'+pane).hidden=pane!==key;
+ all('.links a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(id==='hardware'&&!studies.length)studies.push(drawStudy('kit',.58,.63,1.11),drawStudy('motor',-.65,.43,1.46));
+ if(id!=='studio')setSpin(false);else schedule();
+ window.scrollTo({top:0,behavior:'instant'})
+}
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+addEventListener('hashchange',switchPage);addEventListener('load',switchPage);switchPage();
+all('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{if(a.hash===location.hash){e.preventDefault();switchPage()}}));
+
 if(requested)save('lang',zh?'zh':'en');theme();translate();modes();moment();paint()
 })();

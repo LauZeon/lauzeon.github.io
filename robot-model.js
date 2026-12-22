@@ -1,6 +1,6 @@
 /* LauZeon | Photo-based reconstruction. Local coordinates have no measured scale.
    +Y up, +Z forward. Geometry in the electronics group is hypothetical. */
-function makeRobot(){
+function makeRobot(kind="robot"){
  const groups=[],tau=2*Math.PI;
  let g;
  const add=(x,y)=>x.map((v,i)=>v+y[i]),sub=(x,y)=>x.map((v,i)=>v-y[i]),
@@ -74,6 +74,76 @@ function makeRobot(){
    disk(x,y,z+.48,r*.54,.18,T);
    disk(x,y,z+.59,r*.29,.07,B);
    disk(x-.19*r,y+.28*r,z+.65,r*.15,.06,GL,'z',10)
+ }
+ // Isolated visual studies, kept outside the prototype export. Model scale is illustrative.
+ if(kind==='motor'){
+  part(0,'M3508 P19 · schematic',[0,0,0]);
+  const gold=0xbc8351,iron=0x464951,mid=0x818b94;
+  lathe(0,53,0,'x',[[-47,15.8],[-45.5,18],[-44,20.8],[-40,21],[-40,19.6],[-37,19.6],[-37,21],[-16,21],[-15,19.6],[-12,19.6],[-12,21],[-6,21],[-5,20.3]],K,64);
+  for(let j=0;j<12;j++){
+   let th=j*tau/12;const yy=r=>53+r*Math.cos(th),zz=r=>r*Math.sin(th);
+   disk(-46.8,yy(12),zz(12),2.45,.6,gold,'x');
+   disk(-47.24,yy(12),zz(12),1.8,.6,K,'x');
+   disk(-23.5,yy(20.6),zz(20.6),.52,13,iron,'x',8);
+  }
+  for(const x of [-39,-14,-4])disk(x,53,0,20.68,1.6,M,'x',64,.23);
+  lathe(0,53,0,'x',[[-5,20],[-3.6,20.8],[1,20.8],[1.4,20.1],[2.5,20.1],[3,20.8],[25,20.8],[26,20],[26.4,20],[27,20.9],[30,20.9],[31.5,19.4]],iron,64);
+  disk(31.7,53,0,19.4,.65,mid,'x',64,.24);
+  disk(32.5,53,0,12,1.8,K,'x',48,.45);disk(33.6,53,0,10,1.2,A,'x',40,.38);
+  disk(34.5,53,0,8,1.4,B,'x',40);disk(41,53,0,5,15.6,M,'x',36,.42);
+  disk(48.85,53,0,2.3,.2,K,'x',24);disk(49,53,0,1.6,.24,B,'x',24);
+  for(let j=0;j<8;j++){
+    let th=j*tau/8;
+    disk(32.04,53+15.91*Math.cos(th),15.91*Math.sin(th),1.56,.6,j%2?K:M,'x',18);
+    disk(32.48,53+15.91*Math.cos(th),15.91*Math.sin(th),.88,.32,B,'x',6)
+  }
+  for(let j=0;j<3;j++)cable([[-46,52+j*2,4],[-51,50+j*2,8],[-55,44+j*2,15],[-54,40+j*2,32],[-45,37+j*2,42]],K,1.04);
+  return groups
+ }
+ if(kind==='kit'){
+  part(0,'Jetson · schematic',[0,0,0]);
+  const pcb=0x194439,chip=0x292b30,brass=0xd3ae60;
+  box(0,42,0,101,2.3,81,pcb,3,'y');
+  for(let q of [-1,1])for(let r of [-1,1]){
+   disk(46*q,43.2,36*r,2.7,.4,brass,'y');disk(46*q,43.45,36*r,1.69,.25,K,'y');
+   disk(45*q,39.3,35*r,2.6,3.6,B,'y')
+  }
+  for(let i=-6;i<7;i++)for(let j=0;j<6;j++){
+   const x=i*7,z=j*10-32;
+   box(x,43.3,z,.36,.16,9,0x32645a,0);
+   if(Math.sin(i*18.6+j*5)>.2)box(x,44,z,4.9,1.3,3.7,K,.28,'y')
+  }
+  box(-7,45,-7,69,2.5,51,0x126243,.8,'y');
+  box(-7,47,-7,67,2,48,K,.65,'y');
+  for(let j=-16;j<=16;j++){
+   const flank=Math.abs(j)>=10,size=flank?47:6;
+   box(-7+j*2,54,-30+size*.5,1.15,13,size,0x26292f,.19,'y');
+   if(!flank)box(-7+j*2,54,14,1.15,13,6,chip,.19,'y')
+  }
+  disk(-7,53,-7,19,8,B,'y',48);
+  disk(-7,57,-7,17,1.2,0x34363b,'y',48);
+  for(let j=0;j<11;j++){
+   const a=j*tau/11;
+   strut([-7+6*Math.cos(a),58,-7+6*Math.sin(a)],[-7+15*Math.cos(a+.43),59,-7+15*Math.sin(a+.43)],4.4,1.8,B,[0,1,0])
+  }
+  disk(-7,59,-7,7.1,3.5,chip,'y',40,.35);
+  disk(-7,60.85,-7,5.5,.34,0x738e43,'y',32);
+  for(let i=0;i<2;i++)for(let j=0;j<20;j++){
+   box(39.4+i*2.6,45.45,j*2.54-29,2.54,4,2.5,K,.1,'y');
+   box(39.4+i*2.6,49.65,j*2.54-29,.81,5.8,.81,brass,.1,'y')
+  }
+  for(let j=0;j<2;j++)box(32,46,-20+j*24,3.6,4,19,P,.25,'y');
+  for(const [x,w,h] of [[-40,11,5],[-24,16,14],[-6.5,15,16],[10,15,16],[26,13,8]]){
+   let twin=h===16;
+   box(x,43.4+h*.5,33.1,w,h,15.8,M,.55,'z',.3);
+   for(const s of twin?[-3.65,3.65]:[0]){
+    box(x,43.4+h*.5+s,41.08,w-2,twin?5.5:h-1.8,.5,B,.52);
+    box(x,43.4+h*.5+s,41.4,w-4,1.25,.34,twin?0x216999:A,0)
+   }
+  }
+  box(39.5,48.5,33.5,10,10,13,K);
+  disk(39.5,48.5,40.5,4.6,2,B);disk(39.5,48.5,41.6,2.8,.3,A);disk(39.5,48.5,41.8,1.8,.22,K);
+  return groups
  }
  part(0,'01 - Top LiDAR',[0,39,0]);
  box(0,95,1,15,6,15,0x98a9b4,1.75,'y',.65);

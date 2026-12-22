@@ -1,178 +1,146 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f8f8fa">
-<meta name="description" content="Jinming Liu · LauZeon — researcher and builder exploring multimodal intelligence, embodied AI, and meaningful engineering.">
-<title>Jinming Liu · LauZeon | 刘津铭</title>
-<meta property="og:title" content="Jinming Liu · LauZeon | 刘津铭">
-<meta property="og:description" content="Multimodal intelligence, embodied AI, and engineering.">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23141416%27/%3E%3Ctext x=%278%27 y=%2743%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2730%27 letter-spacing=%27-3%27 fill=%27white%27%3ELz%3C/text%3E%3Ccircle cx=%2751%27 cy=%2740%27 r=%274%27 fill=%27%23087ae9%27/%3E%3C/svg%3E">
+<meta name="theme-color" content="#fbfbfc">
+<meta name="description" content="刘津铭 Jinming Liu，广东技术师范大学计算机科学与技术本科生。多模态情感理解与具身智能，MER 2025 DES 赛道冠军团队成员，双轮足机器人开发者。">
+<title>刘津铭 · Jinming Liu | 多模态情感理解与具身智能</title>
+<meta property="og:image" content="https://lauzeon.github.io/assets/liu-white-shirt.webp">
 <link rel="preload" href="assets/SmileySans-Oblique.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=9">
-<script defer src="main.js?v=9"></script>
+<link rel="stylesheet" href="style.css?v=10">
+<script>try{if(localStorage.getItem('lz-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<script defer src="main.js?v=10"></script>
 </head>
 <body>
-<div class="reading-progress" aria-hidden="true"></div>
-<header class="topbar">
- <div class="nav-inner">
-  <a class="brand" href="#home" aria-label="LauZeon home"><span class="mark">Lz<span>.</span></span><span class="brand-name">LauZeon</span></a>
-  <nav class="navlinks" aria-label="Main navigation">
-   <a href="#about" data-zh="关于">About</a><a href="#research" data-zh="科研">Research</a><a href="#projects" data-zh="项目">Projects</a><a href="#honors" data-zh="荣誉">Honors</a><a href="#journey" data-zh="经历">Journey</a>
-  </nav>
-  <div class="nav-actions"><button class="language" id="lang" type="button" aria-label="Switch language">中文</button><button id="theme" class="round-control" type="button" aria-label="Switch color theme"><span class="theme-icon" aria-hidden="true"></span></button><button id="menu" class="round-control menu" type="button" aria-label="Open navigation" aria-expanded="false"><i></i><i></i></button></div>
+<header class="topbar"><div class="shell nav">
+ <a href="#home" class="brand"><span>Lz<i>.</i></span> LauZeon</a>
+ <nav aria-label="主导航">
+  <a href="#home" data-en="Home">首页</a>
+  <a href="#work" data-en="Work">代表作</a>
+  <a href="#journey" data-en="Timeline">经历</a>
+  <a href="#life" data-en="Life">生活</a>
+ </nav>
+ <div class="actions">
+  <button id="lang" aria-label="Switch to English">EN</button>
+  <button id="theme" aria-label="切换外观"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.7"/><path d="M12 3.3a8.7 8.7 0 0 1 0 17.4Z" fill="currentColor"/></svg></button>
+  <a class="contact" href="#connect" data-en="Contact">联系我</a>
  </div>
-</header>
-<main id="home">
-<section id="studio" aria-labelledby="hero-title">
- <div class="mast">
-  <h1 id="hero-title">Jinming Liu<span>.</span></h1>
-  <div class="ensemble">
-   <canvas id="signal" width="1800" height="220" aria-hidden="true"></canvas>
-   <div class="subject">
-    <img src="assets/liu-white-shirt.webp" alt="刘津铭 · Jinming Liu" fetchpriority="high">
+</div></header>
+<main>
+<div data-panel="home">
+ <section class="hero" id="home">
+  <div class="shell split">
+   <div class="intro">
+    <p class="kicker" data-en="Guangdong Polytechnic Normal University  ·  Class of 2027">广东技术师范大学　·　计算机科学与技术　·　2027 届</p>
+    <h1><span data-en="Jinming Liu">刘津铭</span><i>.</i><small data-en="刘津铭">Jinming Liu</small></h1>
+    <h2 data-en="Multimodal AI &amp; robotics">多模态情感理解与具身智能</h2>
+    <p class="bio" data-en="My team won the MER 2025 DES track with Affective-CoT. I’m exploring how a wheel-legged robot could assist older adults living alone.">我和团队凭 Affective-CoT 获得 MER 2025 情感描述赛道全球冠军。现在，我在探索双轮足机器人如何辅助独居老人。</p>
+    <div class="cta"><a href="#work" class="solid"><span data-en="Selected work">看代表作</span><svg viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a><a href="#journey" class="inline"><span data-en="Experience &amp; awards">经历与荣誉</span><b>›</b></a></div>
    </div>
-   <div class="portrait-notes">
-    <h2>刘津铭</h2>
-    <p data-zh="广东技术师范大学本科生，研究多模态情感理解与具身智能。">Computer science undergraduate exploring multimodal AI and robotics.</p>
-    <div class="sources"><a href="https://github.com/LauZeon" target="_blank" rel="noopener">GitHub</a><a href="https://orcid.org/0009-0002-8427-9733" target="_blank" rel="noopener">ORCID</a></div>
-   </div>
-   <div class="try">
-    <h2 data-zh="互动实验">Interactive lab</h2>
-    <button data-lab="example"><span data-zh="读懂情绪">Reading emotions</span><i aria-hidden="true"></i></button>
-    <button data-lab="balance"><span data-zh="平衡控制">Balancing a robot</span><i aria-hidden="true"></i></button>
+   <div class="photo"><canvas id="signal" aria-hidden="true"></canvas>
+    <img src="assets/liu-white-shirt.webp" width="1254" height="1254" alt="刘津铭 · Jinming Liu" fetchpriority="high">
    </div>
   </div>
- </div>
-</section>
-<dialog id="quick-lab" aria-label="Interactive lab"><button class="dialog-close" aria-label="Close">×</button><div class="lab-slot"></div></dialog>
-<div class="highlights">
- <h2 data-zh="研究精选">Research highlights</h2>
- <div class="picks">
- <button data-detail="paper"><img src="assets/research-poster.webp" alt=""><span><small>ACM MM 2025</small><b>Affective-CoT</b></span></button>
- <a href="#honors"><img src="assets/mer-team.webp" alt=""><span><small>MER 2025 · DES</small><b data-zh="全球第一">First place</b></span></a>
- <a href="robot.html"><img src="assets/robot/view-3.webp" alt=""><span><small data-zh="实物样机 · 3D 拆解">Prototype · 3D teardown</small><b data-zh="双轮足机器人">Wheel-legged robot</b></span></a>
- </div>
+ </section>
+ <section class="shell works" id="work">
+  <div class="heading"><h2 data-en="Selected work">代表作</h2><a href="#journey" class="inline"><span data-en="Full timeline">完整时间轴</span><b>›</b></a></div>
+  <div class="duo">
+   <a class="feature field" href="robot.html" id="robot">
+    <div class="frame"><img src="assets/robot/view-4.webp" alt="双轮足机器人实物 · Robot prototype" width="1704" height="1279"></div>
+    <div class="feature-body"><div class="kicker" data-en="EMBODIED AI   /   PROTOTYPE">具身智能　/　实物样机</div>
+     <h3 data-en="Wheel-legged robot">双轮足机器人</h3>
+     <p>Jetson Orin Nano Super · DJI M3508 P19</p>
+     <span class="inline"><span data-en="Explore the 3D teardown">交互式 3D 拆解</span><b>↗</b></span>
+    </div>
+   </a>
+   <a class="feature affect" href="#paper">
+    <div class="frame"><canvas id="evidence" aria-hidden="true"></canvas><div class="wordmark"><span>MER 2025</span><strong>DES<i>.</i></strong><small data-en="1st place worldwide">全球冠军</small></div></div>
+    <div class="feature-body"><div class="kicker" data-en="AFFECTIVE COMPUTING   /   ACM MM 2025">情感计算　/　ACM MM 2025</div>
+     <h3>Affective-CoT</h3><p data-en="Second author · MER 2025 DES winning team">论文第二作者 · MER 2025 情感描述赛道冠军团队</p>
+     <span class="inline"><span data-en="Read the research">研究与实例</span><b>↗</b></span>
+    </div>
+   </a>
+  </div>
+ </section>
 </div>
-<section class="intro section" id="about">
- <div class="section-shell">
-  <div class="section-label reveal" data-zh="关于我">ABOUT ME</div>
-  <div class="intro-grid">
-   <h2 class="reveal"><span data-zh="多模态智能">Multimodal AI</span><br><span class="muted" data-zh="与机器人。">& robotics.</span></h2>
-   <div class="intro-copy reveal"><p data-zh="我是刘津铭，广东技术师范大学计算机科学与技术（师范）专业本科生。">I’m Jinming Liu, an undergraduate studying Computer Science and Technology (Teacher Education) at Guangdong Polytechnic Normal University.</p><p data-zh="在情感识别研究中，我关注不同信息之间的矛盾。如果一句话听起来很轻松，表情却很紧张，模型应该如何解释自己的判断？">In emotion recognition, I’m interested in moments when the evidence disagrees. If someone sounds relaxed but looks tense, how should a model explain its interpretation?</p><p data-zh="从带夹爪的小车到双轮足机器人，我用 DJI 套件和 NVIDIA 计算核心搭出了实物样机。我最关心的是，当机械臂向前伸出时，轮子怎样配合，机身才能保持平衡？">I started with a mobile gripper and built a wheel-legged prototype using DJI hardware and NVIDIA computing. One question motivates this project. How should the wheels respond when the arms reach forward and shift the robot’s weight?</p><div class="inline-links"><a href="https://github.com/LauZeon" target="_blank" rel="noopener">GitHub</a><a href="https://orcid.org/0009-0002-8427-9733" target="_blank" rel="noopener">ORCID</a><a href="https://dblp.org/rec/conf/mm/HuangLCLCD25.html" target="_blank" rel="noopener">DBLP</a></div></div>
-  </div>
-  <div class="numbers reveal">
-   <div class="number"><span class="metric" data-count="1" data-prefix="#">#1</span><span data-zh="MER25-DES 全球第一">Worldwide · MER25-DES</span></div>
-   <div class="number"><span class="metric" data-count="15">15</span><span data-zh="国家级奖项">National awards</span></div>
-   <div class="number"><span class="metric" data-count="23">23</span><span data-zh="省级奖项">Provincial awards</span></div>
-   <div class="number"><span class="metric">CCF A</span><span data-zh="ACM MM 2025 · 第二作者">ACM MM 2025 · 2nd author</span></div>
-  </div><p class="metric-note" data-zh="奖项统计截至创新标兵评选时。">Award totals at the time of the innovation showcase.</p>
+
+<section class="shell inner" data-panel="journey" id="journey" hidden>
+ <div class="kicker" data-en="JINMING LIU   /   EXPERIENCE">刘津铭　/　经历</div>
+ <h1 data-en="Experience &amp; awards">经历与荣誉</h1>
+ <div class="metrics">
+  <div><strong>3</strong><span data-en="SCI papers">SCI 论文</span></div>
+  <div><strong>1</strong><span data-en="CCF A paper">CCF A 类论文</span></div>
+  <div><strong>8</strong><span data-en="Software copyrights">软件著作权</span></div>
+  <div><strong>14</strong><span data-en="Other national awards">其他国家级奖项</span></div>
+  <div><strong>22</strong><span data-en="Provincial awards">省级奖项</span></div>
+ </div>
+ <div class="history">
+  <aside><h2 data-en="Timeline">时间轴</h2>
+   <div class="filters" role="group" aria-label="筛选经历">
+   <button data-filter="all" aria-pressed="true" data-en="All">全部</button><button data-filter="award" aria-pressed="false" data-en="Awards">竞赛</button><button data-filter="practice" aria-pressed="false" data-en="Experience">实践</button><button data-filter="roles" aria-pressed="false" data-en="Education &amp; roles">教育与任职</button>
+   </div>
+   <button class="sort"><svg viewBox="0 0 24 24"><path d="M7 20V4M3 8l4-4 4 4m6-4v16m-4-4 4 4 4-4"/></svg><span></span></button>
+   <small data-en="Multi-year entries are sorted by start date. Open an entry for details.">跨年经历按起始时间排列，点开条目看详情。</small>
+  </aside>
+  <div id="timeline"></div>
  </div>
 </section>
-<section class="research section" id="research">
- <div class="section-shell">
-  <div class="section-label reveal" data-zh="科研探索">RESEARCH</div>
-  <div class="section-title reveal"><h2 data-zh="理解，更进一步。">Beyond perception.</h2><p data-zh="探索机器如何感知、理解、推理，并在真实世界中行动。">Exploring how machines perceive, understand, reason, and act.</p></div>
-  <article class="research-feature reveal">
-   <div class="research-copy"><div class="venue">ACM MULTIMEDIA 2025 <span>·</span> CCF A</div><h3>Affective-CoT.</h3><p class="paper-title">Decomposing Multimodal Emotion Reasoning through a Hierarchical Cognitive Workflow</p><p class="authors">Yuesheng Huang, <strong>Jinming Liu</strong>, Jiajia Chen, Yihang Lin, Yanmei Chen, Jianwei Dong</p><p data-zh="通过层次化认知工作流，将多模态感知与高层情绪推理解耦，利用结构化证据和冲突检测生成可解释的情绪描述。">A hierarchical cognitive workflow that separates multimodal perception from high-level emotion reasoning, producing interpretable descriptions through structured evidence and conflict detection.</p><div class="research-actions"><a class="primary light" href="https://doi.org/10.1145/3746027.3762009" target="_blank" rel="noopener" data-zh="阅读论文">Read paper</a><button class="text-button" data-detail="paper" data-zh="研究详情 +">Project details +</button></div></div>
-   <div class="research-visual"><div class="workflow"><div class="workflow-top"><span data-zh="视觉">Visual</span><span data-zh="音频">Audio</span><span data-zh="文本">Text</span></div><div class="connectors"></div><div class="workflow-node"><span class="node-icon">✳</span><span data-zh="多模态证据">Multimodal evidence</span></div><div class="vline"></div><div class="workflow-node reasoning"><span class="node-icon">◎</span><span data-zh="认知推理">Cognitive reasoning</span></div><div class="vline"></div><div class="workflow-node output"><span class="node-icon">✓</span><span data-zh="情绪描述">Emotion description</span></div><div class="workflow-caption" data-zh="层次化认知工作流（概念简图）">HIERARCHICAL COGNITIVE WORKFLOW · OVERVIEW</div></div><div class="winner-card"><span class="winner-symbol">1</span><div><strong data-zh="全球冠军">World Champion</strong><small>MER 2025 · DES Track</small></div></div></div>
+
+<section class="shell inner" id="life" data-panel="life" hidden>
+ <div class="life-grid">
+  <div class="stage-photo">
+   <button data-image="drummer" class="enlarge" aria-label="查看演出照片"><img loading="lazy" src="assets/drummer.webp" width="810" height="1440" alt="飞行黄油乐队鼓手刘津铭 · Live on drums"></button>
+  </div>
+  <div class="life-text"><div class="kicker" data-en="JINMING LIU  /  LIFE">刘津铭　/　生活</div>
+   <h1 data-en="Beyond the lab">实验室之外</h1>
+   <article><h2 data-en="Behind the drums">我是「飞行黄油」的鼓手</h2><p data-en="I play drums in the band 飞行黄油. I also play electric and acoustic guitar, bass and ukulele.">乐队演出时，我坐在鼓组后面。除了架子鼓，我也弹电吉他、木吉他、贝斯和尤克里里。</p>
+   <button class="choir" data-image="choir"><img src="assets/choir.webp" alt="" loading="lazy"><span data-en="Qingyuan choir first prize · 2021">2021 清远市合唱一等奖</span><b>↗</b></button></article>
+   <article><h2 data-en="Photography">摄影</h2><p data-en="My everyday camera is a Sony ZV-E10.">平时拍照，最常带在身边的是 Sony ZV-E10。</p></article>
+   <article><h2 data-en="Games">游戏</h2><p data-en="Overwatch, Apex Legends and Hearthstone.">常玩《守望先锋》《Apex 英雄》和《炉石传说》。</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="shell inner paper" id="paper" data-panel="paper" hidden>
+ <a class="inline back" href="#work" data-en="← Selected work">← 返回代表作</a>
+ <div class="kicker">ACM Multimedia 2025　/　CCF A</div>
+ <h1>Affective-CoT<i>.</i></h1>
+ <p class="paper-name">Decomposing Multimodal Emotion Reasoning through a Hierarchical Cognitive Workflow</p>
+ <p data-en="Second author · MER 2025 DES winning team">论文第二作者 · MER 2025 描述式情感理解赛道全球冠军团队</p>
+ <div class="cta"><a class="solid" href="https://doi.org/10.1145/3746027.3762009" target="_blank" rel="noopener" data-en="ACM paper ↗">阅读论文 ↗</a><button class="inline" data-image="research-poster" data-en="Poster ↗">研究海报 ↗</button>
+ <button class="inline" data-image="mer-certificate" data-en="Award ↗">获奖证书 ↗</button></div>
+ <div class="paper-cards">
+  <article><h2 data-en="When words and tone disagree">当表情和语气对不上</h2>
+  <p data-en="Affective-CoT separates observation from interpretation. It extracts clues from facial expressions, speech and text, then reasons about agreement or conflict between them to describe an emotion.">Affective-CoT 先从表情、语音和文本中分别找线索，再检查这些线索能否相互印证。出现矛盾时，模型需要解释矛盾，最后用自然语言描述说话者的情绪。</p>
+  <p data-en="My work included cleaning and preprocessing around 20,000 video samples. The team placed first in the human evaluation of the MER 2025 DES track.">我负责约 2 万条视频实验数据的清洗与预处理。团队方案在 MER 2025 的 DES 赛道人工评测中获得第一名。</p></article>
+  <article id="example"><h2 data-en="What does “I’m fine” sound like?">一句“我没事”</h2>
+   <div class="filters cue-controls"><button data-en="Text">文字</button><button data-en="Add voice">加入语气</button><button data-en="Add video">加入画面</button></div>
+   <p id="cue" aria-live="polite"></p>
+   <small data-en="An illustrative example, separate from the model evaluation.">假设情境，用于演示推理思路。</small>
   </article>
-  <div class="reading" id="example"><div class="wave"><canvas width="1040" height="820" aria-label="Abstract illustration of three signals"></canvas><div><span data-zh="视觉">Vision</span><span data-zh="音频">Audio</span><span data-zh="文本">Text</span></div></div>
-   
- <h3 data-zh="一句“我没事”，能听出什么？">What does “I’m fine” sound like?</h3>
- <p data-zh="这是一个假设情境。逐步加入声音和画面，看看哪些线索会改变你的判断。">In this hypothetical example, add voice and facial cues to see how the same words can suggest different emotions.</p>
- <div class="cue-controls"><button aria-pressed="true" data-zh="仅文字">Text</button><button aria-pressed="false" data-zh="文字与声音">Add voice</button><button aria-pressed="false" data-zh="再加画面">Add video</button></div>
- <div aria-live="polite">
- <p data-zh="“我没事。”这句话表达了安好。单凭文字，很难判断说话人是在陈述事实，还是在安慰对方。">“I’m fine.” The speaker might feel fine, or they might be trying to reassure someone. The words alone leave both possibilities open.</p>
- <p hidden data-zh="说话人停顿了两秒，音量也变低了。语气让人听出迟疑，但疲惫也能带来类似的变化。">The speaker pauses for two seconds and lowers their voice. That hesitation could signal unease, though fatigue could sound similar.</p>
- <p hidden data-zh="说话人短暂微笑，随后低下头。结合停顿与语调，可以描述为“试图让对方放心，但略显迟疑”。更具体的情绪还需要上下文。">A brief smile gives way to a downward glance. Together with the pause, it suggests a hesitant attempt to reassure. Naming a specific emotion would require more context.</p>
- </div>
- <small data-zh="研究思路示例，非模型实测输出。">Illustrative example, not a model prediction.</small>
-</div>
-<div class="research-topics reveal"><div class="topic"><span class="topic-icon"><i class="topic-orb"></i></span><h3 data-zh="多模态智能">Multimodal AI</h3><p data-zh="多模态情感理解、跨模态证据融合与可解释推理。">Multimodal emotion understanding, evidence fusion, explainable reasoning.</p></div><div class="topic"><span class="topic-icon orbit"><i></i><i></i><i></i></span><h3 data-zh="具身智能">Embodied AI</h3><p data-zh="面向真实物理交互的机器人学习、仿真与强化学习。">Robot learning, simulation and reinforcement learning for physical interaction.</p></div><div class="topic"><span class="topic-icon chip"><i></i></span><h3 data-zh="边缘智能">Edge Intelligence</h3><p data-zh="面向实时场景的 AIoT、嵌入式系统与视觉感知。">AIoT, embedded systems and visual perception in real-world scenarios.</p></div></div>
  </div>
 </section>
-<section class="projects section" id="projects">
- <div class="section-shell">
-  <div class="section-label reveal" data-zh="工程项目">SELECTED PROJECTS</div>
-  <div class="section-title reveal"><h2 data-zh="将想法变成现实。">Ideas into reality.</h2><p data-zh="融合人工智能、硬件与应用场景的探索。">Experiments at the intersection of AI, hardware, and the real world.</p></div>
-  <div class="project-grid">
-   <article id="robot" class="project-card robot-showcase reveal">
-    <a href="robot.html" class="robot-render"><img src="assets/robot/view-4.webp" alt="双轮足机器人实物样机 · Wheel-legged prototype" loading="lazy" width="1704" height="1279"><span class="render-label" data-zh="样机实拍">PROTOTYPE PHOTO</span></a>
-    <div class="robot-story"><span class="robot-tag" data-zh="具身智能 · 实物样机">EMBODIED AI · HARDWARE PROTOTYPE</span><h3 data-zh="双轮足机器人">Wheel-legged robot</h3><p data-zh="两条轮腿托起机身，双臂末端各有一个夹爪。旋转三维模型，拆开七组部件，对照实拍观察它们如何连接。">Two wheel legs support the body, with a gripper on each arm. Explore seven assemblies in 3D and compare the model with photos of the build.</p>
-    <div class="robot-specs"><div><strong>DJI</strong><span data-zh="硬件套件">Hardware kit</span></div><div><strong>NVIDIA</strong><span data-zh="计算核心">Compute</span></div><div><strong>Livox</strong><span data-zh="激光雷达">LiDAR</span></div></div>
-    <a class="robot-more" href="robot.html" data-zh="探索 3D 拆解">Explore in 3D</a></div>
-   </article><article class="lab" id="balance">
- <div><div class="section-label" data-zh="交互实验 · 简化模型">INTERACTIVE DEMO · SIMPLIFIED MODEL</div>
- <h3 data-zh="推一下，能站稳吗？">Can it stay upright?</h3>
- <p data-zh="试着改变反馈强度，再给模型相同的推力。反馈太弱，倾角会不断增大；增加反馈后，观察它怎样回到竖直位置。">Give the model a push, then change the feedback strength and push again. Weak feedback lets the tilt grow. Stronger feedback can bring the body back upright.</p>
- <p class="fine" data-zh="这里用单轴倒立摆演示反馈控制原理。数值为示意参数，未使用机器人实测数据。">This one-axis inverted pendulum illustrates feedback control. The parameters are illustrative and use no hardware measurements.</p></div>
+
+<section class="shell inner balance" id="balance" data-panel="balance" hidden>
+ <a class="inline back" href="robot.html#analysis" data-en="← Robot engineering notes">← 返回机器人技术剖析</a>
+ <div class="kicker" data-en="CONTROL   /   SIMULATION">控制原理　/　简化实验</div>
+ <h1 data-en="Can it stay upright?">推一下，能站稳吗？</h1>
+ <p data-en="Push the pendulum twice with different feedback gains. This simplified single-axis model uses illustrative parameters, independent of hardware data.">改变反馈强度，再给倒立摆相同的推力，观察它怎样恢复平衡。实验采用简化的单轴模型和示意参数，未使用样机实测数据。</p>
  <div class="bench">
   <div class="rig"><div class="pivot"><div class="arm"><i></i></div></div><output id="angle">0°</output></div>
-  <label for="gain"><span data-zh="反馈强度">Feedback gain</span><output id="gainvalue">14</output></label>
+  <label for="gain"><span data-en="Feedback gain">反馈强度</span><output id="gainvalue">14</output></label>
   <input type="range" min="0" max="24" value="14" id="gain">
-  <div><button id="push" data-zh="施加推力">Push</button><button id="restart" data-zh="复位">Reset</button><span role="status" id="state"></span></div>
+  <div><button id="push" data-en="Push">施加推力</button><button id="restart" data-en="Reset">复位</button><span role="status" id="state"></span></div>
  </div>
-</article>
-
-   <article class="project-card reveal"><div class="project-image"><img loading="lazy" src="assets/agriculture-device.webp" alt="Agricultural intelligent monitoring device"><div class="project-image-shade"></div><span class="image-tag" data-zh="实际项目">BUILT PROJECT</span></div><div class="project-content"><span class="project-type">AIoT · COMPUTER VISION</span><h3 data-zh="智农云鉴">Smart Agriculture.</h3><p data-zh="面向农业产业场景的智能监控系统，结合 YOLOv11n、RT-Thread、物联网感知与全链路溯源。">Intelligent agricultural monitoring integrating YOLOv11n, RT-Thread, IoT sensing and traceability.</p><button class="project-open" data-detail="agri" aria-label="Smart Agriculture details">+</button></div></article>
-   <article class="project-card reveal"><div class="project-image"><img loading="lazy" src="assets/robot-lab-photo.webp" alt="Wheeled robotic prototype with arm and embedded electronics in a laboratory"><div class="project-image-shade"></div><span class="image-tag" data-zh="工程实践">ENGINEERING PRACTICE</span></div><div class="project-content"><span class="project-type">ROBOTICS · EMBEDDED SYSTEMS</span><h3 data-zh="智能硬件实践">Robotics & Hardware.</h3><p data-zh="参与机器人、电子设计与嵌入式系统竞赛，探索从控制到硬件集成的工程流程。">Hands-on robotics, electronics and embedded systems competition experience.</p><button class="project-open" data-detail="hardware" aria-label="Robotics details">+</button></div></article>
-
-  </div>
- </div>
-</section>
-<section class="honors section" id="honors">
- <div class="section-shell">
-  <div class="section-label reveal" data-zh="荣誉与竞赛">RECOGNITION</div>
-  <div class="section-title reveal"><h2 data-zh="专注，终有回响。">Focus pays off.</h2><p data-zh="科研探索和工程实践中的阶段性成果。">Milestones along a journey of research and engineering.</p></div>
-  <div class="honor-feature reveal">
-   <div class="honor-image"><img src="assets/mer-certificate.webp" loading="lazy" alt="MER 2025 DES first place certificate"><button class="image-zoom" data-gallery="assets/mer-certificate.webp" data-caption="MER2025 · DES Track">⤢</button></div>
-   <div class="honor-copy"><span class="award-eyebrow">MER CHALLENGE 2025</span><div class="rank-large">#1<span>.</span></div><h3 data-zh="全球冠军">World Champion</h3><p data-zh="MER25 全球多模态情感识别挑战赛 DES 赛道第一名。">1st Place in the Multimodal Emotion Recognition Challenge, DES Track.</p></div>
-  </div>
-  <div class="honor-toolbar reveal"><h3 data-zh="精选奖项">Selected awards</h3><div class="filters" role="group" aria-label="Filter awards"><button class="filter active" data-filter="all" data-zh="全部">All</button><button class="filter" data-filter="international" data-zh="国际">International</button><button class="filter" data-filter="national" data-zh="国家级">National</button><button class="filter" data-filter="provincial" data-zh="省级">Provincial</button></div></div>
-  <div class="awards reveal" id="awardlist"></div>
- </div>
-</section>
-<section class="journey section" id="journey">
- <div class="section-shell">
-  <div class="section-label reveal" data-zh="成长轨迹">JOURNEY</div>
-  <div class="section-title reveal"><h2 data-zh="每一步，皆有意义。">A journey in progress.</h2><p data-zh="在学习、科研、实践与服务中持续成长。">Learning, research, hands-on work and service.</p></div>
-  <div class="journey-grid">
-   <div class="timeline reveal">
-    <article><div class="year">2023 — <span data-zh="至今">Present</span></div><h3 data-zh="广东技术师范大学">Guangdong Polytechnic Normal University</h3><p data-zh="计算机科学与技术（师范）本科生">Undergraduate studies in Computer Science and Technology (Teacher Education)</p></article>
-    <article><div class="year">2024</div><h3 data-zh="工程与创新实践">Engineering & Innovation</h3><p data-zh="全国大学生技术创新创业大赛全国一等奖；广东省工科大学生实践综合技能竞赛省级二等奖。">National First Prize in the College Student Technology Innovation & Entrepreneurship Competition; Provincial Second Prize in engineering practical skills.</p></article>
-    <article><div class="year">2025</div><h3 data-zh="从竞赛到科研">From Competition to Research</h3><p data-zh="MER25-DES 全球第一；ACM MM 2025 论文第二作者；国家级大学生创新创业训练计划负责人。">MER25-DES champion, second-author ACM MM 2025 paper, and national undergraduate innovation project lead.</p></article>
-    <article><div class="year">2025</div><h3 data-zh="团队协作与传承">Teamwork & Mentoring</h3><p data-zh="AIoT 实验室负责人，协助同学参与学科竞赛和创新创业训练。">AIoT laboratory lead, supporting peers in competitions and innovation training.</p></article>
-    <article><div class="year" data-zh="近期项目">LATEST BUILD</div><h3 data-zh="双轮足机器人样机">Wheel-legged prototype</h3><p data-zh="完成实体搭建，进一步研究双臂动作与机身平衡之间的关系。">Built a physical prototype to study how arm movements affect balance on two wheels.</p></article>
-   </div>
-   <div class="journey-gallery reveal"><div class="gallery-top"><img loading="lazy" src="assets/workbench.webp" alt="Jinming Liu working on a laptop"><button class="image-zoom" data-gallery="assets/workbench.webp" data-caption="Engineering practice">⤢</button></div><div class="gallery-row"><div><img loading="lazy" src="assets/mer-team.webp" alt="Research team at MER"><button class="image-zoom" data-gallery="assets/mer-team.webp" data-caption="Research & teamwork">⤢</button></div><div><img loading="lazy" src="assets/aiot-team.webp" alt="AIoT laboratory team"><button class="image-zoom" data-gallery="assets/aiot-team.webp" data-caption="AIoT Laboratory">⤢</button></div></div><p data-zh="从实验室到竞赛现场，在合作中成长。">From the laboratory to the competition floor, growing through collaboration.</p></div>
-  </div>
-  <div class="moments-head reveal"><div><div class="section-label" data-zh="照片集">PHOTO JOURNAL</div><h3 data-zh="在路上。">In the making.</h3></div><p data-zh="校园、创新项目、竞赛与真实的工程现场。">Campus life, project teams, competition moments and hands-on engineering.</p></div>
-  <div class="moments-grid reveal">
-   <button class="moment moment-tall" data-gallery="assets/innovation-presentation.webp" data-caption="2025 Blue Plan innovation project presentation" data-caption-zh="2025 蓝计划大学生创意创新项目大赛 · 项目展演"><img src="assets/innovation-presentation.webp" width="1080" height="1683" alt="Presenting an innovation project at the Blue Plan competition" loading="lazy" decoding="async"><span class="moment-caption"><strong data-zh="创新展演">Project presentation</strong><small data-zh="蓝计划 · 2025">Blue Plan · 2025</small></span><span class="moment-expand" aria-hidden="true">⤢</span></button>
-   <button class="moment moment-wide" data-gallery="assets/project-team.webp" data-caption="Project team and prototypes" data-caption-zh="团队合影与工程项目原型"><img src="assets/project-team.webp" width="900" height="600" alt="Team members holding their engineering project prototypes" loading="lazy" decoding="async"><span class="moment-caption"><strong data-zh="团队与项目">Team & prototypes</strong><small data-zh="创新实践">Innovation in practice</small></span><span class="moment-expand" aria-hidden="true">⤢</span></button>
-   <button class="moment" data-gallery="assets/robot-lab-photo.webp" data-caption="Robotics and electronics laboratory" data-caption-zh="实验室机器人及电子系统"><img src="assets/robot-lab-photo.webp" width="1438" height="1080" alt="Mobile robot prototype in a lab" loading="lazy" decoding="async"><span class="moment-caption"><strong data-zh="机器人实验">Robotics lab</strong><small data-zh="工程现场">Engineering</small></span><span class="moment-expand" aria-hidden="true">⤢</span></button>
-   <button class="moment" data-gallery="assets/campus-outdoors.webp" data-caption="An outdoor campus moment" data-caption-zh="校园户外随影"><img src="assets/campus-outdoors.webp" width="1620" height="1080" alt="Jinming Liu outdoors wearing amber glasses" loading="lazy" decoding="async"><span class="moment-caption"><strong data-zh="校园随影">Campus life</strong></span><span class="moment-expand" aria-hidden="true">⤢</span></button>
-   <button class="moment moment-tall" data-gallery="assets/innovation-showcase.webp" data-caption="Campus innovation showcase" data-caption-zh="校园创新展示"><img src="assets/innovation-showcase.webp" width="1080" height="1440" alt="Jinming Liu at a campus innovation showcase" loading="lazy" decoding="async"><span class="moment-caption"><strong data-zh="创新展示">Innovation showcase</strong></span><span class="moment-expand" aria-hidden="true">⤢</span></button>
-   <button class="moment moment-wide" data-gallery="assets/campus-event.webp" data-caption="A campus event" data-caption-zh="校园活动"><img src="assets/campus-event.webp" width="1620" height="1080" alt="Jinming Liu at a campus event" loading="lazy" decoding="async"><span class="moment-caption"><strong data-zh="校园活动">Campus events</strong></span><span class="moment-expand" aria-hidden="true">⤢</span></button>
-   <button class="moment moment-portrait" data-gallery="assets/formal-portrait.webp" data-caption="Original formal portrait" data-caption-zh="正式人像 · 原始照片"><img src="assets/formal-portrait.webp" width="838" height="1222" alt="Original formal portrait of Jinming Liu" loading="lazy" decoding="async"><span class="moment-caption"><strong data-zh="正式肖像">Portrait</strong></span><span class="moment-expand" aria-hidden="true">⤢</span></button>
-  </div>
-  <div class="impact-heading reveal"><h3 data-zh="不止于实验室">Beyond the lab.</h3><p data-zh="将创新、知识与实践分享给更多人。">Sharing knowledge, innovation and experience with the community.</p></div>
-  <div class="impact-grid reveal">
-   <article class="impact-card"><span class="impact-type" data-zh="创新与科研">INNOVATION & RESEARCH</span><strong data-zh="国家级立项">National project</strong><p data-zh="2025 年大学生创新创业训练计划国家级立项负责人；展示材料记录软件著作权授权 3 项、专利在投 2 项。">Lead of a national undergraduate innovation training project (2025); three software copyrights granted and two patent applications as recorded in the showcase.</p></article>
-   <article class="impact-card"><span class="impact-type" data-zh="团队培养">MENTORSHIP</span><strong>8 + 11</strong><p data-zh="担任 AIoT 实验室负责人，协助同学获得国家级奖项 8 项、省级奖项 11 项（展示材料统计）。">National and provincial awards earned by peers I helped mentor through the AIoT laboratory, as recorded in the showcase.</p></article>
-   <article class="impact-card"><span class="impact-type" data-zh="社会实践">COMMUNITY & SERVICE</span><strong>198h 51m</strong><p data-zh="志愿服务时长；曾担任学校就业服务团队主任，并参与以科技赋能教育的实践。">Volunteer service recorded in the showcase; also involved in campus career services and technology-enabled education.</p></article>
-  </div>
- </div>
-</section>
-<section class="closing section" id="connect">
- <div class="section-shell closing-inner reveal"><div class="closing-portrait"><img src="assets/liu-white-shirt.webp" loading="lazy" alt="Jinming Liu"></div><div><div class="section-label" data-zh="保持联系">LET'S CONNECT</div><h2><span class="closing-title" data-zh="保持好奇">Stay curious</span><span>.</span></h2><p data-zh="欢迎在多模态智能、具身智能与创新工程方向交流。">Open to conversations about multimodal AI, embodied intelligence, and innovative engineering.</p><div class="contact-links"><a class="primary light" href="https://orcid.org/0009-0002-8427-9733" target="_blank" rel="noopener">ORCID</a><a class="outline light-outline" href="https://dblp.org/rec/conf/mm/HuangLCLCD25.html" target="_blank" rel="noopener">DBLP</a></div></div></div>
 </section>
 </main>
-<footer><div class="footer-inner"><a href="#home" class="brand"><span class="mark">Lz<span>.</span></span><span>LauZeon</span></a><span>© 2026 Jinming Liu · 刘津铭</span><a href="#home" class="to-top" data-zh="返回顶部">Back to top</a></div></footer>
-<dialog id="detail-dialog" aria-label="Project details"><div class="dialog-wrap"><button class="dialog-close" aria-label="Close dialog">×</button><div id="dialog-content"></div></div></dialog>
-<dialog id="gallery-dialog" aria-label="Image preview"><button class="dialog-close" aria-label="Close image">×</button><img id="zoom-image" alt=""><p id="zoom-caption"></p></dialog>
-</body>
-</html>
+<footer class="shell"><span>© 2026 Jinming Liu</span><div class="outlinks"><a href="https://github.com/LauZeon" target="_blank" rel="noopener">GitHub ↗</a><a href="https://orcid.org/0009-0002-8427-9733" target="_blank" rel="noopener">ORCID ↗</a><a href="https://dblp.org/rec/conf/mm/HuangLCLCD25.html" target="_blank" rel="noopener">DBLP ↗</a></div><a href="#connect" class="inline" data-en="Contact →">联系我 →</a></footer>
+<dialog id="contact" aria-labelledby="contact-heading">
+ <button class="close" aria-label="关闭">×</button><h2 id="contact-heading" data-en="Contact">联系我</h2>
+ <div class="method"><div><small data-en="Email">邮件</small><a href="mailto:lauzeon42@gmail.com">lauzeon42@gmail.com</a></div><button data-copy="lauzeon42@gmail.com" data-en="Copy">复制</button></div>
+ <div class="method"><div><small data-en="Work WeChat">工作微信</small><span>DrownCat</span></div><button data-copy="DrownCat" data-en="Copy">复制</button></div>
+ <p role="status" id="copy-status"></p>
+</dialog>
+<dialog id="lightbox"><button class="close" aria-label="关闭">×</button><img alt=""><p></p></dialog>
+</body></html>
