@@ -149,4 +149,57 @@
     $(".dialog-close",d).addEventListener("click",()=>d.close());
     d.addEventListener("click",e=>{if(e.target===d)d.close()});
   });
+  const cover=$('.cover'),topics=$$('.switcher button'),scenes=$$('.scene',cover),leaves=$$('.leaf',cover);
+  const canvas=$('.wave canvas'),pen=canvas.getContext('2d');
+  function waves(time){
+    pen.clearRect(0,0,1040,820);
+    ['#147df3','#8a54ee','#e45695'].forEach((color,k)=>{
+      pen.strokeStyle=color;
+      for(let j=0;j<29;j++){
+        pen.beginPath();pen.lineWidth=2;pen.globalAlpha=.18;
+        for(let x=0;x<=1040;x+=4){
+          const u=x/1040,a=Math.pow(Math.sin(Math.PI*u),1.6);
+          const y=410+(k-1)*15+a*(185*Math.sin(9*u+time+k*2+j*.037)+80*Math.sin(18*u-time+j*.065)+3*(j-14));
+          pen.lineTo(x,y);
+        }
+        pen.stroke();
+      }
+    });
+  }
+  canvas.addEventListener('pointermove',e=>{if(!reduced.matches)waves((e.clientX-canvas.getBoundingClientRect().left)/canvas.clientWidth*4)});
+  function pick(n){
+    cover.dataset.mode=n;
+    topics.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===n));scenes[i].hidden=leaves[i].hidden=i!==n});
+    if(n===1)waves(1);
+  }
+  $$('[data-pick]').forEach(b=>b.addEventListener('click',()=>{
+    const i=Number(b.dataset.pick);pick(i);
+    if(b.classList.contains('float-note'))topics[i].focus({preventScroll:true});
+    if(matchMedia('(max-width:760px)').matches&&cover.getBoundingClientRect().top<0)cover.scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
+  }));
+  const gain=$('#gain'),arm=$('.arm'),angle=$('#angle');
+  let theta=0,velocity=0,frame=0,last=0,phase=0;
+  function paint(){
+    arm.style.transform='rotate('+theta+'rad)';
+    angle.textContent=Math.round(theta*180/Math.PI)+'°';
+    const message=(lang==='zh'?['就绪','运动中','已恢复','已倾倒','临界状态']:['Ready','Moving','Balanced','Fallen','Marginal'])[phase];if($("#state").textContent!==message)$("#state").textContent=message;
+  }
+  function step(now){
+    let dt=Math.min(.05,(now-last)/1000);last=now;
+    while(dt>0){
+      const h=Math.min(.005,dt);
+      velocity+=(8*theta-Number(gain.value)*theta-2.8*velocity)*h;
+      theta+=velocity*h;dt-=h;
+    }
+    if(Math.abs(theta)>=Math.PI/2){theta=Math.sign(theta)*Math.PI/2;velocity=0;phase=3}
+    else if(Math.abs(theta)<.005&&Math.abs(velocity)<.01){theta=velocity=0;phase=2}
+    else if(+gain.value===8&&Math.abs(velocity)<.002){phase=4}
+    paint();
+    if(phase===1)frame=requestAnimationFrame(step);
+  }
+  function start(){cancelAnimationFrame(frame);phase=1;last=performance.now();frame=requestAnimationFrame(step)}
+  $('#push').onclick=()=>{theta=0;velocity=1.8;start()};
+  $('#restart').onclick=()=>{cancelAnimationFrame(frame);theta=velocity=phase=0;paint()};
+  gain.oninput=()=>{$('#gainvalue').textContent=gain.value;if(phase===4)start()};
+  $('#lang').addEventListener('click',paint);paint();
 })();

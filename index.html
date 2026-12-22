@@ -11,8 +11,8 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23141416%27/%3E%3Ctext x=%278%27 y=%2743%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2730%27 letter-spacing=%27-3%27 fill=%27white%27%3ELz%3C/text%3E%3Ccircle cx=%2751%27 cy=%2740%27 r=%274%27 fill=%27%23087ae9%27/%3E%3C/svg%3E">
 <link rel="preload" href="assets/SmileySans-Oblique.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
-<script defer src="main.js?v=4"></script>
+<link rel="stylesheet" href="style.css?v=7">
+<script defer src="main.js?v=7"></script>
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"></div>
@@ -26,15 +26,45 @@
  </div>
 </header>
 <main id="home">
-<section class="profile" aria-labelledby="hero-title">
- <div class="bio">
-  <div class="discipline" data-zh="计算机科学与技术">Computer Science</div>
-  <h1 id="hero-title">Jinming Liu<span>.</span></h1>
-  <div class="han">刘津铭</div>
-  <p data-zh="我在广东技术师范大学攻读本科，研究多模态情感理解与具身智能。我想了解机器如何读懂人的表情、语气和语言，以及如何在真实环境中行动。">I’m an undergraduate at Guangdong Polytechnic Normal University. I study how machines interpret human emotions and learn to act in the physical world.</p>
-  <div class="bio-actions"><a class="explore" href="#research"><span data-zh="查看研究">Explore research</span><span aria-hidden="true">↓</span></a><a href="https://github.com/LauZeon" target="_blank" rel="noopener">GitHub</a><a href="https://orcid.org/0009-0002-8427-9733" target="_blank" rel="noopener">ORCID</a></div>
+<section class="cover" data-mode="0" aria-label="LauZeon">
+ <div class="profile">
+  <div class="bio" aria-live="polite">
+   <div class="leaf">
+    <div class="discipline" data-zh="你好，我是">Hello, I’m</div>
+    <h1 id="hero-title">Jinming Liu<span>.</span></h1>
+    <div class="han">刘津铭</div>
+    <p data-zh="广东技术师范大学计算机科学与技术专业本科生。我研究机器如何理解人的情绪，也在探索如何让机器人学会平衡。">I study computer science at Guangdong Polytechnic Normal University. My work explores how machines read emotion and how robots learn to balance.</p>
+    <div class="bio-actions"><a class="explore" href="#research"><span data-zh="查看研究">Explore research</span><span aria-hidden="true">↓</span></a><a href="https://github.com/LauZeon" target="_blank" rel="noopener">GitHub</a><a href="https://orcid.org/0009-0002-8427-9733" target="_blank" rel="noopener">ORCID</a></div>
+   </div>
+   <div class="leaf" hidden>
+    <div class="discipline">ACM Multimedia · 2025</div>
+    <h2>Affective-CoT<span>.</span></h2>
+    <p data-zh="当一句“我没事”听起来有些迟疑，模型该相信哪条线索？我们先分别梳理画面、声音与文字中的证据，再解释它们之间的矛盾。">What if “I’m fine” sounds uncertain? We separate visual, vocal and textual clues, then reason through their disagreements to describe the speaker’s emotions.</p>
+    <div class="bio-actions"><a class="explore" href="#example" data-zh="体验示例">Try the example</a><a href="https://doi.org/10.1145/3746027.3762009" target="_blank" rel="noopener" data-zh="阅读论文">Read paper</a></div>
+   </div>
+   <div class="leaf" hidden>
+    <div class="discipline" data-zh="具身智能 · 研究计划">Embodied AI · In development</div>
+    <h2><span class="robotname" data-zh="双轮足机器人">Wheel-legged robot</span><span>.</span></h2>
+    <p data-zh="双轮负责移动，腿部关节调节姿态。我计划先在仿真中对比控制策略，观察机器人受到推力后能否恢复平衡。">Two wheels drive the robot while its joints adjust posture. I plan to compare control policies in simulation by testing how the robot recovers after a push.</p>
+    <div class="bio-actions"><a class="explore" href="#balance" data-zh="试试平衡实验">Try balancing</a><button data-detail="robot" data-zh="研究计划">Research plan</button></div>
+   </div>
+  </div>
+  <div class="stage">
+   <div class="scene photo">
+    <div class="ring"></div><div class="ring outer"></div>
+    <img src="assets/lauzeon-studio.webp" alt="刘津铭 · Jinming Liu" fetchpriority="high">
+    <button class="float-note sound" data-pick="1"><i aria-hidden="true"><em></em><em></em><em></em><em></em><em></em><em></em><em></em></i><span><small>ACM MM ’25</small>Affective-CoT</span></button>
+    <button class="float-note bot" data-pick="2"><img src="assets/robot-render.webp" alt=""><span><small data-zh="具身智能">Embodied AI</small><span data-zh="双轮足机器人">Robotics</span></span></button>
+   </div>
+   <div class="scene wave" hidden><canvas width="1040" height="820" aria-label="Abstract illustration of three signals"></canvas><div><span data-zh="视觉">Vision</span><span data-zh="音频">Audio</span><span data-zh="文本">Text</span></div></div>
+   <div class="scene chassis" hidden><img src="assets/robot-render.webp" alt="Robot concept"><small data-zh="概念渲染图">Concept render</small></div>
+  </div>
  </div>
- <div class="photo"><img src="assets/amber-blazer.webp" alt="刘津铭 · Jinming Liu wearing amber glasses" fetchpriority="high"></div>
+ <div class="switcher" role="group" aria-label="Topics">
+  <button data-pick="0" aria-pressed="true" data-zh="关于我">Overview</button>
+  <button data-pick="1" aria-pressed="false" data-zh="情感智能">Affective AI</button>
+  <button data-pick="2" aria-pressed="false" data-zh="机器人">Robotics</button>
+ </div>
 </section>
 <div class="highlights">
  <h2 data-zh="研究精选">Research highlights</h2>
@@ -67,7 +97,7 @@
    <div class="research-copy"><div class="venue">ACM MULTIMEDIA 2025 <span>·</span> CCF A</div><h3>Affective-CoT.</h3><p class="paper-title">Decomposing Multimodal Emotion Reasoning through a Hierarchical Cognitive Workflow</p><p class="authors">Yuesheng Huang, <strong>Jinming Liu</strong>, Jiajia Chen, Yihang Lin, Yanmei Chen, Jianwei Dong</p><p data-zh="通过层次化认知工作流，将多模态感知与高层情绪推理解耦，利用结构化证据和冲突检测生成可解释的情绪描述。">A hierarchical cognitive workflow that separates multimodal perception from high-level emotion reasoning, producing interpretable descriptions through structured evidence and conflict detection.</p><div class="research-actions"><a class="primary light" href="https://doi.org/10.1145/3746027.3762009" target="_blank" rel="noopener" data-zh="阅读论文">Read paper</a><button class="text-button" data-detail="paper" data-zh="研究详情 +">Project details +</button></div></div>
    <div class="research-visual"><div class="workflow"><div class="workflow-top"><span data-zh="视觉">Visual</span><span data-zh="音频">Audio</span><span data-zh="文本">Text</span></div><div class="connectors"></div><div class="workflow-node"><span class="node-icon">✳</span><span data-zh="多模态证据">Multimodal evidence</span></div><div class="vline"></div><div class="workflow-node reasoning"><span class="node-icon">◎</span><span data-zh="认知推理">Cognitive reasoning</span></div><div class="vline"></div><div class="workflow-node output"><span class="node-icon">✓</span><span data-zh="情绪描述">Emotion description</span></div><div class="workflow-caption" data-zh="层次化认知工作流（概念简图）">HIERARCHICAL COGNITIVE WORKFLOW · OVERVIEW</div></div><div class="winner-card"><span class="winner-symbol">1</span><div><strong data-zh="全球冠军">World Champion</strong><small>MER 2025 · DES Track</small></div></div></div>
   </article>
-  <div class="reading">
+  <div class="reading" id="example">
  <h3 data-zh="一句“我没事”，能听出什么？">What does “I’m fine” sound like?</h3>
  <p data-zh="这是一个假设情境。逐步加入声音和画面，看看哪些线索会改变你的判断。">In this hypothetical example, add voice and facial cues to see how the same words can suggest different emotions.</p>
  <div class="cue-controls"><button aria-pressed="true" data-zh="仅文字">Text</button><button aria-pressed="false" data-zh="文字与声音">Add voice</button><button aria-pressed="false" data-zh="再加画面">Add video</button></div>
@@ -89,7 +119,19 @@
    <article class="project-card robot-showcase reveal">
     <div class="robot-render"><img src="assets/robot-render.webp" alt="Concept visualization of the proposed six-actuator two-wheel-legged robot" loading="lazy" width="1586" height="992"><span class="render-label" data-zh="概念效果图 · 非实物">CONCEPT RENDER · NOT A PROTOTYPE</span></div>
     <div class="robot-story"><span class="robot-tag" data-zh="拟开展的研究">RESEARCH IN DEVELOPMENT</span><h3 data-zh="让智能，走向现实。">Intelligence in motion.</h3><p class="robot-subtitle" data-zh="双轮足机器人">Wheel-Legged Robot</p><p data-zh="仿真优先的双轮足机器人研究计划：六驱动关节、强化学习控制与可视化仿真。">A simulation-first research plan for a two-wheel-legged robot: six actuators, reinforcement learning control, and visual simulation.</p><div class="robot-specs"><div><strong>6</strong><span data-zh="驱动自由度">Actuators</span></div><div><strong>2</strong><span data-zh="轮足">Wheel legs</span></div><div><strong>RL</strong><span data-zh="控制方向">Control focus</span></div></div><button class="robot-more" data-detail="robot" data-zh="查看研究计划">View research plan</button></div>
-   </article>
+   </article><article class="lab" id="balance">
+ <div><div class="section-label" data-zh="交互实验 · 简化模型">INTERACTIVE DEMO · SIMPLIFIED MODEL</div>
+ <h3 data-zh="推一下，能站稳吗？">Can it stay upright?</h3>
+ <p data-zh="试着改变反馈强度，再给模型相同的推力。反馈太弱，倾角会不断增大；增加反馈后，观察它怎样回到竖直位置。">Give the model a push, then change the feedback strength and push again. Weak feedback lets the tilt grow. Stronger feedback can bring the body back upright.</p>
+ <p class="fine" data-zh="这里用单轴倒立摆演示反馈控制原理。数值为示意参数，未使用机器人实测数据。">This one-axis inverted pendulum illustrates feedback control. The parameters are illustrative and use no hardware measurements.</p></div>
+ <div class="bench">
+  <div class="rig"><div class="pivot"><div class="arm"><i></i></div></div><output id="angle">0°</output></div>
+  <label for="gain"><span data-zh="反馈强度">Feedback gain</span><output id="gainvalue">14</output></label>
+  <input type="range" min="0" max="24" value="14" id="gain">
+  <div><button id="push" data-zh="施加推力">Push</button><button id="restart" data-zh="复位">Reset</button><span role="status" id="state"></span></div>
+ </div>
+</article>
+
    <article class="project-card reveal"><div class="project-image"><img loading="lazy" src="assets/agriculture-device.webp" alt="Agricultural intelligent monitoring device"><div class="project-image-shade"></div><span class="image-tag" data-zh="实际项目">BUILT PROJECT</span></div><div class="project-content"><span class="project-type">AIoT · COMPUTER VISION</span><h3 data-zh="智农云鉴">Smart Agriculture.</h3><p data-zh="面向农业产业场景的智能监控系统，结合 YOLOv11n、RT-Thread、物联网感知与全链路溯源。">Intelligent agricultural monitoring integrating YOLOv11n, RT-Thread, IoT sensing and traceability.</p><button class="project-open" data-detail="agri" aria-label="Smart Agriculture details">+</button></div></article>
    <article class="project-card reveal"><div class="project-image"><img loading="lazy" src="assets/robot-lab-photo.webp" alt="Wheeled robotic prototype with arm and embedded electronics in a laboratory"><div class="project-image-shade"></div><span class="image-tag" data-zh="工程实践">ENGINEERING PRACTICE</span></div><div class="project-content"><span class="project-type">ROBOTICS · EMBEDDED SYSTEMS</span><h3 data-zh="智能硬件实践">Robotics & Hardware.</h3><p data-zh="参与机器人、电子设计与嵌入式系统竞赛，探索从控制到硬件集成的工程流程。">Hands-on robotics, electronics and embedded systems competition experience.</p><button class="project-open" data-detail="hardware" aria-label="Robotics details">+</button></div></article>
 
@@ -141,7 +183,7 @@
  </div>
 </section>
 <section class="closing section" id="connect">
- <div class="section-shell closing-inner reveal"><div class="closing-portrait"><img src="assets/amber-blazer.webp" loading="lazy" alt="Jinming Liu"></div><div><div class="section-label" data-zh="保持联系">LET'S CONNECT</div><h2><span class="closing-title" data-zh="保持好奇">Stay curious</span><span>.</span></h2><p data-zh="欢迎在多模态智能、具身智能与创新工程方向交流。">Open to conversations about multimodal AI, embodied intelligence, and innovative engineering.</p><div class="contact-links"><a class="primary light" href="https://orcid.org/0009-0002-8427-9733" target="_blank" rel="noopener">ORCID</a><a class="outline light-outline" href="https://dblp.org/rec/conf/mm/HuangLCLCD25.html" target="_blank" rel="noopener">DBLP</a></div></div></div>
+ <div class="section-shell closing-inner reveal"><div class="closing-portrait"><img src="assets/lauzeon-studio.webp" loading="lazy" alt="Jinming Liu"></div><div><div class="section-label" data-zh="保持联系">LET'S CONNECT</div><h2><span class="closing-title" data-zh="保持好奇">Stay curious</span><span>.</span></h2><p data-zh="欢迎在多模态智能、具身智能与创新工程方向交流。">Open to conversations about multimodal AI, embodied intelligence, and innovative engineering.</p><div class="contact-links"><a class="primary light" href="https://orcid.org/0009-0002-8427-9733" target="_blank" rel="noopener">ORCID</a><a class="outline light-outline" href="https://dblp.org/rec/conf/mm/HuangLCLCD25.html" target="_blank" rel="noopener">DBLP</a></div></div></div>
 </section>
 </main>
 <footer><div class="footer-inner"><a href="#home" class="brand"><span class="mark">Lz<span>.</span></span><span>LauZeon</span></a><span>© 2026 Jinming Liu · 刘津铭</span><a href="#home" class="to-top" data-zh="返回顶部">Back to top</a></div></footer>
