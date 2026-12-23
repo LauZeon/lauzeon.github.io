@@ -8,7 +8,11 @@ let zh=(requested||read('lang')||'zh')!=='en',dark=read('appearance')==='dark';
 const tr=(a,b)=>zh?a:b;
 if(query.searchParams.get('from')==='hall'){
  const back=$('.return'),label=back.querySelector('span');
- back.href='./#hall';label.textContent='返回展厅';label.dataset.en='Back to gallery';
+ back.href='./#hall';label.textContent='返回作品集';label.dataset.en='Back to covers';
+}
+if(query.searchParams.get('from')==='home'){
+ const back=$('.return'),label=back.querySelector('span');
+ back.href='./#home';label.textContent='返回首页';label.dataset.en='Back home';
 }
 const labels=all('[data-en]');
 labels.forEach(e=>e.dataset.zh=e.textContent);
