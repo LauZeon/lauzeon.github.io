@@ -274,15 +274,15 @@ function makeRobot(kind="robot"){
  return groups
 }
 
-// Orthographic software rasterizer. Depth and component picking share one buffer.
+// Software rasterizer with parallel and off-axis perspective projections. Depth and component picking share one buffer.
 // The same meshes work on mobile devices with WebGL disabled.
 function robotViewport(canvas,groups){
  const ctx=canvas.getContext('2d');
  let width=0,height=0,image,rgba,zBuffer,partAt;
- const draw=(yaw,pitch,explode,selected,zoom,moving)=>{
-   const px=canvas.clientWidth,py=canvas.clientHeight;
+ const draw=(yaw,pitch,explode,selected,zoom,moving,eye)=>{
+   const px=eye?parseFloat(canvas.style.width):canvas.clientWidth,py=eye?parseFloat(canvas.style.height):canvas.clientHeight;
    if(!px||!py)return;
-   const dpr=Math.min(moving?1:2.3,(moving?560:1440)/Math.max(px,py));
+   const dpr=Math.min(moving?1:2.3,(moving?eye?448:560:1440)/Math.max(px,py));
    const w=Math.round(px*dpr),h=Math.round(py*dpr);
    if(w!==width||h!==height){
      width=canvas.width=w;height=canvas.height=h;
@@ -291,7 +291,7 @@ function robotViewport(canvas,groups){
    }
    rgba.fill(0);zBuffer.fill(-1e6);partAt.fill(-1);
    const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
-   const scale=zoom*Math.min(.94*w/(144+70*explode),.94*h/(122+68*explode));
+   const scale=eye?eye.scale*w/px:zoom*Math.min(.94*w/(144+70*explode),.94*h/(122+68*explode));
    for(const g of groups){
      const key=g.id,hilite=selected===key,muted=selected>=0&&!hilite;
      const X=g.shift[0]*explode,Y=g.shift[1]*explode-53-explode*6,Z=g.shift[2]*explode;
@@ -299,7 +299,13 @@ function robotViewport(canvas,groups){
      for(let j=0;j<v.length;j++){
        const a=g.verts[j],b=v[j],x=a[0]+X,y=a[1]+Y,z=a[2]+Z;
        const zz=cy*z-sy*x;
-       b[0]=w*.5+scale*(cy*x+sy*z);b[1]=h*.5-scale*(cp*y-sp*zz);b[2]=cp*zz+sp*y;
+       const vx=cy*x+sy*z,vy=cp*y-sp*zz,vz=cp*zz+sp*y;
+       // Off-axis projection onto a world plane. The shared hallway camera sets
+       // the eye in model coordinates, including its displacement from the axis.
+       if(eye){
+        const z=Math.max(.01,eye.d-vz),k=scale/z;
+        b[0]=w*.5+k*(eye.d*vx-eye.x*vz);b[1]=h*.5-k*(eye.d*vy-eye.y*vz);b[2]=1/z;
+       }else{b[0]=w*.5+scale*vx;b[1]=h*.5-scale*vy;b[2]=vz}
      }
      for(let j=0;j<g.faces.length;j++){
        const f=g.faces[j],a=v[f[0]],b=v[f[1]],c=v[f[2]];

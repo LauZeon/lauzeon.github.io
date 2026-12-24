@@ -457,56 +457,10 @@ function polygon(el,pts){
 const layer=(parent,paint)=>{
  const el=make('div','facet');el.style.background=paint;parent.append(el);return el
 };
-function perspective(stage,index,w,h){
- const surface=getComputedStyle(hall);
- const surround=layer(stage,surface.getPropertyValue('--sky'));
- const ground=layer(surround,surface.getPropertyValue('--floor'));
- const walls=panels.map(({a},i)=>{
-  const css=getComputedStyle(a),points=corners(a);
-  const pane=layer(surround,css.backgroundColor);
-  pane.style.zIndex=css.zIndex;pane.style.filter=css.filter;
-  const text=a.querySelector('.wall-label'),rect=text.getBoundingClientRect();
-  const label=text.cloneNode(true);
-  label.classList.add('wall-ghost');
-  // Copy the typography independently of the expanding polygon.
-  label.style.cssText='left:0;top:0;transform-origin:0 0;color:'+css.color;
-  const strong=label.querySelector('strong'),style=getComputedStyle(text.firstElementChild);
-  strong.style.fontSize=style.fontSize;strong.style.transform=style.transform;strong.style.transformOrigin=style.transformOrigin;strong.style.letterSpacing=style.letterSpacing;
-  if(a.classList.contains('lit')&&!handset.matches){
-   const notes=label.querySelector('.wall-notes');
-   notes.style.fontSize=getComputedStyle(text.lastElementChild).fontSize;
-   [...notes.children].forEach((node,k)=>{
-    const copy=getComputedStyle(text.lastElementChild.children[k]);
-    node.style.opacity=copy.opacity;node.style.transform=copy.transform
-   });
-  }else label.lastElementChild.remove();
-  pane.append(label);
-  return {points,pane,label,x:rect.left,y:rect.top,i,brightness:parseFloat(css.filter.match(/[\d.]+/)?.[0]||1)}
- });
- const p=walls[index].points;
- const cx=(p[0]+p[2])/2, cy=(p[1]+p[3]+p[5]+p[7])/4;
- const width=p[2]-p[0],height=Math.min(p[7]-p[1],p[5]-p[3]);
- const scale=Math.max(1.9,w/width,h/height)*1.24;
- return progress=>{
-  const s=Math.pow(scale,progress);
-  const u=smooth(progress*1.38), dx=mix(cx,w/2,u)-cx*s,dy=mix(cy,h/2,u)-cy*s;
-  ground.style.transform='translateY('+Math.min(h,Math.max(0,h*.62*s+dy))+'px)';
-  for(const {points,pane,label,x,y,i,brightness} of walls){
-   const depart=i===index?0:Math.sign((points[0]+points[2])/2-cx)*Math.pow(progress,2)*w*.145;
-   polygon(pane,points.map((v,k)=>v*s+(k%2?dy:dx+depart)));
-   label.style.transform='translate3d('+(x*s+dx+depart)+'px,'+(y*s+dy)+'px,0) scale('+s+')';
-   label.style.opacity=1-smooth((progress-.025)/.61);
-   if(i===index){pane.style.filter='brightness('+mix(brightness,1,smooth(progress*2))+')'}
-   else pane.style.opacity=1-smooth((progress-.57)/.34)
-  }
- }
-}
 function traverse(from,to,commit){
  const w=innerWidth,h=innerHeight;
  const frame=[-2,-2,w+2,-2,w+2,h+2,-2,h+2];
- const idx=indexOf(from==='hall'?to:from);
- const hallWalk=idx!==-1&&(from==='hall'||to==='hall');
- const undo=hallWalk?to==='hall':to==='home'||(to==='hall'&&from==='work');
+ const undo=to==='home'||(to==='hall'&&from==='work');
  const start=undo?to:from,end=undo?from:to;
  const stage=make('div','crossing');
  stage.addEventListener('wheel',e=>e.preventDefault(),{passive:false});stage.setAttribute('aria-hidden','true');doc.append(stage);
@@ -514,12 +468,8 @@ function traverse(from,to,commit){
  const entry=start==='home'?(end==='robot'?$('.note-wrap'):$('.portal[href="#'+end+'"]')):null;
  const tone=mainWall?getComputedStyle(mainWall).backgroundColor:'#97534a';
  const path=layer(stage,tone);
- let zoom,face,origin,cut=false,raf;
- const duration=hallWalk?955:(start==='home'?735:585);
- if(hallWalk&&undo){
-  $('#'+from+' .reading').animate?.([{transform:'none',opacity:1},{transform:'perspective(1400px) translate3d(3.5vw,0,-60px) rotateY(-2.8deg)',opacity:.32}],
-    {duration:duration*.43,easing:'cubic-bezier(.65,0,.86,.49)'})
- }
+ let face,origin,cut=false,raf;
+ const duration=start==='home'?735:585;
  const curtain=(a,b,t)=>polygon(path,a.map((v,i)=>mix(v,b[i],t)));
  function roomFace(){
   const closing=$('#'+end+' .closing');
@@ -527,7 +477,6 @@ function traverse(from,to,commit){
   face=source?corners(source):[-1,0,-1,0,-1,h,-1,h]
  }
  function gallery(){
-  if(hallWalk){zoom=perspective(stage,idx,w,h);return}
   origin=entry&&entry.offsetWidth?corners(entry):[w+1,0,w+1,0,w+1,h,w+1,h];
  }
  function swap(){
@@ -546,17 +495,12 @@ function traverse(from,to,commit){
  const startTime=performance.now();
  function animate(now){
   const t=clamp((now-startTime)/duration),f=undo?1-t:t;
-  const pivot=hallWalk?.57:.5;
+  const pivot=.5;
   if((undo?f<=pivot:f>=pivot)&&!cut)swap();
   if(f<pivot){
    const reach=f/pivot;
-   if(hallWalk){
-    path.hidden=true;
-    zoom(smooth(reach));
-    stage.lastElementChild.style.opacity=String(smooth(reach*8));
-   }else curtain(origin,frame,smooth(reach))
+   curtain(origin,frame,smooth(reach))
   }else{
-   if(zoom)stage.lastElementChild.style.opacity='0';
    path.hidden=false;
    const reveal=(f-pivot)/(1-pivot);
    curtain(frame,face,smooth(reveal));
@@ -576,6 +520,8 @@ function route(initial=false){
  clearTimeout(leaveTimer);clearTimeout(hoverTimer);hoverTimer=0;tracking=null;
  if(previous!==id)stopAt[previous]=window.scrollY;
  const show=()=>renderScene(id,key,previous,initial);
+ if(walk.change({id,key,previous,initial,show}))return;
+
  if(initial||reduced.matches||previous===id||document.hidden)show();
  else traverse(previous,id,show)
 }
@@ -584,7 +530,10 @@ function navigate(hash){
  if(current==='work'&&hash==='#hall'&&featured)remember(rows.indexOf(featured));
  const id=sceneOf(hash.slice(1));
  const origin=(indexOf(current)>=0||current==='balance')?history.state?.origin||'hall':current;
- if(hash!==location.hash)history.pushState({origin},'',hash);
+ if(hash!==location.hash){
+  if(id===current&&document.querySelector('.passage'))history.replaceState({origin},'',hash);
+  else history.pushState({origin},'',hash)
+ }
  route()
 }
 if('scrollRestoration' in history)history.scrollRestoration='manual';
@@ -613,8 +562,9 @@ function translate(){
  all('.close').forEach(b=>b.setAttribute('aria-label',t('关闭','Close')));
  galleryText();syncBack();modelUI?.translate();setTitle();prepareAlbum();updatePreview();render();cue(selectedCue);arrows(document);save('lang',lang)
 }
-$('#lang').onclick=()=>{lang=t('en','zh');translate();if(query.searchParams.has('lang')){query.searchParams.set('lang',lang);query.hash=location.hash;history.replaceState(history.state,'',query)}};
+$('#lang').onclick=()=>{lang=t('en','zh');translate();walk.translate();if(query.searchParams.has('lang')){query.searchParams.set('lang',lang);query.hash=location.hash;history.replaceState(history.state,'',query)}};
 $('#theme').onclick=()=>{dark=!dark;save('appearance',dark?'dark':'light');theme()};
+const walk=window.createPassage?.({navigate,t,indexOf,scene:()=>current,legacy:sceneOf,reduced,panels,select})||{change:()=>false,translate(){}};
 theme();translate();route(true);
   const gain=$('#gain'),arm=$('.arm'),angle=$('#angle');
   let theta=0,velocity=0,frame=0,last=0,phase=0;
