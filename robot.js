@@ -1,21 +1,8 @@
-(()=>{
+window.startModel=function(area,goTo){
 'use strict';
-const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)];
-const read=k=>{try{return localStorage.getItem('lz-'+k)}catch{return null}};
-const save=(k,v)=>{try{localStorage.setItem('lz-'+k,v)}catch{}};
-const query=new URL(location.href),requested=query.searchParams.get('lang');
-let zh=(requested||read('lang')||'zh')!=='en',dark=read('appearance')==='dark';
-const tr=(a,b)=>zh?a:b;
-if(query.searchParams.get('from')==='hall'){
- const back=$('.return'),label=back.querySelector('span');
- back.href='./#hall';label.textContent='返回作品集';label.dataset.en='Back to gallery';
-}
-if(query.searchParams.get('from')==='home'){
- const back=$('.return'),label=back.querySelector('span');
- back.href='./#home';label.textContent='返回首页';label.dataset.en='Back home';
-}
-const labels=all('[data-en]');
-labels.forEach(e=>e.dataset.zh=e.textContent);
+const $=s=>area.querySelector(s), all=s=>[...area.querySelectorAll(s)];
+let zh=document.documentElement.lang==='zh';
+const tr=(cn,en)=>zh?cn:en;
 const data=[
  [['整机概览','Overview'],['两只轮子，两侧夹爪','Two wheels, two grippers'],['实物样机 · 外形重建','Physical prototype · reconstruction'],['机身上方是雷达和前向视觉模组，左右各有一支机械臂，下方靠两组连杆连接车轮。点选模型中的部件，或拖动滑杆把七组结构分开。','The sensor head sits above two arms with grippers. A pair of linkages connects the body to the wheels. Select a part on the model, or move the slider to separate all seven assemblies.'],3,'50% 50%',110],
  [['顶部雷达','LiDAR'],['Livox MID-360','Livox MID-360'],['实拍可见 · 顶部铭牌','Visible · top label'],['蓝色穹顶下方是有散热鳍片的雷达本体。安装在机身最高处，有助于避开两侧夹爪的遮挡。要把测得的点云转换到车体坐标系，还需要标定安装位置和朝向。','The blue dome sits above a finned LiDAR housing. Mounting it high reduces occlusion by the arms. Its position and orientation must be calibrated to express the point cloud in the body frame.'],3,'52% 10%',465],
@@ -65,7 +52,7 @@ function showPhoto(i){
  $('#photoTitle').textContent=title;$('#caption').textContent=tr(...c);$('#counter').textContent='0'+(photo+1)+' / 05';$('#fullCaption').textContent=title+'　'+$('#counter').textContent;
  thumbnails.forEach((b,k)=>{b.setAttribute('aria-label',tr(...photos[k][1]));b.setAttribute('aria-pressed',String(k===photo))})
 }
-const box=$('#lightbox');
+const box=$('#photo-modal');
 $('#inspect').onclick=()=>{showPhoto(photos.findIndex(p=>p[0]===data[selected+1][4]));box.showModal()};
 $('#heroPhoto').onclick=()=>box.showModal();
 $('#close').onclick=()=>box.close();box.onclick=e=>{if(e.target===box)box.close()};
@@ -149,7 +136,7 @@ model.onkeydown=e=>{
 };
 new ResizeObserver(schedule).observe(model);
 new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)schedule()}).observe(model);
-all('.jump').forEach(b=>b.onclick=()=>{history.pushState({},'','#studio');switchPage();select(Number(b.dataset.id));if(Number(b.dataset.id)!==4)transition(1,.73,.2);$('#studio').scrollIntoView({block:'start'})});
+all('.jump').forEach(b=>b.onclick=()=>{goTo('#robot');select(Number(b.dataset.id));if(Number(b.dataset.id)!==4)transition(1,.73,.2);$('#studio').scrollIntoView({block:'start'})});
 $('#download').onclick=()=>{
  const link=document.createElement('a'),url=URL.createObjectURL(robotGLB(groups));
  link.href=url;link.download='LauZeon-wheel-legged-robot.glb';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
@@ -160,15 +147,11 @@ function moment(){
 }
 $('#mass').oninput=$('#reach').oninput=moment;
 function translate(){
- document.documentElement.lang=zh?'zh':'en';document.title=tr('双轮足机器人 · 刘津铭','Wheel-legged robot · Jinming Liu')+' / LauZeon';
- labels.forEach(e=>e.textContent=e.dataset[zh?'zh':'en']);$('#lang').textContent=zh?'EN':'中文';
- const entries={'#theme':(dark?['浅色模式','Light mode']:['深色模式','Dark mode']),'#reset':['复原模型与视角','Reset model and view'],'#plus':['放大','Zoom in'],'#minus':['缩小','Zoom out'],'#close':['关闭','Close'],'.prev':['上一张','Previous photo'],'.next':['下一张','Next photo'],'#heroPhoto':['放大照片','Enlarge photo'],'#model':['旋转三维模型','Rotate 3D model'],'#lang':['Switch to English','切换到中文']};
+ zh=document.documentElement.lang==='zh';
+ const entries={'#reset':['复原模型与视角','Reset model and view'],'#plus':['放大','Zoom in'],'#minus':['缩小','Zoom out'],'#close':['关闭','Close'],'.prev':['上一张','Previous photo'],'.next':['下一张','Next photo'],'#heroPhoto':['放大照片','Enlarge photo'],'#model':['旋转三维模型','Rotate 3D model']};
  for(const [q,t] of Object.entries(entries))all(q).forEach(b=>{b.title=tr(...t);b.setAttribute('aria-label',tr(...t))});
  setSpin(spin);partText();showPhoto(photo);schedule()
 }
-function theme(){document.documentElement.dataset.theme=dark?'dark':'light';$('#theme').setAttribute('aria-pressed',String(dark));$('#theme').title=dark?tr('浅色模式','Light mode'):tr('深色模式','Dark mode');$('#theme').setAttribute('aria-label',$('#theme').title);$('meta[name=theme-color]').content=dark?'#101010':'#ffffff'}
-$('#lang').onclick=()=>{zh=!zh;translate();save('lang',zh?'zh':'en');if(requested){query.searchParams.set('lang',zh?'zh':'en');query.hash=location.hash;try{history.replaceState({},'',query)}catch{}}};
-$('#theme').onclick=()=>{dark=!dark;theme();save('appearance',dark?'dark':'light')};
 const studies=[];
 function drawStudy(kind,yaw,pitch,scale){
  const c=$('#'+kind),view=robotViewport(c,makeRobot(kind));let start=null,frame=0;
@@ -188,14 +171,11 @@ function switchPage(){
  const id=['hardware','gallery','analysis'].includes(location.hash.slice(1))?location.hash.slice(1):'studio';
  const key=id==='studio'?'overview':id;
  for(const pane of ['overview','hardware','gallery','analysis'])$('#'+pane).hidden=pane!==key;
- all('.links a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ all('.links a').forEach(a=>a.hash==='#'+(id==='studio'?'robot':id)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(id==='hardware'&&!studies.length)studies.push(drawStudy('kit',.58,.63,1.11),drawStudy('motor',-.65,.43,1.46));
  if(id!=='studio')setSpin(false);else schedule();
  window.scrollTo({top:0,behavior:'instant'})
 }
-if('scrollRestoration' in history)history.scrollRestoration='manual';
-addEventListener('hashchange',switchPage);addEventListener('load',()=>requestAnimationFrame(switchPage));switchPage();
-all('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{if(a.hash===location.hash){e.preventDefault();switchPage()}}));
-
-if(requested)save('lang',zh?'zh':'en');theme();translate();modes();moment();paint()
-})();
+modes();moment();translate();
+return {switchPage,translate,stop:()=>setSpin(false)};
+};

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ead6c1">
 <meta name="description" content="刘津铭 Jinming Liu，广东技术师范大学计算机科学与技术本科生。多模态情感理解与具身智能，MER 2025 DES 赛道冠军团队成员，双轮足机器人开发者。">
 <meta property="og:title" content="刘津铭 · Jinming Liu | LauZeon">
 <meta property="og:description" content="多模态情感理解与具身智能 · 双轮足机器人及 Affective-CoT 研究">
@@ -14,10 +14,14 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="assets/lz.svg?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
 <link rel="preload" href="assets/SmileySans-site.woff2?v=20" as="font" type="font/woff2" crossorigin>
-<script defer src="main.js?v=21"></script>
+<script defer src="robot-model.js?v=20"></script>
+<script defer src="robot.js?v=22"></script>
+<script defer src="main.js?v=22"></script>
 <link rel="stylesheet" href="ui.css?v=20">
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=22">
 <link rel="stylesheet" href="portfolio.css?v=20">
+<link rel="stylesheet" href="robot.css?v=22">
+<link rel="stylesheet" href="museum.css?v=22">
 </head>
 <body data-page="home">
 <header class="topbar"><div class="shell nav">
@@ -36,23 +40,25 @@
 </div></header>
 <main>
 <section id="home" data-panel="home" aria-labelledby="identity">
- <div class="stage">
+ <div class="entry">
   <div class="hello">
    <h1 id="identity"><span>Jinming</span> <span>Liu<i>.</i></span></h1>
    <p class="bio"><strong>刘津铭</strong><span data-en="Multimodal AI &amp; Robotics">多模态情感理解与具身智能</span></p>
    <div class="go">
     <a class="discover" href="#hall"><span data-en="Explore work">探索作品</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21M13 4l8 8-8 8"/></svg></a>
-    <a class="timeline-link" href="#journey"><span data-en="My story">个人经历</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5H6 M19 5v13"/></svg></a>
+    
    </div>
   </div>
-  <div class="note-wrap">
-   <section class="note" aria-labelledby="now-title">
+  <div class="portals">
+ <a class="portal" href="#life" style="--paint:#4d3545"><span data-en="Life">生活</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></i></a><a class="portal" href="#journey" style="--paint:#736550"><span data-en="Timeline">经历</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></i></a><a class="portal" href="#hall" style="--paint:#97534a"><span data-en="Work">作品集</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></i></a>
+ </div><div class="note-wrap">
+   <section class="dispatch" aria-labelledby="now-title">
     <div class="update">
      <div class="meta">
       <h2 id="now-title"><i></i><span data-en="Now">最近在做</span></h2>
       <div class="local"><span data-en="Guangzhou">广州</span><time id="localtime"></time></div>
      </div>
-     <p><span data-en="My graduation project is a ">在做</span><a href="robot.html?from=home" class="prototype"><span data-en="wheel-legged robot">双轮足机器人</span></a><span data-en=".">毕业设计，</span><br><span data-en="Let’s talk about embodied AI.">欢迎交流具身智能。</span></p>
+     <p><span data-en="My graduation project is a ">在做</span><a href="#robot" class="prototype"><span data-en="wheel-legged robot">双轮足机器人</span></a><span data-en=".">毕业设计，</span><br><span data-en="Let’s talk about embodied AI.">欢迎交流具身智能。</span></p>
     </div>
     <div class="reach">
      <a class="channel" href="mailto:lauzeon42@gmail.com">
@@ -86,16 +92,22 @@
   </a>
  </div>
 </section>
-<section data-panel="work" hidden id="work" aria-labelledby="work-title">
- <div class="shell">
- <div class="heading"><div class="index-title"><h2 id="work-title" data-en="Project index">作品列表</h2><a href="#hall" class="to-hall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l5-2v14l-5-2zM11 5l4-1v16l-4-1zM18 3l4-1v20l-4-1z"/></svg><span data-en="Gallery">展厅视图</span></a></div><div class="work-filters" role="group" aria-label="筛选作品"><button data-en="All 7" data-topic-filter="all" aria-pressed="true">全部 7</button><button data-en="Robotics" data-topic-filter="eng" aria-pressed="false">机器人与控制</button><button data-en="Interaction" data-topic-filter="ai" aria-pressed="false">情感与交互</button><button data-en="AgriTech" data-topic-filter="agri" aria-pressed="false">智慧农业</button></div></div>
+
+<section data-panel="work" id="work" class="room work" tabindex="-1" style="--paint:#97534a;--letter:#f8e9d5" hidden aria-labelledby="work-title">
+ <div class="wing">
+  <div class="ground"></div><div class="edge"></div><div class="paint"></div>
+  <div class="cap"><span>01 — 07</span></div>
+  <div class="placard"><h1 id="work-title" data-en="Index">作品列表</h1><span class="secondary" aria-hidden="true" data-en="作品列表">Index</span></div>
+  <a class="back" href="#hall"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></i><span data-en="Gallery">返回展厅</span></a>
+ </div>
+ <div class="reading"><div class="heading"><div class="work-filters" role="group" aria-label="筛选作品"><button data-en="All 7" data-topic-filter="all" aria-pressed="true">全部 7</button><button data-en="Robotics" data-topic-filter="eng" aria-pressed="false">机器人与控制</button><button data-en="Interaction" data-topic-filter="ai" aria-pressed="false">情感与交互</button><button data-en="AgriTech" data-topic-filter="agri" aria-pressed="false">智慧农业</button></div></div>
  <div class="catalogue">
-  <a class="proof" href="robot.html" tabindex="-1" aria-hidden="true">
+  <a class="proof" href="#robot" tabindex="-1" aria-hidden="true">
     <div class="proof-art"></div>
     <div class="proof-label"><span></span><b>01 / 07</b></div>
   </a>
   <div class="register">
-   <a class="project-row robot-row" href="robot.html" data-topic="eng" data-index="1" data-frame="robot">
+   <a class="project-row robot-row" href="#robot" data-topic="eng" data-index="1" data-frame="robot">
     <span class="ordinal">01</span>
     <div class="tile"><img src="assets/motion-lab.webp" loading="lazy" alt=""></div>
     <div><strong data-en="Wheel-legged robot">双轮足机器人</strong><small data-en="Working prototype · Exploded 3D view">实体样机 · 交互式 3D 拆解</small></div>
@@ -141,29 +153,207 @@
  </div>
  </div>
 </section>
-<section class="shell inner project" id="embodied" data-panel="embodied" hidden>
- <a class="inline back" href="#work"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span data-en="Back to list">返回列表</span></a>
- <div class="study"><div><div class="kicker">2026.07</div><h1 data-en="Emotion-aware robotics">情感理解与具身交互</h1><div data-en="19th Chinese Collegiate Computing Competition · National first prize" class="recognition">第十九届中国大学生计算机设计大赛 · 全国一等奖</div><p data-en="How should a robot respond when the same “I’m fine” comes with different tones and gestures? Our 2026 competition project connects emotion understanding to embodied interaction.">同一句“我没事”，语气和动作不同，机器人应该给出怎样的回应？2026 年的计设作品把情感理解和具身智能放到同一段互动中。</p><p data-en="Try a hypothetical interaction. Change the cues to see when a robot might respond and when asking first would be more appropriate.">这里用一个假设场景演示设计思路。选择不同线索，看看机器人什么时候可以回应，什么时候先询问会更合适。</p><a class="inline" href="#paper"><span data-en="Related paper · Affective-CoT">相关论文 · Affective-CoT</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><div class="scenario"><div class="simulation"><span data-en="Illustrative scenario">交互示例 · 假设情境</span></div><h2><span data-en="“I’m fine.”">“我没事。”</span></h2><div class="variants"><button data-en="Relaxed" aria-pressed="false">语气轻快</button><button data-en="Hesitant" aria-pressed="true">短暂停顿</button><button data-en="Stop signal" aria-pressed="false">示意暂停</button></div><div aria-live="polite"><div class="response" hidden><p data-en="The speaker looks up briefly and returns to their task, speaking steadily.">语速平稳，看向机器人后继续做手头的事。</p><strong data-en="“Okay, I’m here.” Then give them space.">“好，我在旁边。” 说完留出空间。</strong></div><div class="response"><p data-en="A two-second pause and quieter voice leave the cause uncertain.">说话前停了两秒，声音变轻。仅凭这些线索还不能确定原因。</p><strong data-en="“Would you like company, or should I come back later?” Wait for a choice.">“想让我陪你一会儿，还是等下再来？” 等对方选择。</strong></div><div class="response" hidden><p data-en="The person raises a hand to stop the exchange and turns away.">对方抬手示意停止，同时转身。</p><strong data-en="Stop approaching and asking questions. Let the person initiate again.">暂停靠近，结束追问，等对方再次发起互动。</strong></div></div></div></div>
- <div class="further"><div class="further-label"><h2 data-en="Related research">相关研究</h2></div><div class="cites"><a class="citation" href="https://arxiv.org/abs/2608.25664" target="_blank" rel="noopener noreferrer" title="AffectSim: A Controllable Interactive 3D Simulation Benchmark for Embodied Affective Perception"><div><span>arXiv · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>AffectSim</strong><p data-en="AffectSim replays the same behavior under different distances, orientations and occlusions. Its results help separate insufficient visual evidence from interpretation errors.">AffectSim 固定人物行为，单独改变观察距离、朝向和遮挡，发现视角会影响情绪识别。这个设计能帮助区分“线索不足”和“模型看错”。</p></a><a class="citation" href="https://arxiv.org/abs/2601.17287" target="_blank" rel="noopener noreferrer" title="Real-Time Synchronized Interaction Framework for Emotion-Aware Humanoid Robots"><div><span>arXiv · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>Emotion-aware interaction on NAO</strong><p data-en="The NAO study synchronizes speech prosody with body gestures. In a companion scenario we could separately test pauses after questions and the timing of nods.">这项研究在 NAO 机器人上把语音韵律与肢体动作同步。对陪伴场景，问句后的等待、停顿和点头时机都能单独测试。</p></a></div><div class="hypo"><strong data-en="Proposed test">下一步验证</strong><p data-en="Ask participants which response they prefer. Compare a fixed view, active observation and clarification using interruptions, response delay and agreement with the participant.">让参与者自选希望机器人给出的回应，再比较固定视角、主动调整视角和先询问三种策略。关注误打断次数、回应等待时间，以及回应与本人意愿的一致率。</p></div></div></section><section class="shell inner project" id="avatar" data-panel="avatar" hidden>
- <a class="inline back" href="#work"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span data-en="Back to list">返回列表</span></a>
- <div class="study"><div><div class="kicker">2026.03</div><h1 data-en="Digital human design">数字人角色设计</h1><div data-en="Character study · Turnarounds and facial details" class="recognition">角色设定 · 全身三视图与面部细节</div><p data-en="Can we recognize the same character across hair styles, expressions and viewpoints? Three full-body studies and two sets of head details show the design under changing conditions.">一个人物换了发型、表情和视角，还能一眼认出来吗？这组设计用三套全身视图和两组头部特写，记录角色在不同条件下的外观。</p><p data-en="A 172 cm reference anchors proportions. Compare lips and eyelids as expressions change, then inspect the bridge of the nose, jawline and hair volume across viewpoints.">全身图以 172 cm 为比例参考。切换表情时，可以对照嘴角和眼睑。切到侧面和背面，则能检查鼻梁、下颌线与发量能否衔接。</p></div><div class="album avatar"><button class="focus-image" aria-haspopup="dialog"><img loading="lazy" alt=""><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16.8 16.8 22 22M18.6 10.6a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM6.6 10.6h8m-4-4v8"/></svg></span></button>
- <div class="choices" role="group"><button data-shot="work/avatar5" data-cn="披发 · 正面与两侧" data-us="Loose hair · Front and sides" aria-pressed="true"><img alt="" src="assets/work/avatar5.webp" loading="lazy"></button><button data-shot="work/avatar4" data-cn="束发 · 正面、侧面与背面" data-us="Tied hair · Front, side and back" aria-pressed="false"><img alt="" src="assets/work/avatar4.webp" loading="lazy"></button><button data-shot="work/avatar2" data-cn="全身 · 自然表情" data-us="Full body · Neutral" aria-pressed="false"><img alt="" src="assets/work/avatar2.webp" loading="lazy"></button><button data-shot="work/avatar3" data-cn="全身 · 微笑" data-us="Full body · Smile" aria-pressed="false"><img alt="" src="assets/work/avatar3.webp" loading="lazy"></button><button data-shot="work/avatar1" data-cn="全身 · 表情变体" data-us="Full body · Expression study" aria-pressed="false"><img alt="" src="assets/work/avatar1.webp" loading="lazy"></button><small aria-live="polite"></small></div></div></div>
- <div class="further"><div class="further-label"><h2 data-en="Related research">相关研究</h2></div><div class="cites"><a class="citation" href="https://arxiv.org/abs/2412.02684" target="_blank" rel="noopener noreferrer" title="AniGS: Animatable Gaussian Avatar from a Single Image with Inconsistent Gaussian Reconstruction"><div><span>CVPR · 2025</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>AniGS</strong><p data-en="AniGS generates canonical views from one image and reconstructs an animatable Gaussian avatar. Its treatment of inconsistent views is relevant to matching the profile and back of the head.">AniGS 从单张图生成规范姿态的多视图，再用高斯表示重建可驱动角色。这里最值得借鉴的是如何处理侧脸和后脑轮廓不完全一致的情况。</p></a><a class="citation" href="https://openaccess.thecvf.com/content/CVPR2026/html/Nazarieh_SyncDreamer_Controllable_and_Expressive_Avatar_Generation_Beyond_the_Talking_Head_CVPR_2026_paper.html" target="_blank" rel="noopener noreferrer" title="SyncDreamer: Controllable and Expressive Avatar Generation Beyond the Talking Head"><div><span>CVPR · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>SyncDreamer</strong><p data-en="The work uses continuous speech dynamics to guide expression and body motion. A useful check is whether eyes, lips and shoulders agree on emphasized syllables.">这项研究用语音节奏和能量等连续信号控制表情与上身动作。对同一句话，可以在重音处观察眉眼、嘴角和肩部动作是否协调。</p></a></div><div class="hypo"><strong data-en="Proposed test">下一步验证</strong><p data-en="Use the same voice clip for still, turning and smiling trials. Track eye corners, lip corners and the hairline to check identity drift, lip sync and hair flicker.">在同一段语音下分别测试静止、转头与微笑。逐帧对照眼角、嘴角和发际线，记录换视角时的五官漂移、口型偏差与发丝闪烁。</p></div></div></section><section class="shell inner project" id="agri" data-panel="agri" hidden>
- <a class="inline back" href="#work"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span data-en="Back to list">返回列表</span></a>
- <div class="study"><div><div class="kicker">2025.08</div><h1 data-en="Smart agriculture">智农云鉴</h1><div data-en="18th Chinese Collegiate Computing Competition · National second prize" class="recognition">第十八届中国大学生计算机设计大赛 · 全国二等奖</div><p data-en="The project pairs smart agriculture with blockchain traceability. Our YOLOv8 and RT-Thread monitoring system connects a visual inspection with the history of a produce batch.">智慧农业与区块链溯源是这件作品的两条主线。团队用 YOLOv8 与 RT-Thread 搭建农产品监控系统，把一次图像巡检放进从生产到流通的批次记录里。</p><p data-en="I deployed YOLOv8n on MaixCAM. Low light made detections fluctuate across frames, so I added preprocessing and tested detection consistency and response time on the device.">我将 YOLOv8n 部署到 MaixCAM。弱光让同一目标在连续画面里出现不同判断，我加入图像预处理，再在设备上逐次比较识别结果和响应速度。</p><a class="inline" href="https://www.gpnu.edu.cn/info/1037/62841.htm" target="_blank" rel="noopener"><span data-en="University report">学校报道</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></a></div><div class="album agri"><button class="focus-image" aria-haspopup="dialog"><img loading="lazy" alt=""><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16.8 16.8 22 22M18.6 10.6a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM6.6 10.6h8m-4-4v8"/></svg></span></button>
- <div class="choices" role="group"><span hidden data-shot="mer-team" data-cn="物联网应用国赛 · 团队与原型" data-us="IoT finals · Team and prototypes" aria-pressed="true"></span><small aria-live="polite"></small></div></div></div>
- <div class="further"><div class="further-label"><h2 data-en="Related research">相关研究</h2></div><div class="cites"><a class="citation" href="https://arxiv.org/abs/2604.11681" target="_blank" rel="noopener noreferrer" title="AmBox: Device-to-Blockchain Ambient Sensing for Food Traceability"><div><span>arXiv · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>AmBox</strong><p data-en="AmBox connects environmental sensors to a blockchain for food traceability. Can every image inspection likewise be traced to its device, time and batch?">AmBox 让温湿度等环境记录从采集设备进入区块链。它给视觉巡检提出了同样的问题：一条识别结果能否找到对应的设备、时间与批次？</p></a><a class="citation" href="https://doi.org/10.3390/app16126119" target="_blank" rel="noopener noreferrer" title="Blockchain-Enabled IIoT Architecture for Supply Chain Traceability: A Smart-Contract Approach for Food and Agricultural Industries"><div><span>Applied Sciences · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>Blockchain-enabled IIoT traceability</strong><p data-en="A farm supply-chain study separates sensing, communication, integration and smart contracts. Detection quality and traceability need independent validation.">研究在农业供应链中把传感、通信、集成和智能合约分层。图像识别是否可信，和记录能否被追溯，需要各自的验证方法。</p></a></div><div class="hypo"><strong data-en="Proposed test">下一步验证</strong><p data-en="Introduce low light, offline uploads and duplicate reports for one batch. Measure false detections, missing events and reconciliation time, retaining a manual review step.">给同一批次加入弱光照片、断网补传和重复上报，分别统计误检率、缺失记录数和批次对账时间。保留人工复核入口，避免错判被当作事实长期保存。</p></div></div></section><section class="shell inner project" id="tracking" data-panel="tracking" hidden>
- <a class="inline back" href="#work"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span data-en="Back to list">返回列表</span></a>
- <div class="study"><div><div class="kicker">2025.07–08</div><h1 data-en="Mobile vision platform">运动小车与视觉云台</h1><div data-en="National Undergraduate Electronics Design Contest · Guangdong third prize" class="recognition">全国大学生电子设计竞赛 · 广东赛区三等奖</div><p data-en="I designed the mobile chassis and gimbal. The camera needed a steady view within a tight mechanical envelope, with enough slack for the cables to move.">我负责小车结构和云台设计。有限的安装空间里，摄像头需要稳定的视野，线缆也得为云台转动留出余量。</p><p data-en="I checked camera and gimbal alignment at rest, then tested continuous tracking while driving. Comparing the two conditions helped isolate vibration and turning errors.">先在静止状态核对画面与机构的对应关系，再做行驶中的连续跟踪测试。把两种状态放在一起看，车体振动和转向带来的偏差就更容易定位。</p></div><div class="album tracking"><button class="focus-image" aria-haspopup="dialog"><img loading="lazy" alt=""><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16.8 16.8 22 22M18.6 10.6a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM6.6 10.6h8m-4-4v8"/></svg></span></button>
- <div class="choices" role="group"><button data-shot="work/063" data-cn="小车结构 · 三视图与轴测图" data-us="Chassis design · Orthographic and isometric views" aria-pressed="true"><img alt="" src="assets/work/063.webp" loading="lazy"></button><button data-shot="work/064" data-cn="电子设计竞赛 · 现场合影" data-us="Electronics design contest · Team photo" aria-pressed="false"><img alt="" src="assets/work/064.webp" loading="lazy"></button><small aria-live="polite"></small></div></div></div>
- <div class="further"><div class="further-label"><h2 data-en="Related research">相关研究</h2></div><div class="cites"><a class="citation" href="https://arxiv.org/abs/2603.01412" target="_blank" rel="noopener noreferrer" title="UETrack: A Unified and Efficient Framework for Single Object Tracking"><div><span>CVPR · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>UETrack</strong><p data-en="UETrack studies efficient single-object tracking on constrained devices. For the car, capture-to-gimbal delay includes mechanical response, which model frame rate alone cannot show.">UETrack 研究资源受限设备上的高效单目标跟踪。对小车，关键是从图像采集到云台响应的总延迟，单看推理帧率容易漏掉机械响应时间。</p></a><a class="citation" href="https://arxiv.org/abs/2504.09228" target="_blank" rel="noopener noreferrer" title="Learning Occlusion-Robust Vision Transformers for Real-Time UAV Tracking"><div><span>CVPR · 2025</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>ORTrack</strong><p data-en="ORTrack uses random masking for occlusion robustness in aerial tracking. For this car, the transferable question is whether a track marker can be recognized again after an obstruction.">ORTrack 用随机遮挡训练更稳定的视觉表征。它的原始场景是航拍，这里可借用“遮挡后能否重新识别赛道标记”的评估思路。</p></a></div><div class="hypo"><strong data-en="Proposed test">下一步验证</strong><p data-en="Replay identical clips of track markers on straight sections, curves and brief occlusions. Compare image-center error, reacquisition frames and delay to separate visual errors from vibration.">用同一段赛道标记视频重放直道、弯道和短暂遮挡，记录画面中心偏差、丢失后的恢复帧数和处理延迟，区分视觉误差与结构抖动。</p></div></div></section><section class="shell inner project" id="rescue" data-panel="rescue" hidden>
- <a class="inline back" href="#work"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span data-en="Back to list">返回列表</span></a>
- <div class="study"><div><div class="kicker">2024.10</div><h1 data-en="Rescue robot">越障救援机器人</h1><div data-en="Guangdong Engineering Laboratory Skills Competition · Provincial second prize" class="recognition">广东省工科大学生实验综合技能竞赛 · 省级二等奖</div><p data-en="I designed and tuned the rescue robot’s arm. Spheres and cylinders stood in for rescue targets. The claw needed to secure a rolling object and place different shapes at a designated spot.">我负责设计和调试救援机器人的机械臂。赛场用彩色球体和柱体模拟救援目标，夹爪既要夹住容易滚动的球，也要把柱体送到指定位置。</p><p data-en="In lab trials on this rescue vehicle, grasp success reached 90%. The full sequence from start to placement averaged about 30 seconds.">在这台救援小车的实验环境中，目标抓取成功率为 90%，多次测试从启动到放置平均约 30 秒。</p></div><div class="album rescue"><button class="focus-image" aria-haspopup="dialog"><img loading="lazy" alt=""><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16.8 16.8 22 22M18.6 10.6a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM6.6 10.6h8m-4-4v8"/></svg></span></button>
- <div class="choices" role="group"><span hidden data-shot="robot-lab-photo" data-cn="救援小车 · 机械臂与底盘" data-us="Rescue vehicle · Gripper and chassis" aria-pressed="true"></span><small aria-live="polite"></small></div></div></div>
- <div class="further"><div class="further-label"><h2 data-en="Related research">相关研究</h2></div><div class="cites"><a class="citation" href="https://arxiv.org/abs/2511.23186" target="_blank" rel="noopener noreferrer" title="Obstruction reasoning for robotic grasping"><div><span>CVPR · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>UNOGrasp</strong><p data-en="UNOGrasp reasons about obstacles and removal order. Seeing the object does not guarantee the gripper has room to approach.">UNOGrasp 先判断物体如何阻挡抓取路径，再安排清障顺序。即使相机看见了目标，夹爪也可能没有足够的接近空间。</p></a><a class="citation" href="https://arxiv.org/abs/2511.12795" target="_blank" rel="noopener noreferrer" title="ActiveGrasp: Information-Guided Active Grasping with Calibrated Energy-based Model"><div><span>CVPR · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>ActiveGrasp</strong><p data-en="ActiveGrasp uses estimated information gain to choose another viewpoint. This gives the car a testable choice between attempting the grasp and looking again.">ActiveGrasp 依据候选抓取姿态的不确定性选择下一观察位置。它为小车提供了一个可测的选择：直接抓取，还是先换一次视角？</p></a></div><div class="hypo"><strong data-en="Proposed test">下一步验证</strong><p data-en="Separate spheres and cylinders. Label failures as localization, approach, grip or release, and compare time cost under a fixed view and one additional observation.">将球体和柱体分组，记录每次失败发生在定位、接近、夹持还是放置阶段，再比较固定视角与额外观察一次分别需要多少时间。</p></div></div></section>
-<section class="shell inner" data-panel="journey" id="journey" hidden>
+<section data-panel="robot" id="robot" class="room project" tabindex="-1" style="--paint:#535e4e;--letter:#f8e9d5" hidden aria-labelledby="robot-title">
+ <div class="wing">
+  <div class="ground"></div><div class="edge"></div><div class="paint"></div>
+  <div class="cap"><span>01 / 07</span><div class="room-nav"><a href="#rescue" aria-label="上一件作品" data-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></a><a href="#paper" aria-label="下一件作品" data-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21m-7-7 7 7-7 7"/></svg></a></div></div>
+  <div class="placard"><h1 id="robot-title" data-en="Robotics">双轮足机器人</h1><span class="secondary" aria-hidden="true" data-en="双轮足机器人">Robotics</span></div>
+  <a class="back" href="#hall"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></i><span data-en="Gallery">返回展厅</span></a>
+ </div>
+ <div class="reading"><div class="links"><a href="#robot" data-en="Model">整机拆解</a><a href="#hardware" data-en="Hardware">核心硬件</a><a href="#gallery" data-en="Photos">样机实拍</a><a href="#analysis" data-en="Engineering">技术剖析</a></div>
+<div class="hero">
+<div>
 
- <h1 data-en="Experience &amp; awards">经历与荣誉</h1>
+<p data-en="I’m exploring how a wheel-legged robot could assist older adults living alone. This prototype uses Jetson Orin Nano Super and DJI M3508 P19 motors.">我在探索双轮足机器人如何辅助独居老人。这台样机搭载 Jetson Orin Nano Super 和 DJI M3508 P19。</p></div>
+<button id="download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-en="Robot GLB">下载整机 GLB</span></button>
+</div>
+<div id="overview">
+<section id="studio">
+<div class="viewer">
+<div class="model-stage">
+<div class="shadow"></div>
+<canvas id="model" tabindex="0" aria-label="旋转三维模型" aria-describedby="help"></canvas>
+<div class="modes"><button id="whole" aria-pressed="true" data-en="Assembled">整机</button><button id="apart" aria-pressed="false" data-en="Exploded">拆解</button></div>
+<div class="tools"><button id="reset" aria-label="重置"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.5 7M4 4v6h6"/></svg></button><button id="plus" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button id="minus" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
+<span id="partBadge" hidden></span>
+<button id="spin" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M15 7c4 .6 7 2.4 7 5 0 2.9-4.5 5-10 5s-10-2.1-10-5c0-2.5 3.4-4.4 8-5m-3-3 3 3-3 3"/></svg><span data-en="Auto-rotate">自动旋转</span></button>
+</div>
+<div class="rail"><label for="amount" data-en="Separation">拆解程度</label><input type="range" min="0" max="100" value="0" id="amount"><output for="amount" id="percent">0%</output></div>
+</div>
+<div class="inspector">
+<div class="mini"><span data-en="Explore parts">部件索引</span><span>01 — 07</span></div>
+<div id="parts"></div>
+<div class="readout" aria-live="polite" aria-atomic="true">
+<div id="evidence"></div><h2 id="partTitle"></h2><p id="explain"></p>
+</div>
+<button id="inspect"><span id="crop"></span><span id="compare"></span><svg viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></svg></button>
+</div>
+</section>
+<div class="model-note"><span id="help" data-en="Drag or use the arrow keys to rotate. Select a part to inspect it.">拖动或用方向键旋转，点选部件看讲解。</span><span data-en="Reconstructed from five photos. Dimensions, rear surfaces and internals are approximate.">根据五张实拍重建。尺寸、背面和内部布局为推测示意，不作加工依据。</span></div>
+</div>
+<section id="hardware" hidden>
+ <div class="hardware-grid">
+  <article>
+   <div class="spec-visual"><canvas id="kit" tabindex="0" aria-label="Jetson Orin Nano Super"></canvas></div>
+   <div class="num">NVIDIA　/　COMPUTE</div><h2>Jetson Orin Nano Super</h2>
+   <p class="full-name" data-en="8 GB Developer Kit">8 GB 开发者套件</p>
+   <div class="spec-row"><div><strong>67 <small>TOPS</small></strong><span data-en="Peak INT8 (sparse)">INT8 稀疏峰值算力</span></div><div><strong>102 <small>GB/s</small></strong><span data-en="Memory bandwidth">内存带宽</span></div><div><strong>8 <small>GB</small></strong><span>LPDDR5</span></div></div>
+   <p data-en="The onboard computer brings inference close to the sensors. With a moving robot, the critical interval is the time from exposure to a usable control target, including transfers and preprocessing.">把推理放到机器人上，画面就能在本地处理。机器人移动时，真正要盯紧的是从相机曝光到控制器拿到目标的总延迟，数据搬运和预处理也算在内。</p>
+   <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/" target="_blank" rel="noopener" data-en="NVIDIA specifications">查看 NVIDIA 规格</a>
+  </article>
+  <article>
+   <div class="spec-visual"><canvas id="motor" tabindex="0" aria-label="DJI RoboMaster M3508 P19"></canvas></div>
+   <div class="num">DJI ROBOMASTER　/　DRIVE</div><h2>M3508 P19</h2>
+   <p class="full-name" data-en="Brushless DC gear motor">直流无刷减速电机</p>
+   <div class="spec-row"><div><strong>3 <small>N·m</small></strong><span data-en="Max continuous torque">持续最大输出扭矩</span></div><div><strong>24 <small>V</small></strong><span data-en="Rated voltage">额定电压</span></div><div><strong>≈19∶1</strong><span data-en="Reduction ratio">减速比</span></div></div>
+   <p data-en="The gearbox reduces speed and increases torque at the output shaft. Converting shaft torque to ground force requires the transmission geometry, effective wheel radius and traction.">减速器用转速换取输出轴扭矩。要把轴端扭矩换算成轮胎对地的牵引力，还需要知道传动关系、车轮有效半径和地面附着条件。</p>
+   <a href="https://www.robomaster.com/zh-CN/products/components/general/M3508" target="_blank" rel="noopener" data-en="DJI RoboMaster specifications">查看大疆 RoboMaster 规格</a>
+  </article>
+ </div>
+ <p class="hint" data-en="Drag each study or use the arrow keys to rotate. Models are illustrative. Vendor ratings describe components, not measured system performance.">拖动模型或用方向键旋转。外形按部件特征示意，参数来自厂商规格，整机表现需另行实测。</p>
+</section>
+<section id="gallery" hidden>
+<h2 data-en="The physical build">样机实拍</h2>
+<div class="photo-grid">
+<button id="heroPhoto"><img id="photo" src="assets/robot/view-4.webp" loading="lazy" width="1704" height="1279" alt="双轮足机器人"><span><svg viewBox="0 0 24 24"><path d="M14 4h6v6m-6 0 6-6M4 14v6h6m-6 0 6-6"/></svg></span></button>
+<div class="photo-copy"><div class="mini"><span id="counter"></span><div><button class="prev" aria-label="上一张">‹</button><button class="next" aria-label="下一张">›</button></div></div>
+<h3 id="photoTitle"></h3><p id="caption"></p><div id="thumbs"></div></div>
+</div>
+</section>
+<section id="analysis" hidden>
+<h2 data-en="How the systems interact">从感知到平衡</h2>
+<p class="lead" data-en="The photographs document the hardware. The control strategies below are engineering analysis. No prototype measurements are used here.">照片展示了硬件形态。下面讨论可行的系统分工与控制思路，未引用样机实测数据。</p>
+<div class="articles">
+<details><summary><span class="num">SENSING</span><span data-en="What can the robot see?">雷达和镜头各看什么？</span></summary><div class="prose">
+<p data-en="The Livox MID-360 has a 360° horizontal field of view. The high mount gives it a clearer view past the arms, though nearby objects below it can still fall outside the scan. The front and arm cameras offer different views of a possible grasp.">Livox MID-360 的水平视场为 360°。把雷达放在最高处能减少双臂遮挡，但近处低矮的物体仍可能落在扫描范围之外。前向镜头与臂侧相机可以从两个角度观察抓取目标。</p>
+<p data-en="To compare a point cloud with an image, align the timestamps and calibrate the sensor poses. If the camera moves with an arm, a fixed transform from camera to body will fail as the joint turns.">把点云投到画面上之前，需要对齐时间戳并标定传感器之间的位置关系。若相机随手臂运动，关节转动后，相机到机身的变换也必须随之更新。</p>
+<a href="https://www.livoxtech.com/mid-360/specs" rel="noopener" target="_blank" data-en="Livox MID-360 specifications">查看雷达官方规格</a></div></details>
+<details><summary><span class="num">COMPUTE</span><span data-en="Where should control run?">计算与控制如何分工？</span></summary><div class="prose">
+<p data-en="With an 8 GB Jetson Orin Nano Super, camera buffers, point clouds and inference models share memory. One approach is to keep only the most recent frames and pass time-stamped targets to a separate motion loop.">Jetson Orin Nano Super 上的 8 GB 内存要容纳相机缓冲区、点云和模型。一种做法是优先处理最近一帧，再把带时间戳的速度或姿态目标交给独立的运动控制回路。</p>
+<p data-en="Balance feedback should keep running if an image arrives late. A controller can track tilt, pitch rate and wheel speed, reject stale targets and enter a safe state when sensor data goes missing.">即使图像处理偶尔变慢，平衡反馈也需要持续更新。底层可结合倾角、俯仰角速度和轮速进行校正，对过期指令和传感器掉线分别设置保护。</p>
+<button class="jump" data-id="4" data-en="Explore the internal layout ↑">看机舱拆解 ↑</button></div></details>
+</div>
+<article class="experiment">
+<div><div class="num">BALANCE</div><h3 data-en="What changes when an arm reaches out?">手臂前伸，轮子为什么要动？</h3>
+<p data-en="A forward load moves the combined center of mass ahead of the wheel axle. Rolling forward can bring the contact line back under the body. A forward tilt may require more than one correction, especially when the gripper releases its load.">夹爪带着物体向前伸，整机重心会向轮轴前方偏移。轮子向前滚动，可以把支撑线移回重心下方。夹爪突然松开时，负载消失，控制器还要及时撤掉之前的补偿。</p>
+<p data-en="For a stationary load, its extra moment about the axle is mass × gravity × horizontal reach. Double either mass or reach and that moment doubles. This leaves out the arm’s own weight and motion.">只看静止负载，绕轮轴增加的力矩等于质量乘以重力加速度，再乘以水平力臂。质量或力臂增大一倍，额外力矩也增大一倍。这里暂不计手臂自重与运动惯性。</p>
+<a href="#balance" data-en="Try the balance demo">体验简化平衡实验 →</a></div>
+<div class="calc">
+<div class="mini"><span data-en="Load moment">负载附加力矩</span><span>τ = mgd</span></div>
+<div class="metric"><output id="moment">0.39</output> N·m</div>
+<label for="mass"><span data-en="Load mass">负载质量</span><output id="massValue">200 g</output></label><input id="mass" type="range" min="0" max="500" step="10" value="200">
+<label for="reach"><span data-en="Horizontal reach">水平力臂</span><output id="reachValue">20 cm</output></label><input id="reach" type="range" min="0" max="40" value="20">
+<small data-en="Example inputs only. These values do not specify payload capacity or motor torque.">参数仅用于演示，不代表样机承重或电机扭矩。</small>
+</div>
+</article>
+<div class="articles">
+<details><summary><span class="num">LINKAGE</span><span data-en="How do the legs transfer force?">力怎样传到机身？</span></summary><div class="prose">
+<p data-en="A contact force at the tire travels through the hub and the angled links into the chassis. As the links change angle, their leverage changes too. A controller that uses the same joint torque at every leg height can produce different support forces.">地面对轮胎的作用力，经轮毂、斜连杆和上部铰点传给机身。连杆角度变化时，力臂也随之改变。因此在不同腿高下，相同的关节转矩可能产生不同的支撑力。</p>
+<p data-en="A side view with measured pivot centers would establish the actual linkage geometry. The photos alone cannot identify which pivots are driven or how many independent actuators there are.">要建立定量模型，需要从侧面量出各铰点中心与杆长。仅凭外观无法判断哪些轴主动驱动，也无法确认独立驱动的数量。</p>
+<button class="jump" data-id="5" data-en="Inspect the linkage ↑">查看轮腿连杆 ↑</button></div></details>
+<details><summary><span class="num">INTEGRATION</span><span data-en="What sits behind the cover?">白色机壳里面有什么？</span></summary><div class="prose">
+<p data-en="The lower opening reveals a board edge, wiring and a support plate. In the model a power module sits low, with a finned computer above it. This arrangement illustrates how heavy components can be placed low while leaving a path for cooling air.">底部开口能看到板件边缘、线束和支撑板。模型将供电模块放在下层，把带散热片的计算板放在上层，用来演示如何降低重件的位置，同时给散热留出空间。</p>
+<p data-en="To check the layout, inspect the cooling path with the shell closed and trace the cables through the full range of arm and leg travel. Connector strain and pinching near pivots are the main points to check.">检验这种布局时，要看合上外壳后的进排风路径，也要让手臂和轮腿走完整个行程，检查转轴附近的线束有没有被夹住、插头有没有受拉。</p>
+<button class="jump" data-id="3" data-en="Inspect the shell ↑">查看机身外壳 ↑</button></div></details>
+</div>
+<div class="further"><div class="further-label"><h2 data-en="Related research">相关研究</h2></div><div class="cites"><a class="citation" href="https://arxiv.org/abs/2511.06397" target="_blank" rel="noopener noreferrer" title="Whole-Body Control With Terrain Estimation of A 6-DoF Wheeled Bipedal Robot"><div><span>arXiv · 2025</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>Whole-body control with terrain estimation</strong><p data-en="Wen and colleagues model the leg linkage and estimated ground contact normal. For this prototype, the question is how to distinguish a slope from forward pitch caused by reaching.">Wen 等把轮腿连杆动力学和估计出的地面法向纳入平衡控制。对这台样机，一个直接的问题是如何区分地面倾斜和伸臂引起的前倾。</p></a><a class="citation" href="https://arxiv.org/abs/2604.21541" target="_blank" rel="noopener noreferrer" title="X2-N: A Transformable Wheel-legged Humanoid Robot with Dual-mode Locomotion and Manipulation"><div><span>arXiv · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>X2-N</strong><p data-en="X2-N coordinates locomotion, reconfiguration and manipulation through reinforcement learning, including parcel delivery. That suggests studying wheel speed, leg pose and gripper motion together.">X2-N 用强化学习协调移动、构型变化与操作，并演示了包裹递送。它启发我把轮速、腿部姿态和夹爪轨迹放在同一条时间线上分析。</p></a></div><div class="hypo"><strong data-en="Proposed test">下一步验证</strong><p data-en="Compare a fixed posture and center-of-mass compensation while reaching for the same load at different distances. Measure peak pitch, wheel rollback and recovery time.">让双臂在不同伸出距离下夹持同一物体，比较固定姿态和重心补偿两组方案。用俯仰角峰值、轮子回退距离和恢复平衡时间，判断取物时底盘能否保持稳定。</p></div></div></section>
+<dialog id="photo-modal"><button id="close" aria-label="关闭">×</button><img id="full" alt=""><div><button class="prev" aria-label="上一张">‹</button><span id="fullCaption"></span><button class="next" aria-label="下一张">›</button></div></dialog>
+<div class="closing"><a href="#hall" class="exit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span data-en="Gallery">返回展厅</span></a>
+  <a href="#paper" class="forward"><span data-en="Affective-CoT">情感推理</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21m-7-7 7 7-7 7"/></svg></a></div></div>
+</section>
+<section data-panel="paper" id="paper" class="room project" tabindex="-1" style="--paint:#c4ae93;--letter:#363e32" hidden aria-labelledby="paper-title">
+ <div class="wing">
+  <div class="ground"></div><div class="edge"></div><div class="paint"></div>
+  <div class="cap"><span>02 / 07</span><div class="room-nav"><a href="#robot" aria-label="上一件作品" data-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></a><a href="#embodied" aria-label="下一件作品" data-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21m-7-7 7 7-7 7"/></svg></a></div></div>
+  <div class="placard"><h1 id="paper-title" data-en="Affective-CoT">情感推理</h1><span class="secondary" aria-hidden="true" data-en="情感推理">Affective-CoT</span></div>
+  <a class="back" href="#hall"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></i><span data-en="Gallery">返回展厅</span></a>
+ </div>
+ <div class="reading"><div class="paper-intro"><div class="kicker">ACM Multimedia 2025　/　CCF A</div>
+ <h2>Affective-CoT</h2>
+ <p class="paper-name">Decomposing Multimodal Emotion Reasoning through a Hierarchical Cognitive Workflow</p>
+ <p data-en="Second author · MER 2025 DES winning team">论文第二作者 · MER 2025 描述式情感理解赛道全球冠军团队</p>
+ <div class="cta"><a class="solid" href="https://doi.org/10.1145/3746027.3762009" target="_blank" rel="noopener" data-en="ACM paper ↗">阅读论文 ↗</a><button class="inline" data-image="research-poster" data-en="Poster ↗">研究海报 ↗</button>
+ <button class="inline" data-image="mer-certificate" data-en="Award ↗">获奖证书 ↗</button></div>
+ </div><div class="paper-cards">
+  <article><h2 data-en="When words and tone disagree">当表情和语气对不上</h2>
+  <p data-en="Affective-CoT separates observation from interpretation. It extracts clues from facial expressions, speech and text, then reasons about agreement or conflict between them to describe an emotion.">Affective-CoT 先从表情、语音和文本中分别找线索，再检查这些线索能否相互印证。出现矛盾时，模型需要解释矛盾，最后用自然语言描述说话者的情绪。</p>
+  <p data-en="My work included cleaning and preprocessing around 20,000 video samples. The team placed first in the human evaluation of the MER 2025 DES track.">我负责约 2 万条视频实验数据的清洗与预处理。团队方案在 MER 2025 的 DES 赛道人工评测中获得第一名。</p></article>
+  <article id="example"><h2 data-en="What does “I’m fine” sound like?">一句“我没事”</h2>
+   <div class="filters cue-controls"><button data-en="Text">文字</button><button data-en="Add voice">加入语气</button><button data-en="Add video">加入画面</button></div>
+   <p id="cue" aria-live="polite"></p>
+   <small data-en="An illustrative example, separate from the model evaluation.">假设情境，用于演示推理思路。</small>
+  </article>
+ </div>
+<div class="further"><div class="further-label"><h2 data-en="Related research">相关研究</h2></div><div class="cites"><a class="citation" href="https://arxiv.org/abs/2604.19417" target="_blank" rel="noopener noreferrer" title="MER 2026: From Discriminative Emotion Recognition to Generative Emotion Understanding"><div><span>arXiv · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>MER 2026</strong><p data-en="New tracks cover two-person interactions and preference between emotion descriptions. The previous speaker’s words may change how we read “I’m fine.”">新赛题把观察范围扩到双人互动，还引入了人对情绪描述的偏好。对“我没事”这句话，听者上一句说了什么，可能改变整段对话的含义。</p></a><a class="citation" href="https://aclanthology.org/2026.findings-acl.1018/" target="_blank" rel="noopener noreferrer" title="EmoMM: Benchmarking and Steering MLLM for Multimodal Emotion Recognition under Conflict and Missingness"><div><span>Findings of ACL · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>EmoMM</strong><p data-en="EmoMM tests aligned, conflicting and missing cues, finding that models can neglect video. It suggests checking whether a smile or glance actually changes a prediction.">EmoMM 对比线索一致、冲突与缺失三种条件，发现模型有时会忽略视频。可以据此检查推理中提到的微笑和视线是否真的影响了判断。</p></a></div><div class="hypo"><strong data-en="Proposed test">下一步验证</strong><p data-en="Compare full, muted and face-masked versions of one exchange. Check every cited cue, then ask readers to choose the more credible description in a blind comparison.">把同一段对话分别做成完整、静音、遮挡面部三版，逐句核对模型引用的证据，再让评审盲选更可信的情绪描述。</p></div></div><div class="closing"><a href="#hall" class="exit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span data-en="Gallery">返回展厅</span></a>
+  <a href="#embodied" class="forward"><span data-en="Interaction">具身交互</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21m-7-7 7 7-7 7"/></svg></a></div></div>
+</section>
+<section data-panel="embodied" id="embodied" class="room project" tabindex="-1" style="--paint:#97534a;--letter:#f8e9d5" hidden aria-labelledby="embodied-title">
+ <div class="wing">
+  <div class="ground"></div><div class="edge"></div><div class="paint"></div>
+  <div class="cap"><span>03 / 07</span><div class="room-nav"><a href="#paper" aria-label="上一件作品" data-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></a><a href="#avatar" aria-label="下一件作品" data-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21m-7-7 7 7-7 7"/></svg></a></div></div>
+  <div class="placard"><h1 id="embodied-title" data-en="Interaction">具身交互</h1><span class="secondary" aria-hidden="true" data-en="具身交互">Interaction</span></div>
+  <a class="back" href="#hall"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></i><span data-en="Gallery">返回展厅</span></a>
+ </div>
+ <div class="reading"><div class="study"><div class="intro"><div class="kicker">2026.07</div><h2 data-en="Emotion-aware robotics">情感理解与具身交互</h2><div data-en="19th Chinese Collegiate Computing Competition · National first prize" class="recognition">第十九届中国大学生计算机设计大赛 · 全国一等奖</div><p data-en="How should a robot respond when the same “I’m fine” comes with different tones and gestures? Our 2026 competition project connects emotion understanding to embodied interaction.">同一句“我没事”，语气和动作不同，机器人应该给出怎样的回应？2026 年的计设作品把情感理解和具身智能放到同一段互动中。</p><p data-en="Try a hypothetical interaction. Change the cues to see when a robot might respond and when asking first would be more appropriate.">这里用一个假设场景演示设计思路。选择不同线索，看看机器人什么时候可以回应，什么时候先询问会更合适。</p><a class="inline" href="#paper"><span data-en="Related paper · Affective-CoT">相关论文 · Affective-CoT</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><div class="scenario"><div class="simulation"><span data-en="Illustrative scenario">交互示例 · 假设情境</span></div><h2><span data-en="“I’m fine.”">“我没事。”</span></h2><div class="variants"><button data-en="Relaxed" aria-pressed="false">语气轻快</button><button data-en="Hesitant" aria-pressed="true">短暂停顿</button><button data-en="Stop signal" aria-pressed="false">示意暂停</button></div><div aria-live="polite"><div class="response" hidden><p data-en="The speaker looks up briefly and returns to their task, speaking steadily.">语速平稳，看向机器人后继续做手头的事。</p><strong data-en="“Okay, I’m here.” Then give them space.">“好，我在旁边。” 说完留出空间。</strong></div><div class="response"><p data-en="A two-second pause and quieter voice leave the cause uncertain.">说话前停了两秒，声音变轻。仅凭这些线索还不能确定原因。</p><strong data-en="“Would you like company, or should I come back later?” Wait for a choice.">“想让我陪你一会儿，还是等下再来？” 等对方选择。</strong></div><div class="response" hidden><p data-en="The person raises a hand to stop the exchange and turns away.">对方抬手示意停止，同时转身。</p><strong data-en="Stop approaching and asking questions. Let the person initiate again.">暂停靠近，结束追问，等对方再次发起互动。</strong></div></div></div></div>
+ <div class="further"><div class="further-label"><h2 data-en="Related research">相关研究</h2></div><div class="cites"><a class="citation" href="https://arxiv.org/abs/2608.25664" target="_blank" rel="noopener noreferrer" title="AffectSim: A Controllable Interactive 3D Simulation Benchmark for Embodied Affective Perception"><div><span>arXiv · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>AffectSim</strong><p data-en="AffectSim replays the same behavior under different distances, orientations and occlusions. Its results help separate insufficient visual evidence from interpretation errors.">AffectSim 固定人物行为，单独改变观察距离、朝向和遮挡，发现视角会影响情绪识别。这个设计能帮助区分“线索不足”和“模型看错”。</p></a><a class="citation" href="https://arxiv.org/abs/2601.17287" target="_blank" rel="noopener noreferrer" title="Real-Time Synchronized Interaction Framework for Emotion-Aware Humanoid Robots"><div><span>arXiv · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>Emotion-aware interaction on NAO</strong><p data-en="The NAO study synchronizes speech prosody with body gestures. In a companion scenario we could separately test pauses after questions and the timing of nods.">这项研究在 NAO 机器人上把语音韵律与肢体动作同步。对陪伴场景，问句后的等待、停顿和点头时机都能单独测试。</p></a></div><div class="hypo"><strong data-en="Proposed test">下一步验证</strong><p data-en="Ask participants which response they prefer. Compare a fixed view, active observation and clarification using interruptions, response delay and agreement with the participant.">让参与者自选希望机器人给出的回应，再比较固定视角、主动调整视角和先询问三种策略。关注误打断次数、回应等待时间，以及回应与本人意愿的一致率。</p></div></div><div class="closing"><a href="#hall" class="exit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span data-en="Gallery">返回展厅</span></a>
+  <a href="#avatar" class="forward"><span data-en="Avatar">数字人</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21m-7-7 7 7-7 7"/></svg></a></div></div>
+</section>
+<section data-panel="avatar" id="avatar" class="room project" tabindex="-1" style="--paint:#71746c;--letter:#f8e9d5" hidden aria-labelledby="avatar-title">
+ <div class="wing">
+  <div class="ground"></div><div class="edge"></div><div class="paint"></div>
+  <div class="cap"><span>04 / 07</span><div class="room-nav"><a href="#embodied" aria-label="上一件作品" data-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></a><a href="#agri" aria-label="下一件作品" data-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21m-7-7 7 7-7 7"/></svg></a></div></div>
+  <div class="placard"><h1 id="avatar-title" data-en="Avatar">数字人</h1><span class="secondary" aria-hidden="true" data-en="数字人">Avatar</span></div>
+  <a class="back" href="#hall"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></i><span data-en="Gallery">返回展厅</span></a>
+ </div>
+ <div class="reading"><div class="study"><div class="intro"><div class="kicker">2026.03</div><h2 data-en="One character, many angles">同一个人，不同视角</h2><div data-en="Character study · Turnarounds and facial details" class="recognition">角色设定 · 全身三视图与面部细节</div><p data-en="Can we recognize the same character across hair styles, expressions and viewpoints? Three full-body studies and two sets of head details show the design under changing conditions.">一个人物换了发型、表情和视角，还能一眼认出来吗？这组设计用三套全身视图和两组头部特写，记录角色在不同条件下的外观。</p><p data-en="A 172 cm reference anchors proportions. Compare lips and eyelids as expressions change, then inspect the bridge of the nose, jawline and hair volume across viewpoints.">全身图以 172 cm 为比例参考。切换表情时，可以对照嘴角和眼睑。切到侧面和背面，则能检查鼻梁、下颌线与发量能否衔接。</p></div><div class="album avatar"><button class="focus-image" aria-haspopup="dialog"><img loading="lazy" alt=""><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16.8 16.8 22 22M18.6 10.6a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM6.6 10.6h8m-4-4v8"/></svg></span></button>
+ <div class="choices" role="group"><button data-shot="work/avatar5" data-cn="披发 · 正面与两侧" data-us="Loose hair · Front and sides" aria-pressed="true"><img alt="" src="assets/work/avatar5.webp" loading="lazy"></button><button data-shot="work/avatar4" data-cn="束发 · 正面、侧面与背面" data-us="Tied hair · Front, side and back" aria-pressed="false"><img alt="" src="assets/work/avatar4.webp" loading="lazy"></button><button data-shot="work/avatar2" data-cn="全身 · 自然表情" data-us="Full body · Neutral" aria-pressed="false"><img alt="" src="assets/work/avatar2.webp" loading="lazy"></button><button data-shot="work/avatar3" data-cn="全身 · 微笑" data-us="Full body · Smile" aria-pressed="false"><img alt="" src="assets/work/avatar3.webp" loading="lazy"></button><button data-shot="work/avatar1" data-cn="全身 · 表情变体" data-us="Full body · Expression study" aria-pressed="false"><img alt="" src="assets/work/avatar1.webp" loading="lazy"></button><small aria-live="polite"></small></div></div></div>
+ <div class="further"><div class="further-label"><h2 data-en="Related research">相关研究</h2></div><div class="cites"><a class="citation" href="https://arxiv.org/abs/2412.02684" target="_blank" rel="noopener noreferrer" title="AniGS: Animatable Gaussian Avatar from a Single Image with Inconsistent Gaussian Reconstruction"><div><span>CVPR · 2025</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>AniGS</strong><p data-en="AniGS generates canonical views from one image and reconstructs an animatable Gaussian avatar. Its treatment of inconsistent views is relevant to matching the profile and back of the head.">AniGS 从单张图生成规范姿态的多视图，再用高斯表示重建可驱动角色。这里最值得借鉴的是如何处理侧脸和后脑轮廓不完全一致的情况。</p></a><a class="citation" href="https://openaccess.thecvf.com/content/CVPR2026/html/Nazarieh_SyncDreamer_Controllable_and_Expressive_Avatar_Generation_Beyond_the_Talking_Head_CVPR_2026_paper.html" target="_blank" rel="noopener noreferrer" title="SyncDreamer: Controllable and Expressive Avatar Generation Beyond the Talking Head"><div><span>CVPR · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>SyncDreamer</strong><p data-en="The work uses continuous speech dynamics to guide expression and body motion. A useful check is whether eyes, lips and shoulders agree on emphasized syllables.">这项研究用语音节奏和能量等连续信号控制表情与上身动作。对同一句话，可以在重音处观察眉眼、嘴角和肩部动作是否协调。</p></a></div><div class="hypo"><strong data-en="Proposed test">下一步验证</strong><p data-en="Use the same voice clip for still, turning and smiling trials. Track eye corners, lip corners and the hairline to check identity drift, lip sync and hair flicker.">在同一段语音下分别测试静止、转头与微笑。逐帧对照眼角、嘴角和发际线，记录换视角时的五官漂移、口型偏差与发丝闪烁。</p></div></div><div class="closing"><a href="#hall" class="exit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span data-en="Gallery">返回展厅</span></a>
+  <a href="#agri" class="forward"><span data-en="AgriTech">智农云鉴</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21m-7-7 7 7-7 7"/></svg></a></div></div>
+</section>
+<section data-panel="agri" id="agri" class="room project" tabindex="-1" style="--paint:#736550;--letter:#f8e9d5" hidden aria-labelledby="agri-title">
+ <div class="wing">
+  <div class="ground"></div><div class="edge"></div><div class="paint"></div>
+  <div class="cap"><span>05 / 07</span><div class="room-nav"><a href="#avatar" aria-label="上一件作品" data-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></a><a href="#tracking" aria-label="下一件作品" data-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21m-7-7 7 7-7 7"/></svg></a></div></div>
+  <div class="placard"><h1 id="agri-title" data-en="AgriTech">智农云鉴</h1><span class="secondary" aria-hidden="true" data-en="智农云鉴">AgriTech</span></div>
+  <a class="back" href="#hall"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></i><span data-en="Gallery">返回展厅</span></a>
+ </div>
+ <div class="reading"><div class="study"><div class="intro"><div class="kicker">2025.08</div><h2 data-en="Tracing produce from the field">从田间识别到区块链溯源</h2><div data-en="18th Chinese Collegiate Computing Competition · National second prize" class="recognition">第十八届中国大学生计算机设计大赛 · 全国二等奖</div><p data-en="The project pairs smart agriculture with blockchain traceability. Our YOLOv8 and RT-Thread monitoring system connects a visual inspection with the history of a produce batch.">智慧农业与区块链溯源是这件作品的两条主线。团队用 YOLOv8 与 RT-Thread 搭建农产品监控系统，把一次图像巡检放进从生产到流通的批次记录里。</p><p data-en="I deployed YOLOv8n on MaixCAM. Low light made detections fluctuate across frames, so I added preprocessing and tested detection consistency and response time on the device.">我将 YOLOv8n 部署到 MaixCAM。弱光让同一目标在连续画面里出现不同判断，我加入图像预处理，再在设备上逐次比较识别结果和响应速度。</p><a class="inline" href="https://www.gpnu.edu.cn/info/1037/62841.htm" target="_blank" rel="noopener"><span data-en="University report">学校报道</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></a></div><div class="album agri"><button class="focus-image" aria-haspopup="dialog"><img loading="lazy" alt=""><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16.8 16.8 22 22M18.6 10.6a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM6.6 10.6h8m-4-4v8"/></svg></span></button>
+ <div class="choices" role="group"><span hidden data-shot="mer-team" data-cn="物联网应用国赛 · 团队与原型" data-us="IoT finals · Team and prototypes" aria-pressed="true"></span><small aria-live="polite"></small></div></div></div>
+ <div class="further"><div class="further-label"><h2 data-en="Related research">相关研究</h2></div><div class="cites"><a class="citation" href="https://arxiv.org/abs/2604.11681" target="_blank" rel="noopener noreferrer" title="AmBox: Device-to-Blockchain Ambient Sensing for Food Traceability"><div><span>arXiv · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>AmBox</strong><p data-en="AmBox connects environmental sensors to a blockchain for food traceability. Can every image inspection likewise be traced to its device, time and batch?">AmBox 让温湿度等环境记录从采集设备进入区块链。它给视觉巡检提出了同样的问题：一条识别结果能否找到对应的设备、时间与批次？</p></a><a class="citation" href="https://doi.org/10.3390/app16126119" target="_blank" rel="noopener noreferrer" title="Blockchain-Enabled IIoT Architecture for Supply Chain Traceability: A Smart-Contract Approach for Food and Agricultural Industries"><div><span>Applied Sciences · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>Blockchain-enabled IIoT traceability</strong><p data-en="A farm supply-chain study separates sensing, communication, integration and smart contracts. Detection quality and traceability need independent validation.">研究在农业供应链中把传感、通信、集成和智能合约分层。图像识别是否可信，和记录能否被追溯，需要各自的验证方法。</p></a></div><div class="hypo"><strong data-en="Proposed test">下一步验证</strong><p data-en="Introduce low light, offline uploads and duplicate reports for one batch. Measure false detections, missing events and reconciliation time, retaining a manual review step.">给同一批次加入弱光照片、断网补传和重复上报，分别统计误检率、缺失记录数和批次对账时间。保留人工复核入口，避免错判被当作事实长期保存。</p></div></div><div class="closing"><a href="#hall" class="exit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span data-en="Gallery">返回展厅</span></a>
+  <a href="#tracking" class="forward"><span data-en="Tracking">视觉云台</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21m-7-7 7 7-7 7"/></svg></a></div></div>
+</section>
+<section data-panel="tracking" id="tracking" class="room project" tabindex="-1" style="--paint:#426b67;--letter:#f8e9d5" hidden aria-labelledby="tracking-title">
+ <div class="wing">
+  <div class="ground"></div><div class="edge"></div><div class="paint"></div>
+  <div class="cap"><span>06 / 07</span><div class="room-nav"><a href="#agri" aria-label="上一件作品" data-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></a><a href="#rescue" aria-label="下一件作品" data-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21m-7-7 7 7-7 7"/></svg></a></div></div>
+  <div class="placard"><h1 id="tracking-title" data-en="Tracking">视觉云台</h1><span class="secondary" aria-hidden="true" data-en="视觉云台">Tracking</span></div>
+  <a class="back" href="#hall"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></i><span data-en="Gallery">返回展厅</span></a>
+ </div>
+ <div class="reading"><div class="study"><div class="intro"><div class="kicker">2025.07–08</div><h2 data-en="Tracking from a moving vehicle">运动小车与视觉云台</h2><div data-en="National Undergraduate Electronics Design Contest · Guangdong third prize" class="recognition">全国大学生电子设计竞赛 · 广东赛区三等奖</div><p data-en="I designed the mobile chassis and gimbal. The camera needed a steady view within a tight mechanical envelope, with enough slack for the cables to move.">我负责小车结构和云台设计。有限的安装空间里，摄像头需要稳定的视野，线缆也得为云台转动留出余量。</p><p data-en="I checked camera and gimbal alignment at rest, then tested continuous tracking while driving. Comparing the two conditions helped isolate vibration and turning errors.">先在静止状态核对画面与机构的对应关系，再做行驶中的连续跟踪测试。把两种状态放在一起看，车体振动和转向带来的偏差就更容易定位。</p></div><div class="album tracking"><button class="focus-image" aria-haspopup="dialog"><img loading="lazy" alt=""><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16.8 16.8 22 22M18.6 10.6a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM6.6 10.6h8m-4-4v8"/></svg></span></button>
+ <div class="choices" role="group"><button data-shot="work/063" data-cn="小车结构 · 三视图与轴测图" data-us="Chassis design · Orthographic and isometric views" aria-pressed="true"><img alt="" src="assets/work/063.webp" loading="lazy"></button><button data-shot="work/064" data-cn="电子设计竞赛 · 现场合影" data-us="Electronics design contest · Team photo" aria-pressed="false"><img alt="" src="assets/work/064.webp" loading="lazy"></button><small aria-live="polite"></small></div></div></div>
+ <div class="further"><div class="further-label"><h2 data-en="Related research">相关研究</h2></div><div class="cites"><a class="citation" href="https://arxiv.org/abs/2603.01412" target="_blank" rel="noopener noreferrer" title="UETrack: A Unified and Efficient Framework for Single Object Tracking"><div><span>CVPR · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>UETrack</strong><p data-en="UETrack studies efficient single-object tracking on constrained devices. For the car, capture-to-gimbal delay includes mechanical response, which model frame rate alone cannot show.">UETrack 研究资源受限设备上的高效单目标跟踪。对小车，关键是从图像采集到云台响应的总延迟，单看推理帧率容易漏掉机械响应时间。</p></a><a class="citation" href="https://arxiv.org/abs/2504.09228" target="_blank" rel="noopener noreferrer" title="Learning Occlusion-Robust Vision Transformers for Real-Time UAV Tracking"><div><span>CVPR · 2025</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>ORTrack</strong><p data-en="ORTrack uses random masking for occlusion robustness in aerial tracking. For this car, the transferable question is whether a track marker can be recognized again after an obstruction.">ORTrack 用随机遮挡训练更稳定的视觉表征。它的原始场景是航拍，这里可借用“遮挡后能否重新识别赛道标记”的评估思路。</p></a></div><div class="hypo"><strong data-en="Proposed test">下一步验证</strong><p data-en="Replay identical clips of track markers on straight sections, curves and brief occlusions. Compare image-center error, reacquisition frames and delay to separate visual errors from vibration.">用同一段赛道标记视频重放直道、弯道和短暂遮挡，记录画面中心偏差、丢失后的恢复帧数和处理延迟，区分视觉误差与结构抖动。</p></div></div><div class="closing"><a href="#hall" class="exit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span data-en="Gallery">返回展厅</span></a>
+  <a href="#rescue" class="forward"><span data-en="Rescue">越障救援</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21m-7-7 7 7-7 7"/></svg></a></div></div>
+</section>
+<section data-panel="rescue" id="rescue" class="room project" tabindex="-1" style="--paint:#4d3545;--letter:#f8e9d5" hidden aria-labelledby="rescue-title">
+ <div class="wing">
+  <div class="ground"></div><div class="edge"></div><div class="paint"></div>
+  <div class="cap"><span>07 / 07</span><div class="room-nav"><a href="#tracking" aria-label="上一件作品" data-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></a><a href="#robot" aria-label="下一件作品" data-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21m-7-7 7 7-7 7"/></svg></a></div></div>
+  <div class="placard"><h1 id="rescue-title" data-en="Rescue">越障救援</h1><span class="secondary" aria-hidden="true" data-en="越障救援">Rescue</span></div>
+  <a class="back" href="#hall"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></i><span data-en="Gallery">返回展厅</span></a>
+ </div>
+ <div class="reading"><div class="study"><div class="intro"><div class="kicker">2024.10</div><h2 data-en="Reaching past obstacles">越过障碍，抓住目标</h2><div data-en="Guangdong Engineering Laboratory Skills Competition · Provincial second prize" class="recognition">广东省工科大学生实验综合技能竞赛 · 省级二等奖</div><p data-en="I designed and tuned the rescue robot’s arm. Spheres and cylinders stood in for rescue targets. The claw needed to secure a rolling object and place different shapes at a designated spot.">我负责设计和调试救援机器人的机械臂。赛场用彩色球体和柱体模拟救援目标，夹爪既要夹住容易滚动的球，也要把柱体送到指定位置。</p><p data-en="In lab trials on this rescue vehicle, grasp success reached 90%. The full sequence from start to placement averaged about 30 seconds.">在这台救援小车的实验环境中，目标抓取成功率为 90%，多次测试从启动到放置平均约 30 秒。</p></div><div class="album rescue"><button class="focus-image" aria-haspopup="dialog"><img loading="lazy" alt=""><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16.8 16.8 22 22M18.6 10.6a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM6.6 10.6h8m-4-4v8"/></svg></span></button>
+ <div class="choices" role="group"><span hidden data-shot="robot-lab-photo" data-cn="救援小车 · 机械臂与底盘" data-us="Rescue vehicle · Gripper and chassis" aria-pressed="true"></span><small aria-live="polite"></small></div></div></div>
+ <div class="further"><div class="further-label"><h2 data-en="Related research">相关研究</h2></div><div class="cites"><a class="citation" href="https://arxiv.org/abs/2511.23186" target="_blank" rel="noopener noreferrer" title="Obstruction reasoning for robotic grasping"><div><span>CVPR · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>UNOGrasp</strong><p data-en="UNOGrasp reasons about obstacles and removal order. Seeing the object does not guarantee the gripper has room to approach.">UNOGrasp 先判断物体如何阻挡抓取路径，再安排清障顺序。即使相机看见了目标，夹爪也可能没有足够的接近空间。</p></a><a class="citation" href="https://arxiv.org/abs/2511.12795" target="_blank" rel="noopener noreferrer" title="ActiveGrasp: Information-Guided Active Grasping with Calibrated Energy-based Model"><div><span>CVPR · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>ActiveGrasp</strong><p data-en="ActiveGrasp uses estimated information gain to choose another viewpoint. This gives the car a testable choice between attempting the grasp and looking again.">ActiveGrasp 依据候选抓取姿态的不确定性选择下一观察位置。它为小车提供了一个可测的选择：直接抓取，还是先换一次视角？</p></a></div><div class="hypo"><strong data-en="Proposed test">下一步验证</strong><p data-en="Separate spheres and cylinders. Label failures as localization, approach, grip or release, and compare time cost under a fixed view and one additional observation.">将球体和柱体分组，记录每次失败发生在定位、接近、夹持还是放置阶段，再比较固定视角与额外观察一次分别需要多少时间。</p></div></div><div class="closing"><a href="#hall" class="exit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span data-en="Gallery">返回展厅</span></a>
+  <a href="#robot" class="forward"><span data-en="Robotics">双轮足机器人</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21m-7-7 7 7-7 7"/></svg></a></div></div>
+</section>
+<section data-panel="journey" id="journey" class="room journey" tabindex="-1" style="--paint:#736550;--letter:#f8e9d5" hidden aria-labelledby="journey-title">
+ <div class="wing">
+  <div class="ground"></div><div class="edge"></div><div class="paint"></div>
+  <div class="cap"><span>2021 — 2027</span></div>
+  <div class="placard"><h1 id="journey-title" data-en="Timeline">经历与荣誉</h1><span class="secondary" aria-hidden="true" data-en="经历与荣誉">Timeline</span></div>
+  <a class="back" href="#home"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></i><span data-en="Home">返回首页</span></a>
+ </div>
+ <div class="reading">
  <p class="campus" data-en="Computer Science · Guangdong Polytechnic Normal University, Class of 2027">广东技术师范大学 · 计算机科学与技术 · 2027 届</p>
  <div class="metrics">
   <div><strong>3</strong><span data-en="SCI papers">SCI 论文</span></div>
@@ -182,47 +372,40 @@
   </aside>
   <div id="timeline"></div>
  </div>
+</div>
 </section>
-
-<section class="shell inner" id="life" data-panel="life" hidden>
+<section data-panel="life" id="life" class="room life" tabindex="-1" style="--paint:#4d3545;--letter:#f8e9d5" hidden aria-labelledby="life-title">
+ <div class="wing">
+  <div class="ground"></div><div class="edge"></div><div class="paint"></div>
+  <div class="cap"><span>LauZeon</span></div>
+  <div class="placard"><h1 id="life-title" data-en="Life">实验室之外</h1><span class="secondary" aria-hidden="true" data-en="实验室之外">Life</span></div>
+  <a class="back" href="#home"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></i><span data-en="Home">返回首页</span></a>
+ </div>
+ <div class="reading">
  <div class="life-grid">
   <div class="stage-photo">
    <button data-image="drummer" class="enlarge" aria-label="查看演出照片"><img loading="lazy" src="assets/drummer.webp" width="810" height="1440" alt="飞行黄油乐队鼓手刘津铭 · Live on drums"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M4 15v5h5"/></svg></span></button>
   </div>
   <div class="life-text">
-   <h1 data-en="Beyond the lab">实验室之外</h1>
+   
    <article><h2 data-en="Behind the drums">我是「飞行黄油」的鼓手</h2><p data-en="I play drums in the band 飞行黄油. I also play electric and acoustic guitar, bass and ukulele.">乐队演出时，我坐在鼓组后面。除了架子鼓，我也弹电吉他、木吉他、贝斯和尤克里里。</p>
    <button class="choir" data-image="choir"><img src="assets/choir.webp" alt="" loading="lazy"><span data-en="Qingyuan choir first prize · 2021">2021 清远市合唱一等奖</span><b>↗</b></button></article>
    <article><h2 data-en="Photography">摄影</h2><p data-en="My everyday camera is a Sony ZV-E10.">平时拍照，最常带在身边的是 Sony ZV-E10。</p></article>
    <article><h2 data-en="Games">游戏</h2><p data-en="Overwatch, Apex Legends and Hearthstone.">常玩《守望先锋》《Apex 英雄》和《炉石传说》。</p></article>
   </div>
  </div>
+</div>
 </section>
-
-<section class="shell inner paper" id="paper" data-panel="paper" hidden>
- <a class="inline back" href="#work" data-en="← Selected work">← 返回代表作</a>
- <div class="paper-intro"><div class="kicker">ACM Multimedia 2025　/　CCF A</div>
- <h1>Affective-CoT<i>.</i></h1>
- <p class="paper-name">Decomposing Multimodal Emotion Reasoning through a Hierarchical Cognitive Workflow</p>
- <p data-en="Second author · MER 2025 DES winning team">论文第二作者 · MER 2025 描述式情感理解赛道全球冠军团队</p>
- <div class="cta"><a class="solid" href="https://doi.org/10.1145/3746027.3762009" target="_blank" rel="noopener" data-en="ACM paper ↗">阅读论文 ↗</a><button class="inline" data-image="research-poster" data-en="Poster ↗">研究海报 ↗</button>
- <button class="inline" data-image="mer-certificate" data-en="Award ↗">获奖证书 ↗</button></div>
- </div><div class="paper-cards">
-  <article><h2 data-en="When words and tone disagree">当表情和语气对不上</h2>
-  <p data-en="Affective-CoT separates observation from interpretation. It extracts clues from facial expressions, speech and text, then reasons about agreement or conflict between them to describe an emotion.">Affective-CoT 先从表情、语音和文本中分别找线索，再检查这些线索能否相互印证。出现矛盾时，模型需要解释矛盾，最后用自然语言描述说话者的情绪。</p>
-  <p data-en="My work included cleaning and preprocessing around 20,000 video samples. The team placed first in the human evaluation of the MER 2025 DES track.">我负责约 2 万条视频实验数据的清洗与预处理。团队方案在 MER 2025 的 DES 赛道人工评测中获得第一名。</p></article>
-  <article id="example"><h2 data-en="What does “I’m fine” sound like?">一句“我没事”</h2>
-   <div class="filters cue-controls"><button data-en="Text">文字</button><button data-en="Add voice">加入语气</button><button data-en="Add video">加入画面</button></div>
-   <p id="cue" aria-live="polite"></p>
-   <small data-en="An illustrative example, separate from the model evaluation.">假设情境，用于演示推理思路。</small>
-  </article>
+<section data-panel="balance" id="balance" class="room balance" tabindex="-1" style="--paint:#535e4e;--letter:#f8e9d5" hidden aria-labelledby="balance-title">
+ <div class="wing">
+  <div class="ground"></div><div class="edge"></div><div class="paint"></div>
+  <div class="cap"><span>01 / 07</span></div>
+  <div class="placard"><h1 id="balance-title" data-en="Balance">平衡实验</h1><span class="secondary" aria-hidden="true" data-en="平衡实验">Balance</span></div>
+  <a class="back" href="#analysis"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></i><span data-en="Engineering">技术剖析</span></a>
  </div>
-<div class="further"><div class="further-label"><h2 data-en="Related research">相关研究</h2></div><div class="cites"><a class="citation" href="https://arxiv.org/abs/2604.19417" target="_blank" rel="noopener noreferrer" title="MER 2026: From Discriminative Emotion Recognition to Generative Emotion Understanding"><div><span>arXiv · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>MER 2026</strong><p data-en="New tracks cover two-person interactions and preference between emotion descriptions. The previous speaker’s words may change how we read “I’m fine.”">新赛题把观察范围扩到双人互动，还引入了人对情绪描述的偏好。对“我没事”这句话，听者上一句说了什么，可能改变整段对话的含义。</p></a><a class="citation" href="https://aclanthology.org/2026.findings-acl.1018/" target="_blank" rel="noopener noreferrer" title="EmoMM: Benchmarking and Steering MLLM for Multimodal Emotion Recognition under Conflict and Missingness"><div><span>Findings of ACL · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>EmoMM</strong><p data-en="EmoMM tests aligned, conflicting and missing cues, finding that models can neglect video. It suggests checking whether a smile or glance actually changes a prediction.">EmoMM 对比线索一致、冲突与缺失三种条件，发现模型有时会忽略视频。可以据此检查推理中提到的微笑和视线是否真的影响了判断。</p></a></div><div class="hypo"><strong data-en="Proposed test">下一步验证</strong><p data-en="Compare full, muted and face-masked versions of one exchange. Check every cited cue, then ask readers to choose the more credible description in a blind comparison.">把同一段对话分别做成完整、静音、遮挡面部三版，逐句核对模型引用的证据，再让评审盲选更可信的情绪描述。</p></div></div></section>
-
-<section class="shell inner balance" id="balance" data-panel="balance" hidden>
- <a class="inline back" href="robot.html#analysis" data-en="← Robot engineering notes">← 返回机器人技术剖析</a>
+ <div class="reading">
  <div class="kicker" data-en="CONTROL   /   SIMULATION">控制原理　/　简化实验</div>
- <h1 data-en="Can it stay upright?">推一下，能站稳吗？</h1>
+ <h2 data-en="Can it stay upright?">推一下，能站稳吗？</h2>
  <p data-en="Push the pendulum twice with different feedback gains. This simplified single-axis model uses illustrative parameters, independent of hardware data.">改变反馈强度，再给倒立摆相同的推力，观察它怎样恢复平衡。实验采用简化的单轴模型和示意参数，未使用样机实测数据。</p>
  <div class="bench">
   <div class="rig"><div class="pivot"><div class="arm"><i></i></div></div><output id="angle">0°</output></div>
@@ -230,6 +413,7 @@
   <input type="range" min="0" max="24" value="14" id="gain">
   <div><button id="push" data-en="Push">施加推力</button><button id="restart" data-en="Reset">复位</button><span role="status" id="state"></span></div>
  </div>
+</div>
 </section>
 </main>
 <footer class="shell"><span>© 2026 Jinming Liu</span><div class="outlinks"><a href="https://github.com/LauZeon" target="_blank" rel="noopener" class="code"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" style="fill:currentColor;stroke:none"><path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.58.11.8-.25.8-.56v-2.16c-3.25.7-3.93-1.37-3.93-1.37-.53-1.33-1.29-1.68-1.29-1.68-1.06-.73.08-.72.08-.72 1.17.09 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.98.1-.76.41-1.27.74-1.56-2.6-.29-5.32-1.3-5.32-5.78 0-1.27.45-2.32 1.2-3.13-.12-.3-.52-1.48.12-3.09 0 0 .97-.31 3.2 1.2a11.3 11.3 0 0 1 5.83 0c2.22-1.51 3.2-1.2 3.2-1.2.65 1.61.25 2.79.13 3.09a4.52 4.52 0 0 1 1.2 3.13c0 4.5-2.73 5.49-5.34 5.78.42.36.8 1.08.8 2.18v3.11c0 .32.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18.5 5.5M6 5.5h12.5V18"/></svg></a><a href="https://orcid.org/0009-0002-8427-9733" target="_blank" rel="noopener">ORCID ↗</a><a href="https://dblp.org/rec/conf/mm/HuangLCLCD25.html" target="_blank" rel="noopener">DBLP ↗</a></div><a href="#connect" class="inline" data-en="Contact →">联系我 →</a></footer>
