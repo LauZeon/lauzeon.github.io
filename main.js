@@ -192,7 +192,7 @@ function active(name){
  all('.topbar nav a').forEach(a=>{if(a.hash==='#'+name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
 }
 function setTitle(){
- const titles={work:['作品列表','Project index'],hall:['作品集','Selected work'],home:['多模态情感理解与具身智能','Multimodal AI & Robotics'],paper:['Affective-CoT','Affective-CoT'],journey:['经历与荣誉','Experience & Awards'],life:['实验室之外','Life'],balance:['平衡实验','Balance demo']};
+ const titles={research:[library.title(),library.title()],work:['作品列表','Project index'],hall:['作品集','Selected work'],home:['多模态情感理解与具身智能','Multimodal AI & Robotics'],paper:['Affective-CoT','Affective-CoT'],journey:['经历与荣誉','Experience & Awards'],life:['实验室之外','Life'],balance:['平衡实验','Balance demo']};
  document.title=t('刘津铭','Jinming Liu')+' · '+t(...(titles[current]||[$("#"+current+" h1")?.textContent,$("#"+current+" h1")?.textContent]))+' | LauZeon'
 }
 // The slip opens directly into the prototype, bypassing the collection.
@@ -387,7 +387,8 @@ document.addEventListener('keydown',e=>{
 // Keep a persistent viewport for the model, including the active component.
 let modelUI=null, inFlight=null;
 const doc=document.body;
-const sceneOf=key=>({projects:'work',research:'paper',example:'paper',honors:'journey',about:'home',moments:'life',studio:'robot',gallery:'robot',analysis:'robot',hardware:'robot'})[key]||key;
+const library=window.createResearch({t,read,save,reduced});
+const sceneOf=key=>key.startsWith('research/')?'research':({projects:'work',example:'paper',honors:'journey',about:'home',moments:'life',studio:'robot',gallery:'robot',analysis:'robot',hardware:'robot'})[key]||key;
 const indexOf=id=>rows.findIndex(row=>row.hash==='#'+id);
 const stopAt={};
 const legacy=query.searchParams.get('from');
@@ -404,7 +405,7 @@ function syncBack(){
  const back=$('#'+current+'.project .back');
  if(!back)return;
  const origin=history.state?.origin;
- const [id,cn,en]=({work:['work','返回列表','Index'],journey:['journey','返回经历','Timeline'],home:['home','返回首页','Home']})[origin]||['hall','返回展厅','Gallery'];
+ const [id,cn,en]=({research:['research/affective-cot','返回论文','Publication'],work:['work','返回列表','Index'],journey:['journey','返回经历','Timeline'],home:['home','返回首页','Home']})[origin]||['hall','返回展厅','Gallery'];
  for(const link of [back,$('#'+current+' .exit')]){
   link.href='#'+id;link.querySelector('span').textContent=t(cn,en)
  }
@@ -415,7 +416,8 @@ function renderScene(id,key,previous,initial){
  current=id;
  doc.dataset.page=id;
  all('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==id);
- active(['journey','life','home','hall'].includes(id)?id:'hall');
+ if(id==='research')library.show(key,previous==='research'&&!initial);
+ active(['journey','life','home','hall','research'].includes(id)?id:'hall');
  setTitle();tintBar();prepareAlbum();
  if(id==='hall'&&indexOf(previous)>=0)remember(indexOf(previous));
  enterLobby(previous,initial);
@@ -435,7 +437,8 @@ function renderScene(id,key,previous,initial){
     {duration:previous==='hall'?560:425,easing:'cubic-bezier(.21,.78,.16,1)'});
   }
  }
- const restore=indexOf(previous)>=0&&['work','journey'].includes(id);
+ if(id==='research'&&previous==='research'&&!initial)return;
+ const restore=indexOf(previous)>=0&&['work','journey','research'].includes(id);
  window.scrollTo({top:restore?stopAt[id]||0:0,behavior:'instant'});
  if(key==='example')$('#example').scrollIntoView({behavior:'instant'});
  if(key==='connect')contact.showModal()
@@ -560,6 +563,7 @@ function translate(){
  $('#theme').setAttribute('aria-label',dark?t('浅色模式','Light mode'):t('深色模式','Dark mode'));$('nav').setAttribute('aria-label',t('主导航','Main navigation'));
  $('aside .filters').setAttribute('aria-label',t('筛选经历','Filter events'));$('.enlarge').setAttribute('aria-label',t('查看演出照片','Enlarge performance photo'));
  all('.close').forEach(b=>b.setAttribute('aria-label',t('关闭','Close')));
+ if(current==='research')library.translate();
  galleryText();syncBack();modelUI?.translate();setTitle();prepareAlbum();updatePreview();render();cue(selectedCue);arrows(document);save('lang',lang)
 }
 $('#lang').onclick=()=>{lang=t('en','zh');translate();walk.translate();if(query.searchParams.has('lang')){query.searchParams.set('lang',lang);query.hash=location.hash;history.replaceState(history.state,'',query)}};

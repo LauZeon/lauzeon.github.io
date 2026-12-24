@@ -17,13 +17,15 @@
 <script defer src="robot-model.js?v=23"></script>
 <script defer src="robot.js?v=22"></script>
 <script defer src="passage.js?v=23"></script>
-<script defer src="main.js?v=23"></script>
+<script defer src="research.js?v=24"></script>
+<script defer src="main.js?v=24"></script>
 <link rel="stylesheet" href="ui.css?v=20">
 <link rel="stylesheet" href="style.css?v=22">
 <link rel="stylesheet" href="portfolio.css?v=20">
 <link rel="stylesheet" href="robot.css?v=22">
 <link rel="stylesheet" href="museum.css?v=22">
 <link rel="stylesheet" href="passage.css?v=23">
+<link rel="stylesheet" href="research.css?v=24">
 </head>
 <body data-page="home">
 <header class="topbar"><div class="shell nav">
@@ -31,6 +33,7 @@
  <nav aria-label="主导航">
   <a href="#home" data-en="Home">首页</a>
   <a href="#hall" data-en="Work">作品集</a>
+  <a href="#research" data-en="Research">研究领域</a>
   <a href="#journey" data-en="Timeline">经历</a>
   <a href="#life" data-en="Life">生活</a>
  </nav>
@@ -52,7 +55,7 @@
    </div>
   </div>
   <div class="portals">
- <a class="portal" href="#life" style="--paint:#4d3545"><span data-en="Life">生活</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></i></a><a class="portal" href="#journey" style="--paint:#736550"><span data-en="Timeline">经历</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></i></a><a class="portal" href="#hall" style="--paint:#97534a"><span data-en="Work">作品集</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></i></a>
+ <a class="portal" href="#life" style="--paint:#4d3545"><span data-en="Life">生活</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></i></a><a class="portal" href="#journey" style="--paint:#736550"><span data-en="Timeline">经历</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></i></a><a class="portal" href="#research" style="--paint:#426b67"><span data-en="Research">研究领域</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></i></a><a class="portal" href="#hall" style="--paint:#97534a"><span data-en="Work">作品集</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></i></a>
  </div><div class="note-wrap">
    <section class="dispatch" aria-labelledby="now-title">
     <div class="update">
@@ -275,6 +278,7 @@
  <p class="paper-name">Decomposing Multimodal Emotion Reasoning through a Hierarchical Cognitive Workflow</p>
  <p data-en="Second author · MER 2025 DES winning team">论文第二作者 · MER 2025 描述式情感理解赛道全球冠军团队</p>
  <div class="cta"><a class="solid" href="https://doi.org/10.1145/3746027.3762009" target="_blank" rel="noopener" data-en="ACM paper ↗">阅读论文 ↗</a><button class="inline" data-image="research-poster" data-en="Poster ↗">研究海报 ↗</button>
+ <a class="inline" href="#research/affective-cot" data-en="Publication details →">论文档案 →</a>
  <button class="inline" data-image="mer-certificate" data-en="Award ↗">获奖证书 ↗</button></div>
  </div><div class="paper-cards">
   <article><h2 data-en="When words and tone disagree">当表情和语气对不上</h2>
@@ -348,6 +352,15 @@
  <div class="further"><div class="further-label"><h2 data-en="Related research">相关研究</h2></div><div class="cites"><a class="citation" href="https://arxiv.org/abs/2511.23186" target="_blank" rel="noopener noreferrer" title="Obstruction reasoning for robotic grasping"><div><span>CVPR · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>UNOGrasp</strong><p data-en="UNOGrasp reasons about obstacles and removal order. Seeing the object does not guarantee the gripper has room to approach.">UNOGrasp 先判断物体如何阻挡抓取路径，再安排清障顺序。即使相机看见了目标，夹爪也可能没有足够的接近空间。</p></a><a class="citation" href="https://arxiv.org/abs/2511.12795" target="_blank" rel="noopener noreferrer" title="ActiveGrasp: Information-Guided Active Grasping with Calibrated Energy-based Model"><div><span>CVPR · 2026</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></div><strong>ActiveGrasp</strong><p data-en="ActiveGrasp uses estimated information gain to choose another viewpoint. This gives the car a testable choice between attempting the grasp and looking again.">ActiveGrasp 依据候选抓取姿态的不确定性选择下一观察位置。它为小车提供了一个可测的选择：直接抓取，还是先换一次视角？</p></a></div><div class="hypo"><strong data-en="Proposed test">下一步验证</strong><p data-en="Separate spheres and cylinders. Label failures as localization, approach, grip or release, and compare time cost under a fixed view and one additional observation.">将球体和柱体分组，记录每次失败发生在定位、接近、夹持还是放置阶段，再比较固定视角与额外观察一次分别需要多少时间。</p></div></div><div class="closing"><a href="#hall" class="exit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span data-en="Gallery">返回展厅</span></a>
   <a href="#robot" class="forward"><span data-en="Robotics">双轮足机器人</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21m-7-7 7 7-7 7"/></svg></a></div></div>
 </section>
+<section data-panel="research" id="research" class="room research" tabindex="-1" style="--paint:#426b67;--letter:#f8e9d5" hidden aria-labelledby="research-title">
+ <div class="wing">
+  <div class="ground"></div><div class="edge"></div><div class="paint"></div>
+  <div class="cap"><span>2025 — 2026</span></div>
+  <div class="placard"><h1 id="research-title" data-en="Research">研究领域</h1><span class="secondary" aria-hidden="true" data-en="研究领域">Research</span></div>
+  <a class="back" href="#home"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></i><span data-en="Home">返回首页</span></a>
+ </div>
+ <div class="reading" id="library-view"></div>
+</section>
 <section data-panel="journey" id="journey" class="room journey" tabindex="-1" style="--paint:#736550;--letter:#f8e9d5" hidden aria-labelledby="journey-title">
  <div class="wing">
   <div class="ground"></div><div class="edge"></div><div class="paint"></div>
@@ -358,8 +371,8 @@
  <div class="reading">
  <p class="campus" data-en="Computer Science · Guangdong Polytechnic Normal University, Class of 2027">广东技术师范大学 · 计算机科学与技术 · 2027 届</p>
  <div class="metrics">
-  <div><strong>3</strong><span data-en="SCI papers">SCI 论文</span></div>
-  <div><strong>1</strong><span data-en="CCF A paper">CCF A 类论文</span></div>
+  <div><a class="to-stacks" href="#research"><strong>3</strong><span data-en="SCI papers ↗">SCI 论文 ↗</span></a></div>
+  <div><a class="to-stacks" href="#research/affective-cot"><strong>1</strong><span data-en="CCF A paper ↗">CCF A 类论文 ↗</span></a></div>
   <div><strong>8</strong><span data-en="Software copyrights">软件著作权</span></div>
   <div><strong>14</strong><span data-en="Other national awards">其他国家级奖项</span></div>
   <div><strong>22</strong><span data-en="Provincial awards">省级奖项</span></div>
