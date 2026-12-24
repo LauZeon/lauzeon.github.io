@@ -8,7 +8,7 @@ let zh=(requested||read('lang')||'zh')!=='en',dark=read('appearance')==='dark';
 const tr=(a,b)=>zh?a:b;
 if(query.searchParams.get('from')==='hall'){
  const back=$('.return'),label=back.querySelector('span');
- back.href='./#hall';label.textContent='返回作品集';label.dataset.en='Back to covers';
+ back.href='./#hall';label.textContent='返回作品集';label.dataset.en='Back to gallery';
 }
 if(query.searchParams.get('from')==='home'){
  const back=$('.return'),label=back.querySelector('span');

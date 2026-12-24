@@ -14,9 +14,9 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="assets/lz.svg?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
 <link rel="preload" href="assets/SmileySans-site.woff2?v=20" as="font" type="font/woff2" crossorigin>
-<script defer src="main.js?v=20"></script>
+<script defer src="main.js?v=21"></script>
 <link rel="stylesheet" href="ui.css?v=20">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 <link rel="stylesheet" href="portfolio.css?v=20">
 </head>
 <body data-page="home">
@@ -71,24 +71,24 @@
   </div>
  </div>
 </section>
-<section id="hall" data-panel="hall" hidden aria-labelledby="hall-title">
- <div class="rack-heading"><h1 id="hall-title" data-en="Selected work">作品集</h1><span class="folio"></span>
-  <a class="list-mode" href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h1m0 6H4m0 6h1M9 6h12m0 6H9m0 6h12"/></svg><span data-en="All projects">作品列表</span></a>
+<section id="hall" tabindex="-1" data-panel="hall" hidden aria-labelledby="hall-title">
+ <h1 class="out-of-view" id="hall-title" data-en="Project gallery">作品集</h1>
+ <div class="rooms"></div>
+ <a class="list-mode" href="#work">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h1m0 6H3m0 6h1M9 6h12m0 6H9m0 6h12"/></svg>
+  <span data-en="Index">作品列表</span>
+ </a>
+ <div class="legend">
+  <span class="instruction" data-en="Tap a wall to preview">轻触展墙，预览作品</span>
+  <a class="open-room" href="#work" hidden>
+   <span aria-live="polite"><strong></strong><small></small></span>
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
  </div>
- <div class="collection">
-  <div class="shelves"></div>
- </div>
- <div class="liner">
-  <button class="previous" aria-label="上一件作品"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21M11 4l-8 8 8 8"/></svg></button>
-  <div class="description" aria-live="polite"><h2></h2><p></p></div>
-  <button class="next" aria-label="下一件作品"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button>
- </div>
- <a class="discover inspect" href="robot.html?from=hall"><span data-en="View project">查看作品</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5H6 M19 5v13"/></svg></a>
- <div class="positions"></div>
 </section>
 <section data-panel="work" hidden id="work" aria-labelledby="work-title">
  <div class="shell">
- <div class="heading"><div class="index-title"><h2 id="work-title" data-en="Project index">作品列表</h2><a href="#hall" class="to-hall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l5-2v14l-5-2zM11 5l4-1v16l-4-1zM18 3l4-1v20l-4-1z"/></svg><span data-en="Covers">封面视图</span></a></div><div class="work-filters" role="group" aria-label="筛选作品"><button data-en="All 7" data-topic-filter="all" aria-pressed="true">全部 7</button><button data-en="Robotics" data-topic-filter="eng" aria-pressed="false">机器人与控制</button><button data-en="Interaction" data-topic-filter="ai" aria-pressed="false">情感与交互</button><button data-en="AgriTech" data-topic-filter="agri" aria-pressed="false">智慧农业</button></div></div>
+ <div class="heading"><div class="index-title"><h2 id="work-title" data-en="Project index">作品列表</h2><a href="#hall" class="to-hall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l5-2v14l-5-2zM11 5l4-1v16l-4-1zM18 3l4-1v20l-4-1z"/></svg><span data-en="Gallery">展厅视图</span></a></div><div class="work-filters" role="group" aria-label="筛选作品"><button data-en="All 7" data-topic-filter="all" aria-pressed="true">全部 7</button><button data-en="Robotics" data-topic-filter="eng" aria-pressed="false">机器人与控制</button><button data-en="Interaction" data-topic-filter="ai" aria-pressed="false">情感与交互</button><button data-en="AgriTech" data-topic-filter="agri" aria-pressed="false">智慧农业</button></div></div>
  <div class="catalogue">
   <a class="proof" href="robot.html" tabindex="-1" aria-hidden="true">
     <div class="proof-art"></div>

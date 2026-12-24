@@ -196,7 +196,7 @@ function setTitle(){
  document.title=t('刘津铭','Jinming Liu')+' · '+t(...(titles[current]||[$("#"+current+" h1")?.textContent,$("#"+current+" h1")?.textContent]))+' | LauZeon'
 }
 // The slip opens directly into the prototype, bypassing the collection.
-const home=$('#home'),hall=$('#hall'),rail=$('.shelves'),wechat=$('#wxcopy');
+const home=$('#home'),hall=$('#hall'),rail=$('.rooms'),wechat=$('#wxcopy');
 const guangzhou=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
 function tellTime(){if(!document.hidden&&current==='home')$('#localtime').textContent=guangzhou.format(new Date())}
 setInterval(tellTime,1000);
@@ -212,92 +212,179 @@ wechat.onclick=async()=>{
  }
  clearTimeout(clearCopy);clearCopy=setTimeout(()=>status.textContent='',2200)
 };
-// A deck and an index share a single project list.
-let chosen=0,entering=false,endWalk;
-try{const idx=Number(sessionStorage.getItem('lz-deck'));if(rows[idx])chosen=idx}catch{}
-const headings=['BALANCE','AFFECTIVE','GESTURE','PERSONA','HARVEST','MOTION','RESCUE'];
-const covers=rows.map((row,i)=>{
- const cover=make('button','cover '+row.dataset.frame),leaf=make('span','print');
- const code=make('span','catalog-id','LZ  /  0'+(i+1)),title=make('span','print-title',headings[i]);
- const image=row.querySelector('img').cloneNode();
- image.decoding='async';leaf.append(image,code,title);leaf.setAttribute('aria-hidden','true');
- cover.append(leaf);rail.append(cover);
- const tab=make('button','position');$('.positions').append(tab);
- tab.onclick=()=>select(i,true);
- cover.onclick=()=>{if(i===chosen)$('.inspect').click();else select(i,true)};
- return {cover,tab,image}
-});
-function select(n,preview){
- const count=rows.length,half=Math.floor(count/2),old=chosen;
- chosen=(n+count)%count;
- try{sessionStorage.setItem('lz-deck',chosen)}catch{}
- covers.forEach(({cover,tab,image},i)=>{
-  const k=(i-chosen+count+half)%count-half;
-  const previous=Number(cover.dataset.distance);
-  cover.style.setProperty('--offset',k);
-  cover.style.setProperty('--abs',Math.abs(k));
-  cover.style.zIndex=String(count-Math.abs(k));
-  cover.classList.toggle('jump',Math.abs(k-previous)>half);
-  cover.dataset.distance=k;cover.classList.toggle('selected',!k);
-  tab.setAttribute('aria-pressed',String(!k));
-  cover.setAttribute('aria-pressed',String(!k));
-  cover.setAttribute('aria-label',(!k?t('查看作品','Open project'):t('切换至','Select'))+' · '+rows[i].querySelector('strong').textContent);
-  cover.tabIndex=k?-1:0;
-  if(current==='hall'&&Math.abs(k)<=2)image.loading='eager';
+// From the back of the room to the near edge, narrow walls share a vanishing point.
+// The two small walls occupy one bay, above and below the horizon.
+const exhibits=[
+ {slot:5,key:'motion',cn:'双轮足机器人',en:'Robotics',lines:['两轮、双臂与一套感知系统','旋转样机，拆开七组结构']},
+ {slot:4,key:'affect',cn:'情感推理',en:'Affective-CoT',lines:['听语气，也看神情','用多模态线索理解情绪']},
+ {slot:3,key:'embody',cn:'具身交互',en:'Interaction',lines:['听到「我没事」时','机器人该如何回应？']},
+ {slot:2,key:'human',cn:'数字人',en:'Avatar',lines:['从正面到侧面','同一角色的表情与姿态']},
+ {slot:1,key:'field',cn:'智农云鉴',en:'AgriTech',lines:['从田间数据出发','用区块链追溯农产品']},
+ {slot:1,key:'vision',cn:'视觉云台',en:'Tracking',lines:['小车在移动','云台如何跟住目标？']},
+ {slot:0,key:'rescue',cn:'越障救援',en:'Rescue',lines:['穿过障碍，靠近目标','看底盘与机械臂的配合']}
+];
+const handset=matchMedia('(max-width:720px) and (orientation:portrait), (max-aspect-ratio:4/5)');
+const compact=matchMedia('(max-width:900px), (max-height:520px)');
+const roomLink=$('.open-room'),hint=$('.instruction');
+let chosen=-1,entering=false,endWalk,hoverTimer,leaveTimer,pointerType='',tracking=null,skipTap=false;
+const panels=exhibits.map((item,i)=>{
+ const a=make('a','plane '+item.key);
+ a.href=i===0?'robot.html?from=hall':rows[i].getAttribute('href');
+ const text=make('span','wall-label'),title=make('strong'),extra=make('span','wall-notes');
+ const lineA=make('span','verse',item.lines[0]),lineB=make('span','verse',item.lines[1]);
+ const arrow=rows[i].querySelector('svg').cloneNode(true);
+ extra.append(lineA,lineB,arrow);extra.setAttribute('aria-hidden','true');
+ text.append(title,extra);a.append(text);rail.append(a);
+ a.style.setProperty('--delay',Math.round((6-i)*46)+'ms');
+ a.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||tracking||chosen===i||hoverTimer||current!=='hall')return;
+  clearTimeout(leaveTimer);
+  hoverTimer=setTimeout(()=>{hoverTimer=0;if(a.matches(':hover')&&current==='hall')select(i,'mouse')},115)
  });
- const row=rows[chosen],title=row.querySelector('strong').textContent;
- $('.description h2').textContent=title;
- $('.description p').textContent=row.querySelector('small').textContent;
- $('.inspect').href=chosen?row.getAttribute('href'):'robot.html?from=hall';
- $('.inspect').setAttribute('aria-label',t('查看作品','View project')+' · '+title);
- $('.folio').textContent='0'+(chosen+1)+' / 0'+count;
- if(preview)updatePreview(row);
- if(preview&&old!==chosen&&!reduced.matches)$('.description').animate([{opacity:.25,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:360,easing:'ease-out'})
+ a.addEventListener('pointerenter',()=>clearTimeout(leaveTimer));
+ a.addEventListener('pointerleave',()=>{clearTimeout(hoverTimer);hoverTimer=0});
+ a.addEventListener('focus',()=>{if(a.matches(':focus-visible')&&pointerType==='')select(i,'keys')});
+ a.addEventListener('click',e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  if(skipTap&&e.detail){e.preventDefault();return}
+  if(e.detail&&['touch','pen'].includes(e.pointerType||pointerType)&&chosen!==i){
+   e.preventDefault();select(i,'touch');return
+  }
+  remember(i)
+ });
+ return {a,title,lineA,lineB}
+});
+function remember(i){
+ if(!rows[i])return;
+ try{sessionStorage.setItem('lz-room',String(i))}catch{}
+}
+function lastRoom(){
+ try{const key=sessionStorage.getItem('lz-room');return key!==null&&rows[+key]?Number(key):-1}catch{return -1}
+}
+function layoutRoom(){
+ const pocket=handset.matches,small=compact.matches;
+ // Six contiguous bays. The nearer planes mask the right edges of the farther ones.
+ let edges=pocket?[0,18.5,37,51.5,66.5,82.5,100]:small?[0,16.7,25.2,34.5,45,60.4,100]:[0,16.6,23.2,30.6,39.3,55.3,100];
+ const slot=exhibits[chosen]?.slot;
+ if(!pocket&&slot!=null){
+  const choices=[
+   [0,30,37,44,52,66,100],
+   [0,12,36,43,51,65,100],
+   [0,12,19,44,52,66,100],
+   [0,12,19,26,51,65,100],
+   [0,12,19,26,34,66,100],
+   [0,14,21,28,36,50,100]
+  ];
+  edges=choices[slot];
+ }
+ const normal=[
+  [9,-20,104,130,56], [30,21,86,97,57], [36,31,81,86,57.5],
+  [39.5,36.7,78,81,57], [43.4,41.6,68,68,51.3],
+  [59.3,59.3,73.8,76.4,66.7], [33,35,75,73.8,55]
+ ];
+ const portrait=[
+  [22,15,84,89,53], [27.5,22.5,81,84,54], [33,29,77,81,55],
+  [38,34,74,77,55], [43,40,65,65,50.5],
+  [59,59,71,74,65.7], [33,35,73,71,54]
+ ];
+ panels.forEach(({a},i)=>{
+  const s=exhibits[i].slot;
+  const active=i===chosen;
+  let [tl,tr,bl,br,label]=(pocket?portrait:normal)[i];
+  let x=edges[s],end=edges[s+1];
+  if(i===5)x-=pocket?4:2.35;
+  if(i===6&&slot===1&&!pocket)end+=.2;
+  if(!pocket){
+   if(small&&i===4){tl=40;tr=38;label=49}
+   if(small&&i===5){tl=tr=58;bl=76;br=78;label=67}
+   if(active&&i===4){tl=28;tr=23;label=43}
+   if(active&&i===5){tl=53;tr=53;bl=82;br=89;label=68}
+   if(chosen===5&&i===4){tl=34;tr=32;label=43.5}
+   if(active&&i===6){tl=26;tr=31;bl=82;br=77}
+   if(active&&i===3){tl=34;tr=24;bl=80;br=88}
+   if(active&&i===2){tl=33;tr=23;bl=83;br=93}
+   if(active&&i===1){tl=27;tr=14;bl=89;br=100}
+   if(active&&i===0){tl=7;tr=-25}
+  }else if(active){
+   tl-=2;tr-=2;bl+=2;br+=2;
+  }
+  const style=a.style;
+  style.left=x+'%';style.width='calc('+(end-x)+'% + 1px)';
+  style.clipPath='polygon(0 '+tl+'%,100% '+tr+'%,100% '+br+'%,0 '+bl+'%)';
+  style.setProperty('--label-y',label+'%');
+  a.classList.toggle('lit',active)
+ });
+}
+function select(i,via){
+ clearTimeout(hoverTimer);hoverTimer=0;clearTimeout(leaveTimer);
+ chosen=i;
+ hall.dataset.method=via||'';
+ hall.classList.toggle('has-selection',!!rows[i]);
+ if(rows[i]){
+  const row=rows[i],title=row.querySelector('strong').textContent;
+  roomLink.href=panels[i].a.getAttribute('href');
+  roomLink.querySelector('strong').textContent=title;
+  roomLink.querySelector('small').textContent=row.querySelector('small').textContent;
+  roomLink.setAttribute('aria-label',t('查看作品','Open project')+' · '+title);
+ }
+ hint.hidden=!!rows[i];roomLink.hidden=!rows[i];
+ layoutRoom()
 }
 function galleryText(){
- wechat.setAttribute('aria-label',t('复制工作微信','Copy WeChat ID')+' DrownCat');
- $('.liner .previous').setAttribute('aria-label',t('上一件作品','Previous project'));
- $('.liner .next').setAttribute('aria-label',t('下一件作品','Next project'));
- covers.forEach(({tab},i)=>tab.setAttribute('aria-label','0'+(i+1)+' · '+rows[i].querySelector('strong').textContent));
- select(chosen,false)
+ panels.forEach(({a,title,lineA,lineB},i)=>{
+  const row=rows[i],item=exhibits[i];
+  title.textContent=t(item.cn,item.en);
+  lineA.textContent=t(item.lines[0],row.querySelector('strong').textContent);
+  lineB.textContent=t(item.lines[1],row.querySelector('small').textContent);
+  a.setAttribute('aria-label',row.querySelector('strong').textContent+' · '+row.querySelector('small').textContent);
+ });
+ select(chosen,hall.dataset.method)
 }
-$('.liner .previous').onclick=()=>select(chosen-1,true);
-$('.liner .next').onclick=()=>select(chosen+1,true);
-document.addEventListener('keydown',e=>{
- if(current!=='hall'||document.querySelector('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
- if(['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key)){
-  e.preventDefault();select(chosen+(['ArrowRight','ArrowDown'].includes(e.key)?1:-1),true);
-  covers[chosen].cover.focus({preventScroll:true})
- }else if(e.key==='Escape')navigate('#home');
+function enterLobby(previous,initial){
+ clearTimeout(leaveTimer);clearTimeout(hoverTimer);hoverTimer=0;tracking=null;
+ if(current!=='hall')return;
+ const returning=previous==='work'||rows.some(r=>r.hash==='#'+previous)||initial&&new URL(document.referrer||location.href).pathname.endsWith('robot.html');
+ const i=returning?lastRoom():-1;
+ select(i,i>=0?'return':'')
+}
+handset.addEventListener('change',layoutRoom);
+compact.addEventListener('change',layoutRoom);
+roomLink.addEventListener('click',()=>remember(chosen));
+hall.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&hall.dataset.method==='mouse')select(-1)});
+rail.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||e.target!==rail||chosen<0||hall.dataset.method!=='mouse')return;
+ clearTimeout(leaveTimer);leaveTimer=setTimeout(()=>{if(!rail.querySelector('.plane:hover'))select(-1)},115)
 });
-let dragOrigin,skipClick=0;
 rail.addEventListener('pointerdown',e=>{
  if(!e.isPrimary||e.button!==0)return;
- dragOrigin={x:e.clientX,y:e.clientY,id:e.pointerId};skipClick=0
+ pointerType=e.pointerType;skipTap=false;
+ if(e.target===rail)select(-1);
+ tracking={x:e.clientX,y:e.clientY,id:e.pointerId}
 });
-rail.addEventListener('pointermove',e=>{
- if(!dragOrigin||dragOrigin.id!==e.pointerId)return;
- const dx=e.clientX-dragOrigin.x;
- if(Math.abs(dx)>9&&Math.abs(dx)>Math.abs(e.clientY-dragOrigin.y)){
-  rail.setPointerCapture(e.pointerId);
-  rail.classList.add('dragging');
-  rail.style.setProperty('--drag',Math.max(-135,Math.min(135,dx*.65))+'px')
+document.addEventListener('pointerup',e=>{
+ if(!tracking||e.pointerId!==tracking.id)return;
+ const dx=e.clientX-tracking.x,dy=e.clientY-tracking.y;tracking=null;
+ if(current==='hall'&&Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.25){
+  skipTap=true;
+  select((chosen<0?0:(chosen+(dx<0?1:6))%7),'touch')
  }
 });
-function finish(e){
- if(!dragOrigin||e.pointerId!==dragOrigin.id)return;
- const dx=e.clientX-dragOrigin.x;
- if(rail.classList.contains('dragging')){
-  skipClick=performance.now()+260;
-  if(e.type==='pointerup'&&Math.abs(dx)>32)select(chosen+(dx<0?1:-1),true)
+document.addEventListener('pointercancel',()=>tracking=null);
+document.addEventListener('keydown',e=>{
+ pointerType='';
+ if(current!=='hall'||document.querySelector('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ if(['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key)){
+  e.preventDefault();
+  const next=chosen<0?0:(chosen+(['ArrowRight','ArrowUp'].includes(e.key)?6:1))%7;
+  select(next,'keys');panels[next].a.focus({preventScroll:true})
+ }else if(e.key==='Escape'){
+  if(e.defaultPrevented)return;
+  if(chosen<0)navigate('#home');
+  else{select(-1);hall.focus({preventScroll:true})}
  }
- rail.classList.remove('dragging');rail.style.removeProperty('--drag');dragOrigin=null
-}
-document.addEventListener('pointerup',finish);
-document.addEventListener('pointercancel',finish);
-rail.addEventListener('click',e=>{if(performance.now()<skipClick){e.stopPropagation();e.preventDefault()}},true);
+});
 function tintBar(){
- $('meta[name=theme-color]').content=dark?'#101010':'#f9f9f7';
+ $('meta[name=theme-color]').content=current==='hall'?(dark?'#252722':'#ead6c1'):(dark?'#101010':'#f9f9f7');
  tellTime()
 }
 function walk(){
@@ -316,9 +403,7 @@ function route(initial=false){
  all('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==current);
  active(['journey','life','home','hall'].includes(current)?current:'hall');
  setTitle();tintBar();prepareAlbum();
- if(current==='hall'){
-  select(chosen,false)
- }
+ enterLobby(previous,initial);
  if(current==='work'&&featured.hidden)updatePreview(rows.find(row=>!row.hidden));
  syncBack();
  if(key==='connect')contact.showModal();
@@ -331,7 +416,7 @@ function route(initial=false){
  }
 }
 function navigate(hash,inside=false){
- if(current==='work'&&hash==='#hall'&&featured)select(rows.indexOf(featured),false);
+ if(current==='work'&&hash==='#hall'&&featured)remember(rows.indexOf(featured));
  if(current==='home'&&hash==='#hall'&&!inside&&!reduced.matches){walk();return}
  if(hash!==location.hash)history.pushState({fromHall:current==='hall'},'',hash);
  route()
@@ -350,7 +435,7 @@ function syncBack(){
  const back=$('[data-panel]:not([hidden]) .back[href^="#"]');
  if(back){
   back.href=fromHall?'#hall':'#work';
-  const text=fromHall?t('返回作品集','Back to covers'):t('返回列表','Back to list');
+  const text=fromHall?t('返回作品集','Back to gallery'):t('返回列表','Back to list');
   if(back.querySelector('span'))back.querySelector('span').textContent=text;
   else back.textContent='← '+text;
  }
