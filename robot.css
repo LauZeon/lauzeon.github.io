@@ -7,8 +7,8 @@
 .hero p{max-width:50em;font-size:15px}
 .eyebrow,.num{font-size:12px;letter-spacing:.09em;font-weight:560;color:var(--muted)}
 #robot:has(#overview[hidden]) .hero{display:none}
-#robot .reading>section{margin-top:30px}
-#robot .reading>section>h2{margin:0 0 21px}
+#robot>section{margin-top:30px}
+#robot>section>h2{margin:0 0 21px}
 #robot p{color:var(--muted);line-height:1.75}#download,.modes,.tools,#spin,#heroPhoto span,#inspect{display:flex;align-items:center;justify-content:center}
 #download{gap:8px;font-size:14px;white-space:nowrap;color:white;background:var(--button);border-radius:50px;font-weight:550;padding:0 20px;height:45px;flex:none}
 #download:hover{filter:brightness(1.13)}

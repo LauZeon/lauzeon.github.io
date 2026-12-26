@@ -8,8 +8,8 @@
 body.arrival .portal:nth-child(4){animation-delay:.16s}
 .to-stacks{display:block}
 .to-stacks:hover :is(strong,span){color:var(--accent)}
-#library-view{padding-block:clamp(18px,3svh,58px) clamp(32px,6svh,72px)}
-#library-view h2:focus{outline:none}
+:is(#library-view,#work-view){padding-block:clamp(18px,3svh,58px) clamp(32px,6svh,72px)}
+:is(#library-view,#work-view) h2:focus{outline:none}
 .r-head,.r-views,.r-views button,.r-small,.r-entry-title,.r-top,.r-top a,.r-sources,.r-sources a,.r-pdf,.r-cite,.r-ends,.r-ends a,.r-feature,.r-doi{display:flex;align-items:center}
 .r-head,.r-top,.r-entry-title,.r-ends{justify-content:space-between}
 .r-head{margin:0 0 clamp(18px,3svh,35px)}
@@ -66,7 +66,7 @@ body.arrival .portal:nth-child(4){animation-delay:.16s}
 .r-hint,.r-doi{color:var(--accent)}
 .r-journal{color:var(--muted)}
 .r-question{font:600 clamp(19px,1.54vw,32px)/1.45 var(--sans);text-wrap:pretty;margin:1.4em 0 .6em}
-.r-detail p{font-size:clamp(16px,1.22vw,22px);line-height:1.85;max-width:82ch}
+:where(#research) .r-detail p{font-size:clamp(16px,1.22vw,22px);line-height:1.85;max-width:82ch}
 .r-stats{border-block:1px solid var(--outline);padding:1.1em 0;margin:1.4em 0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:1em}
 .r-stats div{display:flex;flex-direction:column-reverse;justify-content:end}
 .r-stats dd{margin:0;font:550 clamp(24px,2.6vw,58px)/1.25 var(--sans);color:var(--accent);letter-spacing:-.045em}
@@ -93,9 +93,9 @@ body.arrival .portal:nth-child(4){animation-delay:.16s}
  .r-views button{font-size:clamp(14px,1.02vw,19px)}
 }
 @media(min-width:761px) and (max-width:1000px) and (min-aspect-ratio:4/5){
- .nav nav a:lang(en),body[data-page=hall] .nav nav a:lang(en){font-size:12px}
- .nav nav:lang(en),body[data-page=hall] .nav nav:lang(en){gap:1.2vw}
- .nav:lang(en),body[data-page=hall] .nav:lang(en){gap:1.9vw}
+ .nav nav a:lang(en){font-size:12px}
+ .nav nav:lang(en){gap:1.2vw}
+ .nav:lang(en){gap:1.9vw}
  .bio{flex-direction:column;align-items:flex-start;gap:10px}
  .bio span{border:none;padding:0}
  .r-shelf{column-gap:18px}
@@ -120,7 +120,7 @@ body.arrival .portal:nth-child(4){animation-delay:.16s}
  .r-heading{grid-template-columns:1fr;gap:0;margin-top:20px}
  .r-heading h2,.r-heading h2:lang(en){font-size:clamp(32px,7.6vw,50px)}
  .r-heading .r-print{display:none}
- .r-detail p{font-size:15px}
+ :where(#research) .r-detail p{font-size:15px}
  .r-stats{gap:8px}
  .r-stats dd{font-size:clamp(18px,4.76vw,32px)}
  .r-stats dt{font-size:12px}
@@ -146,7 +146,7 @@ body.arrival .portal:nth-child(4){animation-delay:.16s}
  .r-entry>.r-pdf:before{inset:-8px 0 -11px 1px}
 }
 @media(max-width:375px){
- .nav nav a:lang(en),body[data-page=hall] .nav nav a:lang(en){font-size:12px;padding-inline:0}
+ .nav nav a:lang(en){font-size:12px;padding-inline:0}
  .r-views button svg{display:none}
  .r-head h2:lang(en){font-size:22px}
  .r-views button{font-size:12px}

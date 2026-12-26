@@ -66,66 +66,24 @@ window.createResearch = function ({t,read,save,reduced}) {
    tint:'#513b49',accent:'#efae89'
   }
  ];
- const root=document.querySelector('#research'),view=root.querySelector('.reading'),back=root.querySelector('.back');
- const icon = (path)=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>';
- const arrow=icon('M4 12h16m-7-7 7 7-7 7'),out=icon('M5 19 19 5M6 5h13v13');
- const grid=icon('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'),lines=icon('M3 5h18M3 12h18M3 19h18');
- const num=i=>String(i+1).padStart(2,'0');
- const series=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
- // These four graphic motifs are decorative, not scientific recordings.
- function print(p,i){
-  const art={
-   eeg:()=>'<circle cx="280" cy="82" r="63" fill="var(--sun)" stroke="none"/>'+series(18,k=>{
-    const wave=series(137,j=>{
-     const x=j*3.6-50,u=x-(210+3*k),z=Math.exp(-u*u/5400),y=23+6.6*k+z*(28*Math.sin(u/14+k*.15)+10*Math.cos(u/6.2));
-     return (j?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)
-    });
-    return '<path stroke="'+(k===8?'#281d17':k===7?'#fff3d7':'currentColor')+'" stroke-width="'+(k===8?2.4:1.2)+'" d="'+wave+'"/>'
-   }),
-   ibc:()=>'<g transform="translate(260 88) rotate(-21)">'+series(13,k=>'<rect x="'+(-97-k*6)+'" y="'+(-19-k*4.5)+'" rx="'+(19+k*4.5)+'" width="'+(194+12*k)+'" height="'+(38+k*9)+'"/>')+'<path stroke="var(--sun)" stroke-width="3.5" d="M-71 0H-31L-21 -14L-8 14L6 -14L20 14L30 0H69"/><g fill="var(--sun)" stroke="none"><circle cx="-76" r="11"/><circle cx="76" r="11"/></g></g>',
-   'prism-obi':()=>'<g transform="rotate(-9 265 85)"><path fill="var(--sun)" stroke="none" d="M185 3L234 -13L312 0L350 39L330 73L348 86L301 160L253 182L170 133L192 83L177 52Z"/><g stroke="var(--tint)" stroke-width="1.7"><path d="M155 145l65 -61 29 -9 11 -20 25 -4 12 -70M210 96l-17 -38M259 56l-20 -24 -5 -33M286 51l17 20 29 7 18 30M323 74l17 -31M276 181l-7 -37 27 -13 8 -20 17 -8"/></g><g stroke="#382d21" stroke-width="5.5" stroke-linecap="square"><path d="M255 30Q269 78 249 133M221 56Q244 73 299 50M207 108L255 66L305 97M255 89L221 129M259 97L290 121"/></g></g><path stroke-width="2" d="M183 45V18H210M311 18H338V45M338 120V147H311M210 147H183V120"/>',
-   'affective-cot':()=>'<circle cx="265" cy="83" r="66" fill="var(--sun)" stroke="none"/>'+series(13,k=>'<path stroke="'+(k<7?'currentColor':'#442f3a')+'" stroke-width="1.5" transform="translate('+(k*9-45)+' 0)" d="M190 -9 C246 2 252 18 253 53 Q252 61 266 77 Q277 88 259 90 L261 99 L255 104 L260 111 L254 117 Q260 134 231 131 Q207 125 202 180"/>')+'<g stroke="currentColor" stroke-width="2">'+series(14,k=>{const l=Math.sin(k*.63)*12+18;return '<path d="M'+(338+6*k)+' '+(102-l)+'v'+(2*l)+'"/>'})+'</g>'
-  };
-  return '<div class="r-print r-'+p.id+'" style="--tint:'+p.tint+';--sun:'+p.accent+'" aria-hidden="true"><svg viewBox="0 0 400 164" preserveAspectRatio="xMidYMid slice"><g>'+art[p.id]()+'</g></svg><span>'+num(i)+'</span><b>'+p.code+'</b></div>'
- }
+ const out='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>';
  const deep=p=>'#research/'+p.id;
  const authors=p=>p.by.replace(/Jin ?[Mm]ing Liu/,'<strong>$&</strong>');
  const source=p=>p.doi?'https://doi.org/'+p.doi:p.pdf;
  const reference=p=>p.by+'. '+p.title+'. '+p.cite+' '+source(p);
  const external=(url,txt,cls='',label='')=>'<a target="_blank" rel="noopener noreferrer" class="'+cls+'" href="'+url+'"'+(label?' aria-label="'+label+'" title="'+label+'"':'')+'>'+txt+out+'</a>';
  const pdf=p=>external(p.pdf,'PDF','r-pdf',t('打开 ','Open ')+p.code+' PDF'+(p.note?' · '+t(...p.note):''));
- let mode=read('shelf')==='list'?'list':'grid',selected=null,lastScroll=0;
- const dom=s=>view.querySelector(s);
- const title=()=>selected?t(...selected.label):t('研究领域','Research');
- function catalogue(){
-  const buttons=[['grid',grid,t('图览','Gallery')],['list',lines,t('列表','List')]];
-  const tabs=buttons.map(([k,svg,label])=>'<button type="button" data-layout="'+k+'" aria-pressed="'+(mode===k)+'">'+svg+label+'</button>').join('');
-  const cards=publications.map((p,i)=>{
-   const label=t(...p.label);
-   return '<article class="r-entry"><a class="r-open" href="'+deep(p)+'">'+print(p,i)+'<div class="r-caption"><div class="r-entry-title"><h3>'+label+'</h3>'+arrow+'</div><span class="r-fulltitle" lang="en">'+p.title+'</span><div class="r-small">'+p.venue+' · '+p.stamp.slice(0,4)+'</div></div></a>'+pdf(p)+'</article>'
-  }).join('');
-  view.innerHTML='<div class="r-head"><h2 tabindex="-1">'+t('论文目录','Publications')+' <sup>04</sup></h2><div class="r-views" role="group" aria-label="'+t('显示方式','View as')+'">'+tabs+'</div></div><div class="r-shelf" data-mode="'+mode+'">'+cards+'</div>';
-  for(const b of view.querySelectorAll('[data-layout]'))b.onclick=()=>{
-   if(mode===b.dataset.layout)return;
-   mode=b.dataset.layout;save('shelf',mode);
-   dom('.r-shelf').dataset.mode=mode;
-   for(const x of view.querySelectorAll('[data-layout]'))x.setAttribute('aria-pressed',String(x===b));
-   reveal(dom('.r-shelf'),1)
-  }
- }
- function detail(p){
-  const i=publications.indexOf(p),next=publications[(i+1)%publications.length],prev=publications[(i+publications.length-1)%publications.length];
+ function renderBody(view,p,{icon,arrow}){
+  const dom=s=>view.querySelector(s);
   const role=p.role?'<p class="r-role">'+t(...p.role)+'</p>':'';
   const stats=p.stats.map(([x,cn,en])=>'<div><dt>'+t(cn,en)+'</dt><dd>'+x+'</dd></div>').join('');
   const doi=p.doi?external(source(p),'DOI · '+p.doi,'r-doi'):'';
-  const project=p.id==='affective-cot'?'<a class="r-feature" href="#paper">'+t('进入情感推理展厅','Visit the emotion gallery')+arrow+'</a>':'';
-  view.innerHTML='<div class="r-detail"><div class="r-top"><a href="#research">'+grid+t('论文目录','Publications')+'</a><span>'+num(i)+' / 04</span></div>'+
-    '<article><div class="r-heading"><div><div class="r-hint">'+t(...p.field)+'</div><h2 tabindex="-1">'+t(...p.label)+'</h2><div class="r-journal">'+p.venue+' · '+p.stamp+'</div></div>'+print(p,i)+'</div>'+
+  const project=p.id==='affective-cot'?'<a class="r-feature" href="#paper">'+t('查看情感推理项目','Explore the project')+arrow+'</a>':'';
+  view.innerHTML='<article>'+
     '<h3 class="r-question">'+t(...p.question)+'</h3><p>'+t(...p.method)+'</p><dl class="r-stats">'+stats+'</dl><p>'+t(...p.finding)+'</p>'+role+project+
     '<div class="r-record"><h3 lang="en">'+p.title+'</h3><p class="r-authors" lang="en">'+authors(p)+'</p><p>'+p.venue+' · '+p.stamp+' · '+t(...p.issue)+'</p>'+doi+
     '<div class="r-sources">'+pdf(p)+external(p.record,t(...p.source))+'<button type="button" class="r-cite">'+icon('M8 8h12v13H8zM5 16H3V3h12v2')+'<span aria-live="polite">'+t('复制引用','Copy citation')+'</span></button></div>'+
-    (p.note?'<small>'+t(...p.note)+'</small>':'')+'<p class="r-fallback" lang="en" hidden></p></div></article>'+
-    '<div class="r-ends"><a href="'+deep(prev)+'">'+arrow+'<span>'+prev.code+'</span></a><a href="'+deep(next)+'"><span>'+next.code+'</span>'+arrow+'</a></div></div>';
+    (p.note?'<small>'+t(...p.note)+'</small>':'')+'<p class="r-fallback" lang="en" hidden></p></div></article>';
   const b=dom('.r-cite'),status=b.querySelector('span');
   b.onclick=async()=>{
    try{await navigator.clipboard.writeText(reference(p));status.textContent=t('已复制','Copied')}
@@ -137,28 +95,9 @@ window.createResearch = function ({t,read,save,reduced}) {
    setTimeout(()=>status.textContent=t('复制引用','Copy citation'),2300)
   }
  }
- function reveal(el,sign){
-  if(!el.animate||reduced.matches||document.hidden)return;
-  el.animate([{opacity:0,transform:'perspective(1300px) translate3d('+(sign*2.6)+'vw,0,-48px) rotateY('+(-sign*3)+'deg)'},{opacity:1,transform:'none'}],{duration:440,easing:'cubic-bezier(.21,.78,.16,1)'})
- }
- function render(){
-  back.href=selected?'#research':'#home';
-  back.querySelector('span').textContent=selected?t('返回目录','Publications'):t('返回首页','Home');
-  if(selected)detail(selected);else catalogue()
- }
- function show(key,inside){
-  const old=selected;
-  selected=publications.find(p=>deep(p)==='#'+key)||null;
-  if(!inside)lastScroll=0;
-  else if(!old&&selected)lastScroll=window.scrollY;
-  render();
-  if(!inside)return;
-  const restore=old&&!selected;
-  const focus=restore?dom('a[href="'+deep(old)+'"]'):dom('h2');
-  window.scrollTo({top:restore?lastScroll:0,behavior:'instant'});
-  focus?.focus({preventScroll:true});
-  if(restore&&focus&&(focus.getBoundingClientRect().top<0||focus.getBoundingClientRect().bottom>innerHeight))focus.scrollIntoView({block:'center',behavior:'instant'});
-  reveal(view,restore?-1:1)
- }
- return {show,title,translate:render}
+ return window.createCatalogue({t,read,save,reduced},{
+  root:document.querySelector('#research'),records:publications,label:['论文目录','Publications'],
+  link:deep,caption:p=>p.venue+' · '+p.stamp.slice(0,4),summary:p=>p.title,
+  heading:p=>p.venue+' · '+p.stamp,extra:pdf,renderBody
+ });
 };
